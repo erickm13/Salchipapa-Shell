@@ -49,6 +49,10 @@ PKGS=(
     wtype # el selector de emojis escribe el elegido en la ventana
     # Thunar: miniaturas, montaje de USB/móvil (MTP, iPhone) y discos NTFS
     tumbler ffmpegthumbnailer thunar-volman gvfs gvfs-mtp gvfs-afc ntfs-3g xdg-utils
+    # Thunar: menú de comprimidos (Extract here, Create archive) y acciones de defaults/thunar/uca.xml
+    # (bin/extract-to-folder, bin/thunar-action: PDF con ghostscript, imágenes con imagemagick/swappy)
+    thunar-archive-plugin file-roller libarchive ghostscript xfconf
+    imv # visor de imágenes por defecto (imv-dir: pasa con ← → por las de la carpeta)
     # Temas e iconos
     papirus-icon-theme adw-gtk-theme
     # Fuentes
@@ -289,6 +293,11 @@ install_configs() {
     [ -f "$HOME/.config/btop/btop.conf" ] || install -Dm644 "$REPO/defaults/btop/btop.conf" "$HOME/.config/btop/btop.conf"
     # Terminal para las apps con Terminal=true (xdg-terminal-exec): foot, como Super+Return
     [ -f "$HOME/.config/xdg-terminals.list" ] || printf 'foot.desktop\n' >"$HOME/.config/xdg-terminals.list"
+    # Thunar: acciones propias (terminal, nvim, copiar ruta, extraer, PDF ▸, Image ▸)
+    link "$REPO/defaults/thunar/uca.xml" "$HOME/.config/Thunar/uca.xml"
+    # Marcadores de Thunar/GTK: solo si no hay unos propios (llevan la ruta del home)
+    [ -f "$HOME/.config/gtk-3.0/bookmarks" ] || printf 'file://%s/%s\n' \
+        "$HOME" Downloads "$HOME" Documents "$HOME" Pictures "$HOME" Videos "$HOME" Music >"$HOME/.config/gtk-3.0/bookmarks"
     # Cursor también para apps X11
     mkdir -p "$HOME/.icons/default"
     printf '[Icon Theme]\nName=Default\nInherits=Bibata-Modern-Classic\n' >"$HOME/.icons/default/index.theme"
@@ -314,6 +323,20 @@ install_session_cleanup() {
     mkdir -p "$dir/graphical-session.target.wants"
     ln -sf ../salchipapa-session-cleanup.service "$dir/graphical-session.target.wants/salchipapa-session-cleanup.service"
     systemctl --user daemon-reload 2>/dev/null || true
+}
+
+# Apps por defecto: imágenes con imv-dir (abre la carpeta y pasa con ← →)
+set_default_apps() {
+    local types
+    types=$(sed -n 's/^MimeType=//p' /usr/share/applications/imv-dir.desktop | tr ';' ' ')
+    # shellcheck disable=SC2086 # una palabra por tipo MIME
+    xdg-mime default imv-dir.desktop $types
+}
+
+# Thunar: Desktop fuera de la barra lateral (Hyprland no usa el escritorio) y sin Red/Equipo
+set_thunar_prefs() {
+    dbus-run-session -- xfconf-query -c thunar -p /hidden-bookmarks -n -a \
+        -t string -s network:/// -t string -s computer:/// -t string -s "file://$HOME/Desktop"
 }
 
 set_gsettings() {
@@ -478,6 +501,8 @@ step "Configs: Hyprland, uwsm, shell, monitores, GTK, Qt, btop, cursor" install_
 step "Scripts de bin/ en ~/.local/bin" install_bin
 step "Cerrar las apps de Chromium al salir de la sesión (systemd)" install_session_cleanup
 step "Tema GTK, iconos y cursor (gsettings)" set_gsettings
+step "Apps por defecto (imágenes con imv)" set_default_apps
+step "Thunar: barra lateral sin Desktop" set_thunar_prefs
 
 section "Sistema"
 step "Regla sudoers de papirus-folders (color de carpetas)" install_papirus_rule

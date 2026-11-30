@@ -17,7 +17,8 @@ El instalador deja el escritorio igual que en el equipo original:
   (oficiales + AUR: qtengine, Bibata, papirus-folders, Geist, Spotify, Vesktop, VS Code, VirtualBox; `asusctl`
   solo en equipos ASUS). Instala `yay` si no hay ayudante de AUR.
 - **Archivos**: fuentes de `assets/fonts/`, fondos de `wallpapers/` → `~/Pictures/Wallpapers`, avatar
-  `~/.face`, ajustes de la shell (`defaults/config.json`), GTK, Qt (`qtengine`), cursor y gsettings.
+  `~/.face`, ajustes de la shell (`defaults/config.json`), GTK, Qt (`qtengine`), cursor y gsettings,
+  acciones de Thunar (`defaults/thunar/uca.xml`), marcadores e imv como visor de imágenes.
 - **Enlaces**: `~/.config/hypr` → este repo y `~/.config/uwsm` → `uwsm/` (lo que hubiera se
   respalda como `<ruta>.bak-<fecha>`).
 - **Sistema**: regla sudoers de `papirus-folders`, tema de SDDM `enfield` (de qylock), sesión por
