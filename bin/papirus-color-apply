@@ -1,0 +1,16 @@
+#!/usr/bin/bash
+# Sets the Papirus-Dark folder colour. Runs as root without a password (sudoers rule from
+# scripts/instalar-papirus-sudo.sh), so it only takes a colour name: the theme and the options
+# are fixed here, instead of letting the rule run papirus-folders with any arguments.
+#   papirus-color-apply <colour>   e.g. blue, teal, paleorange (papirus-folders -l)
+#   papirus-color-apply --check    exits 0: lets apply-colors.sh test the rule without changing anything
+set -eu
+PATH=/usr/bin:/bin
+
+[ "${1:-}" = "--check" ] && exit 0
+color="${1:-}"
+if [ "$#" -ne 1 ] || ! [[ "$color" =~ ^[a-z]{2,20}$ ]]; then
+    echo "usage: papirus-color-apply <colour>" >&2
+    exit 1
+fi
+exec /usr/bin/papirus-folders -C "$color" -t Papirus-Dark -u

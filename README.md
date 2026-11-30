@@ -155,7 +155,8 @@ It pairs with [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my
 > [!WARNING]
 > This sets up a **whole desktop**, not just a theme. Besides your user files it changes system
 > settings: it enables `multilib`, replaces the **SDDM** and **GRUB** themes, adds two `sudoers`
-> rules (folder icon colors and the login/boot theme helpers), enables services and installs apps I
+> rules (folder icon colors and the login/boot theme switcher; each one only runs a small root-owned
+> helper in `/usr/local/bin` that accepts a validated name), enables services and installs apps I
 > use (Spotify, Vesktop, VS Code, VirtualBox, Firefox). Anything it replaces in your home is backed up
 > first, but it is meant for a machine you are setting up, not one you depend on.
 > Read [`install.sh`](install.sh) before running it.
@@ -205,6 +206,17 @@ applies the wallpaper and the theme.
 - **Backups**: anything it replaces is renamed to `<path>.bak-<date>`.
 - **Log**: `~/.cache/salchipapa-shell/install-<date>.log`.
 
+#### Good to know
+
+- **Trash**: files older than 30 days are emptied from the trash on every login (`trash-empty 30`
+  in `lua/autostart.lua`).
+- **Clipboard history**: everything you copy, text and images, is kept by `cliphist` (`Super + V`).
+  Delete an entry with `Del` in the panel, or wipe it all with `cliphist wipe`.
+- **Lyrics**: the music panel looks up synced lyrics on [LRCLIB](https://lrclib.net) with the
+  song's title and artist.
+- **Salchipapa.Dots**: `Super + Shift + Return` (herdr) and `Super + Alt + I` (opencode) need tools
+  that come with Salchipapa.Dots, which the installer offers at the end.
+
 #### Undo
 
 There is no uninstaller. To go back, remove the links (`~/.config/hypr`, `~/.config/uwsm` and the
@@ -224,7 +236,7 @@ Press **`Super + /`** to open the full, searchable list. The main ones:
 | Keys | Action |
 |---|---|
 | `Super + Return` | Terminal (foot) |
-| `Super + Shift + Return` | Terminal with herdr |
+| `Super + Shift + Return` | Terminal with herdr (from Salchipapa.Dots) |
 | `Super + Space` | Launcher |
 | `Super + I` | Settings |
 | `Super + N` | Control center |

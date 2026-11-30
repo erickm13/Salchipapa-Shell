@@ -1,23 +1,34 @@
-#!/usr/bin/env python3
-import sys, re, subprocess
+#!/usr/bin/python3
+# Runs as root without a password (sudoers rule from install.sh), so the theme name is validated:
+# only an existing /boot/grub/themes/<name>/theme.txt, with a plain name. This matters because
+# /etc/default/grub is a shell script that grub-mkconfig sources as root: a name with quotes or
+# $(...) would run commands as root.
+import os
+import re
+import subprocess
+import sys
 
-if len(sys.argv) < 2:
-    print("Usage: grub-theme-apply <theme-name>")
-    sys.exit(1)
+THEMES = "/boot/grub/themes"
+CONF = "/etc/default/grub"
+
+if len(sys.argv) != 2:
+    sys.exit("Usage: grub-theme-apply <theme-name>")
 
 theme = sys.argv[1]
-path = f"/boot/grub/themes/{theme}/theme.txt"
-conf = "/etc/default/grub"
+path = os.path.join(THEMES, theme, "theme.txt")
+if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", theme) or not os.path.isfile(path):
+    sys.exit(f"grub-theme-apply: unknown theme: {theme!r}")
 
-with open(conf) as f:
+with open(CONF) as f:
     content = f.read()
 
-if re.search(r'(?m)^GRUB_THEME=', content):
-    content = re.sub(r'(?m)^GRUB_THEME=.*$', f'GRUB_THEME="{path}"', content)
+line = f'GRUB_THEME="{path}"'
+if re.search(r"(?m)^#?GRUB_THEME=", content):
+    content = re.sub(r"(?m)^#?GRUB_THEME=.*$", lambda _: line, content)
 else:
-    content += f'\nGRUB_THEME="{path}"\n'
+    content += f"\n{line}\n"
 
-with open(conf, "w") as f:
+with open(CONF, "w") as f:
     f.write(content)
 
 subprocess.run(["grub-mkconfig", "-o", "/boot/grub/grub.cfg"], check=True)

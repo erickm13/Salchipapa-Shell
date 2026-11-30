@@ -1,22 +1,35 @@
-#!/usr/bin/env python3
-import sys, re
+#!/usr/bin/python3
+# Runs as root without a password (sudoers rule from install.sh), so the theme name is validated:
+# only an existing folder in /usr/share/sddm/themes, with a plain name (no "/", "..", newlines…).
+import os
+import re
+import sys
 
-if len(sys.argv) < 2:
-    print("Usage: sddm-theme-apply <theme-name>")
-    sys.exit(1)
+THEMES = "/usr/share/sddm/themes"
+CONF = "/etc/sddm.conf.d/theme.conf"
+
+if len(sys.argv) != 2:
+    sys.exit("Usage: sddm-theme-apply <theme-name>")
 
 theme = sys.argv[1]
-conf = "/etc/sddm.conf.d/theme.conf"
+if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", theme) or not os.path.isdir(os.path.join(THEMES, theme)):
+    sys.exit(f"sddm-theme-apply: unknown theme: {theme!r}")
 
-with open(conf) as f:
-    content = f.read()
+try:
+    with open(CONF) as f:
+        content = f.read()
+except FileNotFoundError:
+    content = "[Theme]\n"
 
-if re.search(r'(?m)^Current=', content):
-    content = re.sub(r'(?m)^Current=.*$', f'Current={theme}', content)
+if re.search(r"(?m)^Current=", content):
+    content = re.sub(r"(?m)^Current=.*$", lambda _: f"Current={theme}", content)
+elif re.search(r"(?m)^\[Theme\]", content):
+    content = re.sub(r"(?m)^\[Theme\]", lambda _: f"[Theme]\nCurrent={theme}", content, count=1)
 else:
-    content = re.sub(r'(?m)^\[Theme\]', f'[Theme]\nCurrent={theme}', content)
+    content += f"\n[Theme]\nCurrent={theme}\n"
 
-with open(conf, "w") as f:
+os.makedirs(os.path.dirname(CONF), exist_ok=True)
+with open(CONF, "w") as f:
     f.write(content)
 
 print(f"SDDM theme: {theme}")

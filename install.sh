@@ -53,6 +53,9 @@ PKGS=(
     # (bin/extract-to-folder, bin/thunar-action: PDF con ghostscript, imágenes con imagemagick/swappy)
     thunar-archive-plugin file-roller libarchive ghostscript xfconf
     imv # visor de imágenes por defecto (imv-dir: pasa con ← → por las de la carpeta)
+    cava # visualizador del panel de música (Super+A)
+    zenity # elegir la foto de perfil en Ajustes > Lock Screen
+    ddcutil # brillo de monitores externos por DDC/CI (trae su regla udev e i2c-dev)
     # Temas e iconos
     papirus-icon-theme adw-gtk-theme
     # Fuentes

@@ -611,12 +611,13 @@ fi
 
 # ------------------------------------------------- Iconos de carpeta (Papirus)
 # Papirus está en /usr/share (de root). Para teñir las carpetas con el tema hace
-# falta una regla sudoers acotada (ver README / instalar-papirus-sudo):
-#   <usuario> ALL=(root) NOPASSWD: /usr/bin/papirus-folders
+# falta una regla sudoers acotada (scripts/instalar-papirus-sudo.sh):
+#   <usuario> ALL=(root) NOPASSWD: /usr/local/bin/papirus-color-apply
 # Si esa regla existe, elegimos el color Papirus más cercano al 'primary' y lo
 # aplicamos sin contraseña. Si no, se omite en silencio (no rompe nada).
+papirus_helper=/usr/local/bin/papirus-color-apply
 if command -v papirus-folders >/dev/null && [ -d /usr/share/icons/Papirus-Dark ] &&
-    sudo -n papirus-folders -V >/dev/null 2>&1; then
+    sudo -n "$papirus_helper" --check >/dev/null 2>&1; then
     # El del tema (archivo `papirus` con el nombre de un color de papirus-folders -l) o, si no, el
     # más cercano al primary.
     if f=$(theme_file papirus); then
@@ -776,7 +777,7 @@ fi
 # Thunar/Nemo repinten las carpetas con el color nuevo.
 if [ -n "${folder_color:-}" ]; then
     bg_folders() {
-        sudo -n papirus-folders -C "$folder_color" -t Papirus-Dark -u >/dev/null 2>&1 || return
+        sudo -n "$papirus_helper" "$folder_color" >/dev/null 2>&1 || return
         command -v gsettings >/dev/null || return
         for sch in org.gnome.desktop.interface org.cinnamon.desktop.interface; do
             cur=$(gsettings get "$sch" icon-theme 2>/dev/null | tr -d "'") || continue
