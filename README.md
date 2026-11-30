@@ -1,167 +1,212 @@
 # Salchipapa-Shell
 
-Mi configuración de [Hyprland](https://hyprland.org/) desde cero, modular y reutilizable.
-Inspirada en la fluidez de [caelestia](https://github.com/caelestia-dots) (curvas Material 3),
-pero independiente de su shell.
+A complete [Hyprland](https://hyprland.org/) desktop for Arch Linux, built from scratch: modular Lua
+config plus its own shell written in [Quickshell](https://quickshell.org/) around a **Dynamic Island**.
+Animations follow the Material 3 curves of [caelestia](https://github.com/caelestia-dots), but the
+shell is independent from it.
 
-## Instalar (Arch Linux limpio)
+<!-- Screenshots: save them in images/ with these names and they will show up here. -->
+<p align="center">
+  <img src="images/desktop.png" width="49%" alt="Desktop">
+  <img src="images/island.png" width="49%" alt="Dynamic Island">
+  <br>
+  <img src="images/launcher.png" width="49%" alt="Launcher">
+  <img src="images/themes.png" width="49%" alt="Theme picker">
+</p>
+
+---
+
+## Features
+
+- **Dynamic Island**: a floating pill at the top that expands on hover (workspaces, clock, window
+  title, battery, network, CPU, RAM, volume) and peeks on its own for song changes, volume and
+  notifications. Everything else opens inside it:
+  - app launcher, clipboard history, emoji picker, power menu
+  - control center (Wi-Fi, Bluetooth, sound, display, night light, power profiles)
+  - music panel with synced lyrics and a visualizer
+  - performance monitor (CPU, GPU, RAM, disks, fans, network)
+  - searchable keybind glossary for Hyprland, Neovim, VS Code, the terminal and more
+  - wallpaper picker with static wallpapers and animated ones from Wallpaper Engine
+  - screen recording timer, download notifications, key-press overlay
+- **Settings app** (`Super + I`): appearance, bar and island, displays, Wi-Fi, Bluetooth,
+  notifications, media, control center, lock screen, clock, launcher, motion, system, login and boot
+  themes, shortcuts.
+- **Themes** (`Super + T`): `salchipapa`, `gruvbox`, `solarized-osaka` and `gentleman-kanagawa-blur`,
+  or colors generated from the wallpaper with matugen. A theme recolors the shell, Hyprland borders,
+  GTK and Qt apps, folder icons, terminals, Neovim, fish, fzf, btop, lazygit, Spotify, VS Code and more,
+  most of them live.
+- **Lock screen** in Quickshell with PAM authentication, plus its own polkit prompt.
+- **Screenshots and recording**: frozen-screen picker (hover a window or drag a region), region and
+  full screen; recording with or without sound.
+- **Login and boot**: SDDM theme from [qylock](https://github.com/Darkkal44/qylock) and GRUB themes,
+  switchable from Settings.
+- **Thunar** with extra actions: Extract here / to folder, compress and merge PDFs, convert and resize
+  images, copy path, open in Neovim or in a terminal.
+
+---
+
+## Requirements
+
+- **Arch Linux**, ideally a fresh install (the installer uses `pacman` and the AUR).
+- A normal user with `sudo`. **Do not run the installer as root.**
+- An internet connection.
+- Any GPU: Intel, AMD and NVIDIA drivers are picked automatically (`nvidia-open`, or the DKMS
+  version on non-default kernels). In a VM it falls back to generic Mesa.
+
+> [!WARNING]
+> This sets up a **whole desktop**, not just a theme. Besides your user files it changes system
+> settings: it enables `multilib`, replaces the **SDDM** and **GRUB** themes, adds two `sudoers`
+> rules (folder icon colors and the login/boot theme helpers), enables services and installs apps I
+> use (Spotify, Vesktop, VS Code, VirtualBox, Firefox). Anything it replaces in your home is backed up
+> first, but it is meant for a machine you are setting up, not one you depend on.
+> Read [`install.sh`](install.sh) before running it.
+
+---
+
+## Try it without installing
+
+If you already have Hyprland and Quickshell:
+
+```sh
+git clone https://github.com/erickm13/Salchipapa-Shell
+cd Salchipapa-Shell
+
+# Only the shell (island, launcher, settings…) on top of your current session.
+# It reloads by itself when you save a .qml file.
+qs -p shell/shell.qml
+
+# The whole Hyprland config, from a free TTY (Ctrl+Alt+F3). Super+Shift+Q exits.
+Hyprland -c "$PWD/hyprland.lua"
+```
+
+Some panels need the tools the installer brings (`matugen`, `cliphist`, `gpu-screen-recorder`,
+`brightnessctl`…); without them those panels simply stay empty.
+
+---
+
+## Install
 
 ```sh
 git clone https://github.com/erickm13/Salchipapa-Shell ~/proyects/Salchipapa-Shell
-~/proyects/Salchipapa-Shell/install.sh     # como tu usuario, sin sudo
+~/proyects/Salchipapa-Shell/install.sh      # as your user, it asks for sudo when needed
 ```
 
-El instalador deja el escritorio igual que en el equipo original:
+You can clone it anywhere: `~/.config/hypr` becomes a symlink to the repo, so **don't move or delete
+the folder afterwards**. Reboot when it finishes; SDDM logs you into Hyprland and the first start
+applies the wallpaper and the theme.
 
-- **Paquetes**: Hyprland, uwsm, SDDM, Quickshell y todo lo que usan la isla y los scripts
-  (oficiales + AUR: qtengine, Bibata, papirus-folders, Geist, Spotify, Vesktop, VS Code, VirtualBox; `asusctl`
-  solo en equipos ASUS). Instala `yay` si no hay ayudante de AUR.
-- **Archivos**: fuentes de `assets/fonts/`, fondos de `wallpapers/` → `~/Pictures/Wallpapers`, avatar
-  `~/.face`, ajustes de la shell (`defaults/config.json`), GTK, Qt (`qtengine`), cursor y gsettings,
-  acciones de Thunar (`defaults/thunar/uca.xml`), marcadores e imv como visor de imágenes.
-- **Enlaces**: `~/.config/hypr` → este repo y `~/.config/uwsm` → `uwsm/` (lo que hubiera se
-  respalda como `<ruta>.bak-<fecha>`).
-- **Sistema**: regla sudoers de `papirus-folders`, tema de SDDM `enfield` (de qylock), sesión por
-  defecto *Hyprland (uwsm-managed)* y servicios (NetworkManager, bluetooth, power-profiles, sddm).
-- **GRUB** (si el equipo lo usa): temas de `grub/themes/`, tema activo y otros sistemas en el menú.
-- **Scripts**: `bin/` enlazado en `~/.local/bin`; perfiles de monitor en `~/.config/salchipapa-shell/`.
-- **Primer arranque**: `scripts/first-run.sh` aplica el fondo y el tema de `defaults/theme`.
-- Al final ofrece instalar [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots) (fish,
-  foot, kitty, nvim…); en *Terminal* elige **Foot**.
+### What the installer does
 
-Se puede repetir: salta lo ya instalado. Log en `~/.cache/salchipapa-shell/`.
-
-**Guardar tu estado actual en el repo** (antes de formatear): copia
-`~/.config/salchipapa-shell/config.json` a `defaults/config.json`, los fondos nuevos a `wallpapers/`
-y el tema/fondo activos a `defaults/theme`.
-
-## Probar sin instalar
-
-Desde una TTY libre (`Ctrl+Alt+F3`): `Hyprland -c <repo>/hyprland.lua`. `Super + Shift + Q` sale.
-
-> La config está en **Lua** (`hyprland.lua` + módulos en `lua/`), el formato nuevo de Hyprland
-> (el `.conf` se elimina en 0.57).
-
-## Estructura
-
-| Archivo | Qué contiene |
+| Step | Details |
 |---|---|
-| `hyprland.lua` | Entrada: solo hace `require()` de los módulos de `lua/` |
-| `lua/vars.lua` | Variables de programas y colores del tema compartidos |
-| `lua/monitors.lua` | Monitores |
-| `lua/env.lua` | Variables de entorno (Wayland, Qt, cursor) |
-| `lua/general.lua` | Gaps, borde (acento del tema), layout (dwindle) |
-| `lua/misc.lua` | VRR, foco, DPMS y otros ajustes de Hyprland |
-| `lua/decoration.lua` | Redondeo, blur, sombra/glow del tema |
-| `lua/group.lua` | Grupos de ventanas y groupbar |
-| `lua/animations.lua` | Curvas bezier Material 3 y animaciones |
-| `lua/input.lua` | Teclado, touchpad, gestos |
-| `lua/windowrules.lua` | Reglas de ventana y de capas (incl. scratchpads) |
-| `lua/keybinds.lua` | Atajos |
-| `lua/autostart.lua` | Arranque (polkit, llavero, cursor, cliphist, MPRIS, limpieza de papelera, Quickshell) |
-| `scripts/` | Scripts (capturas, areapicker helper, scratchpads, bloqueo, tema y primer arranque) |
-| `install.sh` | Instalador para Arch limpio |
-| `defaults/` | Ajustes de la shell, GTK, Qt y tema/fondo iniciales que copia el instalador |
-| `assets/` | Fuentes (Google Sans Flex, Material Symbols) y avatar |
-| `wallpapers/` | Fondos de pantalla (→ `~/Pictures/Wallpapers`) |
-| `uwsm/` | Variables de entorno de la sesión (→ `~/.config/uwsm`) |
-| `bin/` | Scripts personales (temas de GRUB y SDDM, grabación, revisión de AUR) → `~/.local/bin` |
-| `scripts/update-emojis.sh` | Regenera `shell/assets/emojis.json` (emojibase + Nerd Fonts) |
-| `scripts/boot-themes.sh` | Temas de SDDM y GRUB (Ajustes > *Login & Boot*) |
-| `scripts/animated-wallpaper.sh` | Fondos animados de Wallpaper Engine (pestaña *Animados* de `Super+W`) |
-| `grub/themes/` | Temas de GRUB (el activo: `minegrub-world-selection`) → `/boot/grub/themes` |
-| `scripts/app.sh` | Lanza apps dentro de la sesión (`uwsm app`): se cierran al salir |
-| `systemd/salchipapa-session-cleanup.service` | Al salir de la sesión cierra las apps de Chromium/Electron (se escapan de la sesión) |
-| `scripts/monitor-autodetect` | Perfil de monitores al conectar/desconectar (`~/.config/salchipapa-shell/display-profiles.json`) |
-| `shell/services/LockScreen.qml` | Pantalla de bloqueo segura vía sesión Wayland y autenticación PAM |
-| `shell/` | La shell de Quickshell (isla, launcher, temas, picker) |
+| Packages | Hyprland, uwsm, SDDM, Quickshell, PipeWire, NetworkManager, Bluetooth, fonts, icons and everything the island and scripts use. GPU drivers by detection; `asusctl` only on ASUS laptops. |
+| AUR | Installs `yay` if there is no AUR helper, then `qtengine`, Bibata cursor, `papirus-folders`, fonts, Spotify, Vesktop, VS Code and `linux-wallpaperengine-git`. |
+| Your files | Fonts, wallpapers (`~/Pictures/Wallpapers`), avatar (`~/.face`), shell settings, GTK, Qt, cursor, Thunar actions and bookmarks, imv as the image viewer. |
+| Links | `~/.config/hypr` → this repo, `~/.config/uwsm` → `uwsm/`, scripts in `bin/` → `~/.local/bin`. |
+| System | `multilib`, SDDM theme and default session, GRUB theme, `sudoers` rules, VirtualBox setup, services (NetworkManager, bluetooth, power-profiles-daemon, sddm). |
+| Optional | At the end it offers to install [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my terminal setup (fish, foot, Neovim, CLI tools). Choose **Foot** as the terminal. |
 
-## Atajos principales
+- **Safe to re-run**: it skips what is already installed and only reports the steps that failed.
+- **Backups**: anything it replaces is renamed to `<path>.bak-<date>`.
+- **Log**: `~/.cache/salchipapa-shell/install-<date>.log`.
 
-| Atajo | Acción |
+### Undo
+
+There is no uninstaller. To go back, remove the links (`~/.config/hypr`, `~/.config/uwsm` and the
+scripts in `~/.local/bin` that point to this repo), restore the `.bak-<date>` copies and pick another
+session in SDDM.
+
+---
+
+## Keybinds
+
+Press **`Super + /`** to open the full, searchable list. The main ones:
+
+| Keys | Action |
 |---|---|
 | `Super + Return` | Terminal (foot) |
-| `Super + R` | Lanzador de la isla |
-| `Super + B` | Navegador |
-| `Super + E` | Archivos (yazi) |
-| `Super + Q` | Cerrar ventana |
-| `Super + Backspace` | Bloquear pantalla (Quickshell + PAM) |
-| `Super + Alt + P` | Menú de energía de la isla (flechas/Tab eligen, Enter/Espacio activan, Esc vuelve/cierra) |
-| `Super + V` | Historial del portapapeles (en la isla; Enter copia, Supr borra) |
-| `Super + .` | Selector de emojis (en la isla; español o inglés) |
-| `Super + /` | Glosario de atajos (en la isla, con buscador). `Tab` / `Shift+Tab` cambian de app: Hyprland (`lua/keybinds.lua`), VS Code, Neovim, Terminal (la chuleta `keys` de Salchipapa.Dots: comandos, abreviaturas, fzf, git, lazygit), herdr, foot, zellij, Ghostty, yazi, Firefox y Obsidian. En *Ajustes > Shortcuts* eliges cuáles se ven |
-| `Super + Shift + Esc` | Rendimiento: CPU, GPU, RAM, discos, ventiladores y red (en la isla) |
-| `Super + Alt + Space` / `Super + F` | Flotar / pantalla completa |
-| `Super + [1-0]` | Workspace |
-| `Super + Shift + [1-0]` | Mover ventana a workspace |
-| `Super + Alt + [1-0]` | Mover ventana al índice indicado del grupo actual de diez |
-| `Ctrl + Super + [1-0]` | Cambiar al grupo de diez, conservando el índice actual |
-| `Ctrl + Super + Alt + [1-0]` | Mover ventana al grupo de diez indicado, conservando el índice |
-| `Super + Alt + Page Up/Down` | Mover ventana al workspace anterior/siguiente |
-| `Ctrl + Super + ←/→` | Workspace anterior/siguiente |
+| `Super + Shift + Return` | Terminal with herdr |
+| `Super + Space` | Launcher |
+| `Super + I` | Settings |
+| `Super + N` | Control center |
+| `Super + T` / `Super + W` | Theme picker / wallpaper picker |
+| `Super + A` | Music panel (lyrics, visualizer) |
+| `Super + V` / `Super + .` | Clipboard history / emoji picker |
+| `Super + Shift + Esc` | Performance monitor |
+| `Super + Alt + P` or `Ctrl + Alt + Delete` | Power menu |
+| `Super + Backspace` | Lock screen |
+| `Super + B` / `Super + C` | Browser / VS Code |
+| `Super + E` / `Super + Alt + E` | Files: yazi / Thunar |
+| `Super + Q` | Close window |
+| `Super + F` / `Super + Alt + F` | Fullscreen / maximize |
+| `Super + Alt + Space` | Toggle floating |
+| `Super + Shift + P` | Pin a floating window on every workspace |
+| `Super + arrows` or `Super + H/J/K/L` | Move focus |
+| `Super + Shift + arrows` | Move window |
+| `Super + 1-0` / `Super + Shift + 1-0` | Go to / move window to workspace |
+| `Ctrl + Super + ←/→` | Previous / next workspace |
 | `Super + S` | Scratchpad |
-| `Super + Shift + S` | Captura congelada: previsualizar ventana al pasar el cursor, clic para capturar o arrastrar región |
-| `Super + Shift + Alt + S` | Captura de región |
-| `Print` | Captura de pantalla completa |
-| `Super + Shift + Print` | Captura del monitor activo |
-| `Super + Alt + R` | Grabar el monitor enfocado con sonido (otra vez = parar) |
-| `Ctrl + Alt + R` | Grabar el monitor enfocado sin sonido |
-| `Super + Shift + Alt + R` | Grabar una región con sonido |
-| `Super + Shift + Alt + P` | Pausar/reanudar la grabación |
-| Teclas multimedia / `Ctrl + Super + Space`, `=`, `-` | Reproducir/pausar, siguiente, anterior (MPRIS, sin playerctl) |
-| `Super + Shift + Return` | Terminal con herdr |
-| `Super + Alt + E` | Archivos (Thunar) |
-| `Ctrl + Alt + Escape` / `Ctrl + Alt + V` | qps (procesos) / pavucontrol |
-| `Super + Shift + M` | Silenciar el audio |
-| `Ctrl + Alt + C` | Borrar todas las notificaciones |
-| `Ctrl + Alt + Delete` | Menú de energía (igual que `Super + Alt + P`) |
-| `Super + Alt + F` | Maximizar (pantalla completa con bordes) |
-| `Super + Shift + P` | Fijar la ventana flotante en todos los workspaces |
-| `Super + Alt + Shift + K` | Mostrar las teclas pulsadas (showmethekey) |
-| `Super + Alt + I` | opencode en la terminal (foot) |
-| `Ctrl + Shift + Alt + V` | Escribir lo último copiado (para campos que no dejan pegar) |
-| `Super + Shift + Q` | Salir de Hyprland |
+| `Super + M` / `Super + D` | Spotify / Vesktop scratchpads |
+| `Ctrl + Shift + Esc` | btop |
+| `Super + Shift + S` | Screenshot: hover a window or drag a region |
+| `Print` / `Super + Shift + Alt + S` | Full screen / region screenshot |
+| `Super + Alt + R` / `Ctrl + Alt + R` | Record the screen with / without sound (again to stop) |
+| `Super + Shift + Alt + R` | Record a region with sound |
+| `Super + Shift + C` | Color picker |
+| `Ctrl + Alt + C` | Clear notifications |
+| `Super + Shift + R` | Restart the shell |
+| `Super + Shift + Q` | Exit Hyprland |
 
-## Shell (Quickshell) — modular, con diseños intercambiables
+---
 
-La shell está en `shell/`, con **Quickshell** (QML/Qt6). Pensada para tener **varios diseños** de
-barra y elegir cuál usar; hoy hay uno: *Dynamic Island*.
+## Customizing
 
-```
-shell/
-├── shell.qml              # entrada: monta 1 barra por monitor con el diseño de Config.design
-├── common/                # Config (diseño activo + ajustes) y Theme (paleta + curvas)
-├── services/              # singletons compartidos por CUALQUIER diseño:
-│   ├── Audio.qml          #   volumen/micro (PipeWire)
-│   ├── Media.qml          #   reproductor activo (MPRIS)
-│   ├── Battery.qml        #   batería (UPower)
-│   ├── Net.qml            #   red (nmcli)
-│   ├── Sys.qml            #   CPU/RAM (/proc)
-│   └── Notifs.qml         #   servidor de notificaciones
-└── designs/
-    └── DynamicIsland.qml  # diseño "island"
-```
+- **Your settings** live in `~/.config/salchipapa-shell/config.json` and change from the Settings app.
+  The installer only copies `defaults/config.json` when you don't have one.
+- **Wallpapers**: add images to `~/Pictures/Wallpapers/<theme>/`. The folder decides which theme
+  shows the wallpaper in the picker.
+- **Themes**: palettes are in `shell/themes/schemes.json` and per-app files in `shell/themes/<theme>/`.
+  See [`shell/themes/README.md`](shell/themes/README.md) to make your own.
+- **Hyprland**: everything is split by topic in `lua/` (see below). Edit and save; Hyprland reloads.
 
-**Cambiar de diseño:** edita `design:` en `shell/common/Config.qml`.
-**Añadir un diseño nuevo:** crea `designs/MiBarra.qml` (un `PanelWindow`) y añádelo al `switch` de
-`shell.qml`. Reutiliza los servicios con `import "../services"`.
+---
 
-### Diseño Dynamic Island
-Píldora flotante centrada arriba (estilo iPhone):
-- **Compacta:** workspace activo + reloj, con puntos de *reproduciendo* (verde) y *micro silenciado* (rojo).
-- **Al pasar el ratón → expande** (rebote Material 3): workspaces clicables, reloj con fecha, título
-  de ventana activa y fila de stats (batería, red, CPU, RAM, volumen).
-- **Peeks contextuales** (se asoma sola y vuelve): al cambiar de canción (con controles ◁ ❚❚ ▷|),
-  al subir/bajar volumen (barra de volumen) y al llegar una notificación.
-- Solo la píldora captura el ratón (`mask`); los clics fuera pasan a las ventanas.
+## Repository structure
 
-> Notificaciones: la shell **es** el servidor de notificaciones, por eso `lua/autostart.lua` **no**
-> lanza dunst (chocarían).
+| Path | Contents |
+|---|---|
+| `hyprland.lua` | Entry point: only `require()`s the modules in `lua/` |
+| `lua/` | Hyprland config by topic: `vars`, `monitors`, `env`, `general`, `misc`, `decoration`, `group`, `animations`, `input`, `windowrules`, `keybinds`, `autostart` |
+| `shell/` | The Quickshell shell: `shell.qml` (entry), `common/` (config and theme), `services/` (audio, media, network, battery…), `designs/` (the island and its panels), `themes/` |
+| `scripts/` | Screenshots, recording, theming (`apply-colors.sh`), wallpapers, lock screen, scratchpads, first run |
+| `bin/` | Personal commands linked into `~/.local/bin` (SDDM/GRUB themes, Thunar actions) |
+| `defaults/` | Starting settings the installer copies: shell, GTK, Qt, btop, Thunar, theme and wallpaper |
+| `assets/` | Fonts (Google Sans Flex, Material Symbols) and avatar |
+| `wallpapers/` | Wallpapers, copied to `~/Pictures/Wallpapers` |
+| `grub/themes/` | GRUB themes |
+| `uwsm/` | Session environment variables (→ `~/.config/uwsm`) |
+| `systemd/` | User service that closes Chromium/Electron apps when you log out |
+| `install.sh` | Installer for Arch Linux |
 
-Probar suelta: `qs -p <repo>/shell/shell.qml` (se recarga sola al guardar).
+> The config uses Hyprland's **Lua** format (`hyprland.lua`); the old `.conf` format is removed in
+> Hyprland 0.57.
 
-## Pendiente
+---
 
-- [ ] Ampliar la barra: bandeja, volumen, batería, red, CPU/RAM
-- [ ] Esquema de color propio (bordes, blur, barra)
-- [ ] Herramienta de fondo de pantalla (hyprpaper o swww)
+## Credits
+
+Created from scratch by **Salchipapa**. Built on:
+
+- [Hyprland](https://hyprland.org/) and [Quickshell](https://quickshell.org/)
+- [caelestia](https://github.com/caelestia-dots): inspiration for the curves and motion
+- [qylock](https://github.com/Darkkal44/qylock): SDDM themes
+- [linux-wallpaperengine](https://github.com/Almamu/linux-wallpaperengine): animated wallpapers
+- [matugen](https://github.com/InioX/matugen): colors from the wallpaper
+- GRUB themes belong to their authors (see each folder in `grub/themes/`) and wallpapers to their artists.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). Third-party GRUB and SDDM themes keep
+their own licenses.
