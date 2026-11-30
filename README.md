@@ -1,11 +1,82 @@
-# Salchipapa-Shell
+<a id="readme-top"></a>
 
-A complete [Hyprland](https://hyprland.org/) desktop for Arch Linux, built from scratch: modular Lua
-config plus its own shell written in [Quickshell](https://quickshell.org/) around a **Dynamic Island**.
-Animations follow the Material 3 curves of [caelestia](https://github.com/caelestia-dots), but the
-shell is independent from it.
+<div align="center">
 
-<!-- Screenshots: save them in images/ with these names and they will show up here. -->
+[![Stars][stars-shield]][stars-url]
+[![Last commit][commit-shield]][commit-url]
+[![License][license-shield]][license-url]
+[![Arch Linux][arch-shield]][arch-url]
+
+<a href="https://github.com/erickm13/Salchipapa-Shell">
+  <img src="images/logo.gif" alt="Salchipapa" width="96" height="96">
+</a>
+
+<h3 align="center">Salchipapa-Shell</h3>
+
+<p align="center">
+  A complete Hyprland desktop for Arch Linux, with its own Quickshell shell built around a Dynamic Island.
+  <br />
+  <a href="#installation"><strong>Install »</strong></a>
+  <br />
+  <br />
+  <a href="#screenshots">Screenshots</a>
+  &middot;
+  <a href="#try-it-without-installing">Try it</a>
+  &middot;
+  <a href="#keybinds">Keybinds</a>
+  &middot;
+  <a href="https://github.com/erickm13/Salchipapa-Shell/issues/new?labels=bug">Report a bug</a>
+</p>
+</div>
+
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#built-with">Built With</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#try-it-without-installing">Try it without installing</a></li>
+        <li><a href="#installation">Installation</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#usage">Usage</a>
+      <ul>
+        <li><a href="#keybinds">Keybinds</a></li>
+        <li><a href="#customizing">Customizing</a></li>
+      </ul>
+    </li>
+    <li><a href="#repository-structure">Repository Structure</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
+
+---
+
+## About The Project
+
+Salchipapa-Shell is a [Hyprland](https://hyprland.org/) desktop built from scratch: a modular Lua
+config plus its own shell written in [Quickshell](https://quickshell.org/). Everything happens in a
+**Dynamic Island** at the top of the screen. Animations follow the Material 3 curves of
+[caelestia](https://github.com/caelestia-dots), but the shell is independent from it.
+
+It pairs with [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my terminal setup
+(fish, foot, Neovim…), which the installer offers at the end.
+
+### Screenshots
+
+<!-- Save the screenshots in images/ with these names and they will show up here. -->
 <p align="center">
   <img src="images/desktop.png" width="49%" alt="Desktop">
   <img src="images/island.png" width="49%" alt="Dynamic Island">
@@ -14,9 +85,7 @@ shell is independent from it.
   <img src="images/themes.png" width="49%" alt="Theme picker">
 </p>
 
----
-
-## Features
+### Features
 
 - **Dynamic Island**: a floating pill at the top that expands on hover (workspaces, clock, window
   title, battery, network, CPU, RAM, volume) and peeks on its own for song changes, volume and
@@ -43,9 +112,21 @@ shell is independent from it.
 - **Thunar** with extra actions: Extract here / to folder, compress and merge PDFs, convert and resize
   images, copy path, open in Neovim or in a terminal.
 
+### Built With
+
+* [![Hyprland][hyprland-shield]][hyprland-url]
+* [![Quickshell][quickshell-shield]][quickshell-url]
+* [![Lua][lua-shield]][lua-url]
+* [![Bash][bash-shield]][bash-url]
+* [![Python][python-shield]][python-url]
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ---
 
-## Requirements
+## Getting Started
+
+### Prerequisites
 
 - **Arch Linux**, ideally a fresh install (the installer uses `pacman` and the AUR).
 - A normal user with `sudo`. **Do not run the installer as root.**
@@ -61,9 +142,7 @@ shell is independent from it.
 > first, but it is meant for a machine you are setting up, not one you depend on.
 > Read [`install.sh`](install.sh) before running it.
 
----
-
-## Try it without installing
+### Try it without installing
 
 If you already have Hyprland and Quickshell:
 
@@ -82,9 +161,7 @@ Hyprland -c "$PWD/hyprland.lua"
 Some panels need the tools the installer brings (`matugen`, `cliphist`, `gpu-screen-recorder`,
 `brightnessctl`…); without them those panels simply stay empty.
 
----
-
-## Install
+### Installation
 
 ```sh
 git clone https://github.com/erickm13/Salchipapa-Shell ~/proyects/Salchipapa-Shell
@@ -95,7 +172,7 @@ You can clone it anywhere: `~/.config/hypr` becomes a symlink to the repo, so **
 the folder afterwards**. Reboot when it finishes; SDDM logs you into Hyprland and the first start
 applies the wallpaper and the theme.
 
-### What the installer does
+#### What the installer does
 
 | Step | Details |
 |---|---|
@@ -110,15 +187,19 @@ applies the wallpaper and the theme.
 - **Backups**: anything it replaces is renamed to `<path>.bak-<date>`.
 - **Log**: `~/.cache/salchipapa-shell/install-<date>.log`.
 
-### Undo
+#### Undo
 
 There is no uninstaller. To go back, remove the links (`~/.config/hypr`, `~/.config/uwsm` and the
 scripts in `~/.local/bin` that point to this repo), restore the `.bak-<date>` copies and pick another
 session in SDDM.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ---
 
-## Keybinds
+## Usage
+
+### Keybinds
 
 Press **`Super + /`** to open the full, searchable list. The main ones:
 
@@ -157,9 +238,7 @@ Press **`Super + /`** to open the full, searchable list. The main ones:
 | `Super + Shift + R` | Restart the shell |
 | `Super + Shift + Q` | Exit Hyprland |
 
----
-
-## Customizing
+### Customizing
 
 - **Your settings** live in `~/.config/salchipapa-shell/config.json` and change from the Settings app.
   The installer only copies `defaults/config.json` when you don't have one.
@@ -169,9 +248,11 @@ Press **`Super + /`** to open the full, searchable list. The main ones:
   See [`shell/themes/README.md`](shell/themes/README.md) to make your own.
 - **Hyprland**: everything is split by topic in `lua/` (see below). Edit and save; Hyprland reloads.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ---
 
-## Repository structure
+## Repository Structure
 
 | Path | Contents |
 |---|---|
@@ -191,22 +272,55 @@ Press **`Super + /`** to open the full, searchable list. The main ones:
 > The config uses Hyprland's **Lua** format (`hyprland.lua`); the old `.conf` format is removed in
 > Hyprland 0.57.
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ---
 
-## Credits
+## Contributing
 
-Created from scratch by **Salchipapa**. Built on:
-
-- [Hyprland](https://hyprland.org/) and [Quickshell](https://quickshell.org/)
-- [caelestia](https://github.com/caelestia-dots): inspiration for the curves and motion
-- [qylock](https://github.com/Darkkal44/qylock): SDDM themes
-- [linux-wallpaperengine](https://github.com/Almamu/linux-wallpaperengine): animated wallpapers
-- [matugen](https://github.com/InioX/matugen): colors from the wallpaper
-- GRUB themes belong to their authors (see each folder in `grub/themes/`) and wallpapers to their artists.
+This is my personal desktop, but issues and pull requests are welcome. If something fails, open an
+[issue](https://github.com/erickm13/Salchipapa-Shell/issues/new?labels=bug) with the install log
+(`~/.cache/salchipapa-shell/install-<date>.log`).
 
 ---
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE). Third-party GRUB and SDDM themes keep
-their own licenses.
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information. Third-party GRUB
+and SDDM themes keep their own licenses.
+
+---
+
+## Acknowledgments
+
+Created from scratch by **Salchipapa** · [@erickm13](https://github.com/erickm13)
+
+* [Hyprland](https://hyprland.org/) and [Quickshell](https://quickshell.org/)
+* [caelestia](https://github.com/caelestia-dots): inspiration for the curves and motion
+* [qylock](https://github.com/Darkkal44/qylock): SDDM themes
+* [linux-wallpaperengine](https://github.com/Almamu/linux-wallpaperengine): animated wallpapers
+* [matugen](https://github.com/InioX/matugen): colors from the wallpaper
+* GRUB themes belong to their authors (see each folder in `grub/themes/`) and wallpapers to their artists
+* [Best-README-Template](https://github.com/othneildrew/Best-README-Template) for this README's layout
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- MARKDOWN LINKS & IMAGES -->
+[stars-shield]: https://img.shields.io/github/stars/erickm13/Salchipapa-Shell?style=for-the-badge
+[stars-url]: https://github.com/erickm13/Salchipapa-Shell/stargazers
+[commit-shield]: https://img.shields.io/github/last-commit/erickm13/Salchipapa-Shell?style=for-the-badge
+[commit-url]: https://github.com/erickm13/Salchipapa-Shell/commits/main
+[license-shield]: https://img.shields.io/github/license/erickm13/Salchipapa-Shell?style=for-the-badge
+[license-url]: https://github.com/erickm13/Salchipapa-Shell/blob/main/LICENSE
+[arch-shield]: https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white
+[arch-url]: https://archlinux.org/
+[hyprland-shield]: https://img.shields.io/badge/Hyprland-58E1FF?style=for-the-badge&logo=hyprland&logoColor=black
+[hyprland-url]: https://hyprland.org/
+[quickshell-shield]: https://img.shields.io/badge/Quickshell_(QML)-41CD52?style=for-the-badge&logo=qt&logoColor=white
+[quickshell-url]: https://quickshell.org/
+[lua-shield]: https://img.shields.io/badge/Lua-2C2D72?style=for-the-badge&logo=lua&logoColor=white
+[lua-url]: https://www.lua.org/
+[bash-shield]: https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white
+[bash-url]: https://www.gnu.org/software/bash/
+[python-shield]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
+[python-url]: https://www.python.org/
