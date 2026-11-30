@@ -76,14 +76,32 @@ It pairs with [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my
 
 ### Screenshots
 
-<!-- Save the screenshots in images/ with these names and they will show up here. -->
 <p align="center">
-  <img src="images/desktop.png" width="49%" alt="Desktop">
-  <img src="images/island.png" width="49%" alt="Dynamic Island">
-  <br>
-  <img src="images/launcher.png" width="49%" alt="Launcher">
-  <img src="images/themes.png" width="49%" alt="Theme picker">
+  <img src="images/desktop.jpg" alt="Desktop">
 </p>
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="images/island.jpg" alt="Dynamic Island (hover)"><br><sub><b>Dynamic Island (hover)</b></sub></td>
+    <td align="center" width="50%"><img src="images/control-center.jpg" alt="Control center"><br><sub><b>Control center</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="images/launcher.jpg" alt="Launcher"><br><sub><b>Launcher</b></sub></td>
+    <td align="center" width="50%"><img src="images/music.jpg" alt="Music panel with synced lyrics"><br><sub><b>Music panel with synced lyrics</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="images/settings.jpg" alt="Settings"><br><sub><b>Settings</b></sub></td>
+    <td align="center" width="50%"><img src="images/wallpapers.jpg" alt="Wallpaper picker"><br><sub><b>Wallpaper picker</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="images/themes.jpg" alt="Theme picker"><br><sub><b>Theme picker</b></sub></td>
+    <td align="center" width="50%"><img src="images/performance.jpg" alt="Performance monitor"><br><sub><b>Performance monitor</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="images/keybinds.jpg" alt="Keybind glossary"><br><sub><b>Keybind glossary</b></sub></td>
+    <td align="center" width="50%"><img src="images/terminal.jpg" alt="Terminal with key-cast overlay"><br><sub><b>Terminal with key-cast overlay</b></sub></td>
+  </tr>
+</table>
 
 ### Features
 
