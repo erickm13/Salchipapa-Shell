@@ -197,7 +197,7 @@ applies the wallpaper and the theme.
 |---|---|
 | Packages | Hyprland, uwsm, SDDM, Quickshell, PipeWire, NetworkManager, Bluetooth, fonts, icons and everything the island and scripts use. GPU drivers by detection; `asusctl` only on ASUS laptops. |
 | AUR | Installs `yay` if there is no AUR helper, then `qtengine`, Bibata cursor, `papirus-folders`, fonts, Spotify, Vesktop, VS Code and `linux-wallpaperengine-git`. |
-| Your files | Fonts, wallpapers (`~/Pictures/Wallpapers`), avatar (`~/.face`), shell settings, GTK, Qt, cursor, Thunar actions and bookmarks, imv as the image viewer. |
+| Your files | Fonts, a starter wallpaper and avatar with the mascot (`~/Pictures/Wallpapers/salchipapa/`, `~/.face`), shell settings, GTK, Qt, cursor, Thunar actions and bookmarks, imv as the image viewer. |
 | Links | `~/.config/hypr` → this repo, `~/.config/uwsm` → `uwsm/`, scripts in `bin/` → `~/.local/bin`. |
 | System | `multilib`, SDDM theme and default session, GRUB theme, `sudoers` rules, VirtualBox setup, services (NetworkManager, bluetooth, power-profiles-daemon, sddm). |
 | Optional | At the end it offers to install [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my terminal setup (fish, foot, Neovim, CLI tools). Choose **Foot** as the terminal. |
@@ -272,8 +272,10 @@ Press **`Super + /`** to open the full, searchable list. The main ones:
 
 - **Your settings** live in `~/.config/salchipapa-shell/config.json` and change from the Settings app.
   The installer only copies `defaults/config.json` when you don't have one.
-- **Wallpapers**: add images to `~/Pictures/Wallpapers/<theme>/`. The folder decides which theme
-  shows the wallpaper in the picker.
+- **Wallpapers**: the repo only ships a starter wallpaper with the mascot. Add your own images to
+  `~/Pictures/Wallpapers/<theme>/` (for example `~/Pictures/Wallpapers/gruvbox/`); the folder decides
+  which theme shows each wallpaper in the picker (`Super + W`). [wallhaven.cc](https://wallhaven.cc)
+  is a good place to find them. The ones in the screenshots are not included.
 - **Themes**: palettes are in `shell/themes/schemes.json` and per-app files in `shell/themes/<theme>/`.
   See [`shell/themes/README.md`](shell/themes/README.md) to make your own.
 - **Hyprland**: everything is split by topic in `lua/` (see below). Edit and save; Hyprland reloads.
@@ -292,8 +294,7 @@ Press **`Super + /`** to open the full, searchable list. The main ones:
 | `scripts/` | Screenshots, recording, theming (`apply-colors.sh`), wallpapers, lock screen, scratchpads, first run |
 | `bin/` | Personal commands linked into `~/.local/bin` (SDDM/GRUB themes, Thunar actions) |
 | `defaults/` | Starting settings the installer copies: shell, GTK, Qt, btop, Thunar, theme and wallpaper |
-| `assets/` | Fonts (Google Sans Flex, Material Symbols) and avatar |
-| `wallpapers/` | Wallpapers, copied to `~/Pictures/Wallpapers` |
+| `assets/` | Fonts (Google Sans Flex, Material Symbols), the starter wallpaper and the avatar |
 | `grub/themes/` | GRUB themes |
 | `uwsm/` | Session environment variables (→ `~/.config/uwsm`) |
 | `systemd/` | User service that closes Chromium/Electron apps when you log out |
@@ -330,7 +331,7 @@ Created from scratch by **Salchipapa** · [@erickm13](https://github.com/erickm1
 * [qylock](https://github.com/Darkkal44/qylock): SDDM themes
 * [linux-wallpaperengine](https://github.com/Almamu/linux-wallpaperengine): animated wallpapers
 * [matugen](https://github.com/InioX/matugen): colors from the wallpaper
-* GRUB themes belong to their authors (see each folder in `grub/themes/`) and wallpapers to their artists
+* GRUB themes belong to their authors (see each folder in `grub/themes/`)
 * [Best-README-Template](https://github.com/othneildrew/Best-README-Template) for this README's layout
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

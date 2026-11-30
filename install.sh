@@ -271,8 +271,11 @@ install_fonts() {
 install_wallpapers() {
     local dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Wallpapers"
     mkdir -p "$dir" "${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
-    rsync -a --ignore-existing "$REPO/wallpapers/" "$dir/"
-    [ -e "$HOME/.face" ] || cp "$REPO/assets/face.jpg" "$HOME/.face"
+    # Un fondo propio (la mascota) para el primer arranque; los demás los pone cada uno en
+    # ~/Pictures/Wallpapers/<tema>/ (la carpeta decide con qué tema sale en Super+W)
+    mkdir -p "$dir/salchipapa"
+    [ -e "$dir/salchipapa/salchipapa-shell.jpg" ] || cp "$REPO/assets/wallpaper.jpg" "$dir/salchipapa/salchipapa-shell.jpg"
+    [ -e "$HOME/.face" ] || cp "$REPO/assets/face.png" "$HOME/.face"
 }
 
 install_configs() {
@@ -499,7 +502,7 @@ step "Marcar los paquetes como instalados a mano" mark_explicit
 
 section "Archivos del usuario"
 step "Fuentes (Google Sans Flex, Material Symbols)" install_fonts
-step "Fondos de pantalla y avatar" install_wallpapers
+step "Fondo de pantalla y avatar" install_wallpapers
 step "Configs: Hyprland, uwsm, shell, monitores, GTK, Qt, btop, cursor" install_configs
 step "Scripts de bin/ en ~/.local/bin" install_bin
 step "Cerrar las apps de Chromium al salir de la sesión (systemd)" install_session_cleanup
