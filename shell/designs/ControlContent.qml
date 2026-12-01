@@ -362,7 +362,10 @@ Item {
                 id: nItem
                 required property var modelData
                 width: ListView.view.width
-                    height: Config.notificationShowBody && (modelData.body || "").length > 0 ? 58 : 50
+                // Una línea por campo: los saltos de línea del cuerpo desbordaban la fila
+                readonly property string summaryLine: root.oneLine(modelData.summary)
+                readonly property string bodyLine: Config.notificationShowBody ? root.oneLine(modelData.body) : ""
+                height: Math.max(Math.round(50 * root.uiScale), nText.implicitHeight + Math.round(16 * root.uiScale))
                 radius: 12
                 color: Qt.rgba(1, 1, 1, nHover.containsMouse ? 0.08 : 0.04)
                 Behavior on color {
@@ -386,6 +389,7 @@ Item {
                 }
 
                 Column {
+                    id: nText
                     anchors.left: parent.left
                     anchors.right: nClose.left
                     anchors.verticalCenter: parent.verticalCenter
@@ -401,11 +405,12 @@ Item {
                         font.pixelSize: Theme.fontPx((11) * root.uiScale)
                         font.bold: true
                         elide: Text.ElideRight
+                        maximumLineCount: 1
                     }
                     Text {
                         font.family: Theme.bodyFontFamily
                         width: parent.width
-                        text: nItem.modelData.summary || (Config.notificationShowBody ? nItem.modelData.body : "") || ""
+                        text: nItem.summaryLine || nItem.bodyLine
                         color: "#ffffff"
                         font.pixelSize: Theme.fontPx((12) * root.uiScale)
                         elide: Text.ElideRight
@@ -413,11 +418,11 @@ Item {
                     Text {
                         font.family: Theme.bodyFontFamily
                         width: parent.width
-                        text: Config.notificationShowBody ? (nItem.modelData.body || "") : ""
+                        text: nItem.summaryLine.length > 0 ? nItem.bodyLine : ""
                         color: Theme.secondaryText
                         font.pixelSize: Theme.fontPx((11) * root.uiScale)
                         elide: Text.ElideRight
-                        visible: text.length > 0 && text !== nItem.modelData.summary
+                        visible: text.length > 0 && text !== nItem.summaryLine
                     }
                 }
 
@@ -441,6 +446,11 @@ Item {
                 }
             }
         }
+    }
+
+    // Texto en una sola línea (sin saltos ni espacios repetidos) para filas de altura fija
+    function oneLine(s): string {
+        return String(s || "").replace(/\s+/g, " ").trim();
     }
 
     // ================= Sub-componentes =================
