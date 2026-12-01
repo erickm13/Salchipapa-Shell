@@ -72,6 +72,34 @@ ok() { echo -e "  ${GREEN}✔${RESET} $1"; }
 warn() { echo -e "  ${YELLOW}⚠${RESET} $1"; }
 fail() { echo -e "  ${RED}✖${RESET} $1"; }
 
+# Cabecera: la mascota de la isla (shell/assets/mascot/salchipapa.png) en medios bloques de color
+show_header() {
+    local art=(
+        $'      \e[38;2;250;205;72m██\e[0m    \e[38;2;250;205;72m██\e[0m'
+        $'      \e[38;2;250;205;72m██\e[0m    \e[38;2;250;205;72m██\e[0m\e[38;2;218;165;34m██\e[0m'
+        $'    \e[38;2;222;104;62m████████████\e[0m'
+        $'  \e[38;2;222;104;62m██\e[0m\e[38;2;244;152;112m██\e[0m\e[38;2;222;104;62m████████████\e[0m'
+        $'  \e[38;2;222;104;62m██\e[0m\e[38;2;244;152;112m██\e[0m\e[38;2;222;104;62m████\e[0m\e[38;2;255;255;255m██\e[0m\e[38;2;40;24;20m██\e[0m\e[38;2;255;255;255m██\e[0m\e[38;2;40;24;20m██\e[0m'
+        $'  \e[38;2;222;104;62m██\e[0m\e[38;2;244;152;112m██\e[0m\e[38;2;222;104;62m████\e[0m\e[38;2;40;24;20m████████\e[0m'
+        $'  \e[38;2;222;104;62m████████████████\e[0m'
+        $'  \e[38;2;222;104;62m████████████\e[0m\e[38;2;40;24;20m██\e[0m\e[38;2;222;104;62m██\e[0m'
+        $'  \e[38;2;170;70;36m██\e[0m\e[38;2;222;104;62m████████████\e[0m\e[38;2;170;70;36m██\e[0m'
+        $'    \e[38;2;170;70;36m████████████\e[0m'
+        $'    \e[38;2;218;165;34m██\e[0m        \e[38;2;218;165;34m██\e[0m'
+        $'    \e[38;2;250;205;72m████\e[0m      \e[38;2;250;205;72m████\e[0m'
+    )
+    local text=("" "" "" "" ""
+        "${CYAN}${BOLD}S A L C H I P A P A . S H E L L${RESET}"
+        "${DIM}Hyprland + Quickshell · installer${RESET}")
+    local i
+    echo
+    for i in "${!art[@]}"; do
+        # el arte ocupa 18 columnas: el texto va siempre en la misma
+        printf '%s\e[19G    %s\n' "${art[$i]}" "${text[$i]:-}"
+    done
+    echo -e "  ${DIM}──────────────────────────────────────────────${RESET}"
+}
+
 # step "descripción" comando...: lo ejecuta mostrando su salida (y al log) y anota si falla.
 # SALCHIPAPA_QUIET=1: solo ✔/✖ por paso, la salida va solo al log
 step() {
@@ -696,8 +724,8 @@ if [ "${1:-}" = "--pulled" ]; then
     shift
 fi
 
-echo -e "${BOLD}Salchipapa-Shell${RESET} ${DIM}— installer${RESET}"
-echo -e "${DIM}Repo: $REPO · Log: $LOG${RESET}"
+show_header
+echo -e "  ${DIM}Repo: $REPO · Log: $LOG${RESET}"
 
 action="${1:-}"
 [ -n "$action" ] || action=$(menu)
