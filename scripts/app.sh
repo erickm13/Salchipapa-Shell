@@ -7,11 +7,12 @@
 # Siempre en segundo plano: `uwsm app` espera a que la app termine, y scratch.sh se quedaría bloqueado
 # Si el programa no está instalado (las apps de los atajos son opcionales: Spotify, Vesktop, VS Code…),
 # avisar en la isla en vez de no hacer nada
+. "$(dirname "$(readlink -f "$0")")/i18n.sh" # t "…": mensajes en el idioma de la shell
 case "$1" in
 *.desktop) ;;
 *) if ! command -v "$1" >/dev/null; then
-    notify-send -a "Salchipapa Shell" -i dialog-information "$1 is not installed" \
-        "Install it to use this shortcut." 2>/dev/null || true
+    notify-send -a "Salchipapa Shell" -i dialog-information "$(t "{app} is not installed" app "$1")" \
+        "$(t "Install it to use this shortcut.")" 2>/dev/null || true
     exit 1
 fi ;;
 esac

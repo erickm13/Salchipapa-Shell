@@ -8,7 +8,7 @@
 set -eu
 
 if [ "$(id -u)" -ne 0 ]; then
-    echo "Ejecútalo con sudo:  sudo bash scripts/instalar-papirus-sudo.sh" >&2
+    echo "Run it with sudo:  sudo bash scripts/instalar-papirus-sudo.sh" >&2
     exit 1
 fi
 
@@ -26,10 +26,10 @@ printf '%s ALL=(root) NOPASSWD: %s\n' "$user_name" "$helper" >"$tmp"
 # Validar la sintaxis ANTES de instalar (nunca dejar un sudoers roto).
 if visudo -cf "$tmp" >/dev/null; then
     install -m 0440 -o root -g root "$tmp" "$file"
-    echo "OK: regla creada en $file"
-    echo "    $user_name puede ejecutar '$helper <color>' como root sin contraseña."
-    echo "    A partir de ahora el color de las carpetas seguirá al tema."
+    echo "OK: rule created in $file"
+    echo "    $user_name can run '$helper <colour>' as root without a password."
+    echo "    From now on the folder colour follows the theme."
 else
-    echo "ERROR: la regla sudoers no es válida; no se instaló nada." >&2
+    echo "ERROR: the sudoers rule is not valid; nothing was installed." >&2
     exit 1
 fi

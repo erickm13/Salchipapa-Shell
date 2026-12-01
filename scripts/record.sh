@@ -9,6 +9,7 @@
 # Se llama a /usr/bin/gpu-screen-recorder directamente (sin prime-run: graba en la GPU del monitor)
 # y con la salida a un log: si hereda una tubería que se cierra, muere con SIGPIPE.
 set -euo pipefail
+. "$(dirname "$(readlink -f "$0")")/i18n.sh" # t "…": mensajes en el idioma de la shell
 
 state_dir="$HOME/.local/state/salchipapa-shell"
 state="$state_dir/recording"
@@ -37,13 +38,13 @@ stop() {
         sleep 0.1
     done
     [ -s "$file" ] || {
-        notify-send -u critical -i dialog-error "Grabación" "No se guardó el vídeo (ver $log)"
+        notify-send -u critical -i dialog-error "$(t "Recording")" "$(t "The video was not saved (see {log})" log "$log")"
         exit 1
     }
     # Clic en la notificación = ver el vídeo; acciones para abrir la carpeta o borrarlo
     (
-        act=$(notify-send -i media-record -A default=Ver -A open=Carpeta -A delete=Borrar \
-            "Grabación guardada" "$(basename "$file")" || true)
+        act=$(notify-send -i media-record -A default="$(t "View")" -A open="$(t "Folder")" -A delete="$(t "Delete")" \
+            "$(t "Recording saved")" "$(basename "$file")" || true)
         case "$act" in
         default) xdg-open "$file" ;;
         open) xdg-open "$dir" ;;
@@ -75,7 +76,7 @@ start() {
     pid=$!
     sleep 1
     if ! kill -0 "$pid" 2>/dev/null; then
-        notify-send -u critical -i dialog-error "Grabación" "gpu-screen-recorder no arrancó: $(tail -n 2 "$log" | tr '\n' ' ')"
+        notify-send -u critical -i dialog-error "$(t "Recording")" "$(t "gpu-screen-recorder did not start: {err}" err "$(tail -n 2 "$log" | tr '\n' ' ')")"
         exit 1
     fi
     jq -n --argjson pid "$pid" --argjson start "$(date +%s)" --arg file "$file" \

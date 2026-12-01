@@ -35,79 +35,79 @@ FloatingWindow {
     // (win.category === N), así que al reordenar hay que renumerar esas condiciones.
     readonly property var categories: [
         {
-            name: "Appearance",
+            name: I18n.t("Appearance"),
             icon: "palette",
-            desc: "Colors, theme and wallpaper."
+            desc: I18n.t("Colors, theme and wallpaper.")
         },
         {
-            name: "Bar & Island",
+            name: I18n.t("Bar & Island"),
             icon: "crop_16_9",
-            desc: "Island shape and size, notch and Game Mode bar."
+            desc: I18n.t("Island shape and size, notch and Game Mode bar.")
         },
         {
-            name: "Display",
+            name: I18n.t("Display"),
             icon: "monitor",
-            desc: "Monitor position, resolution, refresh rate and orientation."
+            desc: I18n.t("Monitor position, resolution, refresh rate and orientation.")
         },
         {
-            name: "Wi-Fi",
+            name: I18n.t("Wi-Fi"),
             icon: "wifi",
-            desc: "Turn Wi-Fi on or off and connect to networks."
+            desc: I18n.t("Turn Wi-Fi on or off and connect to networks.")
         },
         {
-            name: "Bluetooth",
+            name: I18n.t("Bluetooth"),
             icon: "bluetooth",
-            desc: "Turn Bluetooth on or off, pair and connect devices."
+            desc: I18n.t("Turn Bluetooth on or off, pair and connect devices.")
         },
         {
-            name: "Notifications",
+            name: I18n.t("Notifications"),
             icon: "notifications",
-            desc: "Notifications and Do Not Disturb."
+            desc: I18n.t("Notifications and Do Not Disturb.")
         },
         {
-            name: "Media",
+            name: I18n.t("Media"),
             icon: "music_note",
-            desc: "Media player and controls."
+            desc: I18n.t("Media player and controls.")
         },
         {
-            name: "Control Center",
+            name: I18n.t("Control Center"),
             icon: "tune",
-            desc: "Quick toggles and control center layout."
+            desc: I18n.t("Quick toggles and control center layout.")
         },
         {
-            name: "Lock Screen",
+            name: I18n.t("Lock Screen"),
             icon: "lock",
-            desc: "Lock screen clock, background and content."
+            desc: I18n.t("Lock screen clock, background and content.")
         },
         {
-            name: "Clock & Date",
+            name: I18n.t("Clock & Date"),
             icon: "schedule",
-            desc: "Clock, time format and calendar."
+            desc: I18n.t("Clock, time format and calendar.")
         },
         {
-            name: "Launcher",
+            name: I18n.t("Launcher"),
             icon: "search",
-            desc: "Size of the app launcher (Super + Space)."
+            desc: I18n.t("Size of the app launcher (Super + Space).")
         },
         {
-            name: "Motion",
+            name: I18n.t("Motion"),
             icon: "animation",
-            desc: "Animations and transitions."
+            desc: I18n.t("Animations and transitions.")
         },
         {
-            name: "System",
+            name: I18n.t("System"),
             icon: "settings",
-            desc: "Touchpad, blur, processes and shell info."
+            desc: I18n.t("Touchpad, blur, processes and shell info.")
         },
         {
-            name: "Login & Boot",
+            name: I18n.t("Login & Boot"),
             icon: "login",
-            desc: "Login (SDDM) and boot (GRUB) themes."
+            desc: I18n.t("Login (SDDM) and boot (GRUB) themes.")
         },
         {
-            name: "Shortcuts",
+            name: I18n.t("Shortcuts"),
             icon: "keyboard",
-            desc: "Which apps appear in the shortcuts glossary (Super + /)."
+            desc: I18n.t("Which apps appear in the shortcuts glossary (Super + /).")
         }
     ]
 
@@ -499,7 +499,7 @@ FloatingWindow {
                     Keys.onEnterPressed: enterContent()
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Search"
+                        text: I18n.t("Search")
                         color: Theme.secondaryText
                         font: parent.font
                         visible: parent.text.length === 0
@@ -554,7 +554,7 @@ FloatingWindow {
                     }
                     Text {
                         width: parent.width
-                        text: "Salchipapa Shell"
+                        text: I18n.t("Salchipapa Shell")
                         color: Theme.secondaryText
                         elide: Text.ElideRight
                         font.family: Theme.bodyFontFamily
@@ -726,12 +726,12 @@ FloatingWindow {
                     // ---- Bar & Island ----
                     SectionTitle {
                         visible: win.category === 1
-                        text: "Island"
+                        text: I18n.t("Island")
                     }
                     ToggleRow {
                         visible: win.category === 1
                         width: parent.width
-                        label: "Notch mode"
+                        label: I18n.t("Notch mode")
                         checked: Config.notchMode
                         onToggled: Config.opt.notchMode = !Config.opt.notchMode
                     }
@@ -740,11 +740,11 @@ FloatingWindow {
                     ChoiceRow {
                         visible: win.category === 1
                         width: parent.width
-                        label: "Island on"
+                        label: I18n.t("Island on")
                         options: [
-                            { value: "all", label: "All monitors" },
-                            { value: "primary", label: "Primary monitor" },
-                            { value: "focus", label: "Focused monitor" }
+                            { value: "all", label: I18n.t("All monitors") },
+                            { value: "primary", label: I18n.t("Primary monitor") },
+                            { value: "focus", label: I18n.t("Focused monitor") }
                         ]
                         current: Config.islandAllScreens ? "all" : (Config.islandFollowFocus ? "focus" : "primary")
                         onPicked: value => {
@@ -755,35 +755,35 @@ FloatingWindow {
                     ToggleRow {
                         visible: win.category === 1
                         width: parent.width
-                        label: "Close panels on outside click"
+                        label: I18n.t("Close panels on outside click")
                         checked: Config.islandCloseOnClickOutside
                         onToggled: Config.opt.islandCloseOnClickOutside = !Config.islandCloseOnClickOutside
                     }
                     SectionTitle {
                         visible: win.category === 1
-                        text: "Indicators"
+                        text: I18n.t("Indicators")
                     }
                     SettingChipsRow {
                         visible: win.category === 1
                         card: true
-                        label: "Show in the island"
-                        hint: "What appears next to the clock while the island is at rest."
+                        label: I18n.t("Show in the island")
+                        hint: I18n.t("What appears next to the clock while the island is at rest.")
                         chips: [
-                            { label: "Battery percentage", key: "clockShowBatteryPercent" },
-                            { label: "Now playing", key: "clockShowNowPlaying" },
-                            { label: "Unread notifications", key: "clockShowUnreadNotifs" },
-                            { label: "Bluetooth", key: "clockShowBluetooth" },
-                            { label: "Downloads", key: "clockShowDownloads" }
+                            { label: I18n.t("Battery percentage"), key: "clockShowBatteryPercent" },
+                            { label: I18n.t("Now playing"), key: "clockShowNowPlaying" },
+                            { label: I18n.t("Unread notifications"), key: "clockShowUnreadNotifs" },
+                            { label: I18n.t("Bluetooth"), key: "clockShowBluetooth" },
+                            { label: I18n.t("Downloads"), key: "clockShowDownloads" }
                         ]
                     }
                     SectionTitle {
                         visible: win.category === 1
-                        text: "Mascot"
+                        text: I18n.t("Mascot")
                     }
                     ToggleRow {
                         visible: win.category === 1
                         width: parent.width
-                        label: "Mascot"
+                        label: I18n.t("Mascot")
                         checked: Config.mascotEnabled
                         onToggled: Config.opt.mascotEnabled = !Config.mascotEnabled
                     }
@@ -799,8 +799,8 @@ FloatingWindow {
                         color: Theme.panelCard
                         readonly property var options: {
                             const list = [
-                                { value: "random", label: "Random", icon: "" },
-                                { value: "", label: "Salchipapa", icon: Qt.resolvedUrl("../assets/mascot/salchipapa.png") }
+                                { value: "random", label: I18n.t("Random"), icon: "" },
+                                { value: "", label: I18n.t("Salchipapa"), icon: Qt.resolvedUrl("../assets/mascot/salchipapa.png") }
                             ];
                             for (let i = 0; i < mascotFiles.count; i++) {
                                 const base = mascotFiles.get(i, "fileName").replace(/\.png$/i, "");
@@ -822,7 +822,7 @@ FloatingWindow {
                         Text {
                             x: 16
                             y: 14
-                            text: "Mascot character"
+                            text: I18n.t("Mascot character")
                             color: "#ffffff"
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: Theme.fontPx(14)
@@ -831,7 +831,7 @@ FloatingWindow {
                             anchors.right: parent.right
                             anchors.rightMargin: 16
                             y: 15
-                            text: (mascotPicker.options.find(o => o.value === Config.mascotSprite)?.label ?? "Custom") + " · " + mascotPicker.options.length
+                            text: (mascotPicker.options.find(o => o.value === Config.mascotSprite)?.label ?? I18n.t("Custom")) + " · " + mascotPicker.options.length
                             color: Theme.secondaryText
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: Theme.fontPx(12)
@@ -911,15 +911,15 @@ FloatingWindow {
                     SubsectionRow {
                         visible: win.category === 1
                         width: parent.width
-                        label: "Size & spacing"
-                        hint: "Island height, width, gaps and padding"
+                        label: I18n.t("Size & spacing")
+                        hint: I18n.t("Island height, width, gaps and padding")
                         open: win.openIslandSize || Overlay.settingsRevealAll
                         onToggled: win.openIslandSize = !win.openIslandSize
                     }
                     PxSlider {
                         visible: win.category === 1 && (win.openIslandSize || Overlay.settingsRevealAll)
                         width: parent.width
-                        label: "Bar height"
+                        label: I18n.t("Bar height")
                         from: 20
                         to: 60
                         value: Config.barHeight
@@ -928,7 +928,7 @@ FloatingWindow {
                     PxSlider {
                         visible: win.category === 1 && (win.openIslandSize || Overlay.settingsRevealAll)
                         width: parent.width
-                        label: "Collapsed width"
+                        label: I18n.t("Collapsed width")
                         from: 60
                         to: 420
                         value: Config.collapsedWidth
@@ -937,7 +937,7 @@ FloatingWindow {
                     PxSlider {
                         visible: win.category === 1 && (win.openIslandSize || Overlay.settingsRevealAll)
                         width: parent.width
-                        label: "Expanded height"
+                        label: I18n.t("Expanded height")
                         from: 120
                         to: 260
                         value: Config.expandedHeight
@@ -946,7 +946,7 @@ FloatingWindow {
                     PxSlider {
                         visible: win.category === 1 && (win.openIslandSize || Overlay.settingsRevealAll)
                         width: parent.width
-                        label: "Edge gap"
+                        label: I18n.t("Edge gap")
                         from: 0
                         to: 40
                         value: Config.topMargin
@@ -955,7 +955,7 @@ FloatingWindow {
                     PxSlider {
                         visible: win.category === 1 && (win.openIslandSize || Overlay.settingsRevealAll)
                         width: parent.width
-                        label: "Inner padding"
+                        label: I18n.t("Inner padding")
                         from: 4
                         to: 30
                         value: Config.innerPadding
@@ -965,12 +965,12 @@ FloatingWindow {
                     // ---- Media ----
                     SectionTitle {
                         visible: win.category === 6
-                        text: "Layout"
+                        text: I18n.t("Layout")
                     }
                     PxSlider {
                         visible: win.category === 6
                         width: parent.width
-                        label: "Title width"
+                        label: I18n.t("Title width")
                         from: 60
                         to: 240
                         value: Config.mediaTitleWidth
@@ -979,7 +979,7 @@ FloatingWindow {
                     PxSlider {
                         visible: win.category === 6
                         width: parent.width
-                        label: "Album art size"
+                        label: I18n.t("Album art size")
                         from: 40
                         to: 160
                         value: Config.mediaAlbumArtSize
@@ -987,23 +987,23 @@ FloatingWindow {
                     }
                     SectionTitle {
                         visible: win.category === 6
-                        text: "What to show"
+                        text: I18n.t("What to show")
                     }
                     SettingChipsRow {
                         visible: win.category === 6
                         card: true
-                        label: "Show in the media card"
+                        label: I18n.t("Show in the media card")
                         chips: [
-                            { label: "Album", key: "mediaShowAlbum" },
-                            { label: "Artist", key: "mediaShowArtist" },
-                            { label: "Playback buttons", key: "mediaShowControls" },
-                            { label: "Lyrics", key: "mediaShowLyrics" }
+                            { label: I18n.t("Album"), key: "mediaShowAlbum" },
+                            { label: I18n.t("Artist"), key: "mediaShowArtist" },
+                            { label: I18n.t("Playback buttons"), key: "mediaShowControls" },
+                            { label: I18n.t("Lyrics"), key: "mediaShowLyrics" }
                         ]
                     }
                     ToggleRow {
                         visible: win.category === 6
                         width: parent.width
-                        label: "Scroll to change track"
+                        label: I18n.t("Scroll to change track")
                         checked: Config.mediaScrollToChangeTrack
                         onToggled: Config.opt.mediaScrollToChangeTrack = !Config.mediaScrollToChangeTrack
                     }
@@ -1011,47 +1011,47 @@ FloatingWindow {
                     // ---- Clock & Date ----
                     SectionTitle {
                         visible: win.category === 9
-                        text: "Bar clock"
+                        text: I18n.t("Bar clock")
                     }
                     SettingChipsRow {
                         visible: win.category === 9
                         card: true
-                        label: "Clock in the island"
-                        hint: "What the island shows at rest, around the time."
+                        label: I18n.t("Clock in the island")
+                        hint: I18n.t("What the island shows at rest, around the time.")
                         chips: [
-                            { label: "24-hour time", key: "clock24Hour" },
-                            { label: "Seconds", key: "clockShowSeconds" },
-                            { label: "Workspace dots", key: "clockShowWorkspaceDots" },
-                            { label: "Battery & Wi-Fi", key: "clockShowBatteryWifi" }
+                            { label: I18n.t("24-hour time"), key: "clock24Hour" },
+                            { label: I18n.t("Seconds"), key: "clockShowSeconds" },
+                            { label: I18n.t("Workspace dots"), key: "clockShowWorkspaceDots" },
+                            { label: I18n.t("Battery & Wi-Fi"), key: "clockShowBatteryWifi" }
                         ]
                     }
                     SectionTitle {
                         visible: win.category === 9
-                        text: "Expanded island"
+                        text: I18n.t("Expanded island")
                     }
                     SettingChipsRow {
                         visible: win.category === 9
                         card: true
-                        label: "When you hover the island"
-                        hint: "What the expanded island adds."
+                        label: I18n.t("When you hover the island")
+                        hint: I18n.t("What the expanded island adds.")
                         chips: [
-                            { label: "Workspaces", key: "clockExpandedWorkspaces" },
-                            { label: "Status", key: "clockExpandedStatus" },
-                            { label: "Media card", key: "clockExpandedMedia" }
+                            { label: I18n.t("Workspaces"), key: "clockExpandedWorkspaces" },
+                            { label: I18n.t("Status"), key: "clockExpandedStatus" },
+                            { label: I18n.t("Media card"), key: "clockExpandedMedia" }
                         ]
                     }
                     SectionTitle {
                         visible: win.category === 9
-                        text: "Calendar"
+                        text: I18n.t("Calendar")
                     }
                     ChoiceRow {
                         visible: win.category === 9
                         width: parent.width
-                        label: "Week starts on"
+                        label: I18n.t("Week starts on")
                         options: [
-                            { value: "0", label: "Sun" }, { value: "1", label: "Mon" }, { value: "2", label: "Tue" },
-                            { value: "3", label: "Wed" }, { value: "4", label: "Thu" }, { value: "5", label: "Fri" },
-                            { value: "6", label: "Sat" }
+                            { value: "0", label: I18n.t("Sun") }, { value: "1", label: I18n.t("Mon") }, { value: "2", label: I18n.t("Tue") },
+                            { value: "3", label: I18n.t("Wed") }, { value: "4", label: I18n.t("Thu") }, { value: "5", label: I18n.t("Fri") },
+                            { value: "6", label: I18n.t("Sat") }
                         ]
                         current: "" + Config.clockWeekStart
                         onPicked: value => Config.opt.clockWeekStart = parseInt(value)
@@ -1059,7 +1059,7 @@ FloatingWindow {
                     PxSlider {
                         visible: win.category === 9
                         width: parent.width
-                        label: "Day cell height"
+                        label: I18n.t("Day cell height")
                         from: 20
                         to: 48
                         value: Config.clockCalendarDayHeight
@@ -1068,7 +1068,7 @@ FloatingWindow {
                     ToggleRow {
                         visible: win.category === 9
                         width: parent.width
-                        label: "Show neighbouring months"
+                        label: I18n.t("Show neighbouring months")
                         checked: Config.clockShowNeighbouringMonths
                         onToggled: Config.opt.clockShowNeighbouringMonths = !Config.clockShowNeighbouringMonths
                     }
@@ -1076,19 +1076,19 @@ FloatingWindow {
                     // ---- Motion ----
                     SectionTitle {
                         visible: win.category === 11
-                        text: "Animation"
+                        text: I18n.t("Animation")
                     }
                     ToggleRow {
                         visible: win.category === 11
                         width: parent.width
-                        label: "Reduce motion"
+                        label: I18n.t("Reduce motion")
                         checked: Config.opt.motionReduce
                         onToggled: Config.opt.motionReduce = !Config.opt.motionReduce
                     }
                     PxSlider {
                         visible: win.category === 11
                         width: parent.width
-                        label: "Movement"
+                        label: I18n.t("Movement")
                         from: 0
                         to: 1000
                         value: Config.opt.motionMovementDuration
@@ -1101,7 +1101,7 @@ FloatingWindow {
                     PxSlider {
                         visible: win.category === 11
                         width: parent.width
-                        label: "Fades"
+                        label: I18n.t("Fades")
                         from: 0
                         to: 1000
                         value: Config.opt.motionFadeDuration
@@ -1114,7 +1114,7 @@ FloatingWindow {
                     PxSlider {
                         visible: win.category === 11
                         width: parent.width
-                        label: "Hover response"
+                        label: I18n.t("Hover response")
                         from: 0
                         to: 1000
                         value: Config.opt.motionHoverDuration
@@ -1127,7 +1127,7 @@ FloatingWindow {
                     PxSlider {
                         visible: win.category === 11
                         width: parent.width
-                        label: "Bounce"
+                        label: I18n.t("Bounce")
                         from: 0
                         to: 100
                         value: Config.opt.motionBounce
@@ -1196,7 +1196,7 @@ FloatingWindow {
                     // ---- Appearance ----
                     SectionTitle {
                         visible: win.category === 0
-                        text: "Theme & wallpaper"
+                        text: I18n.t("Theme & wallpaper")
                     }
                     Rectangle {
                         visible: win.category === 0
@@ -1216,7 +1216,7 @@ FloatingWindow {
                                 anchors.left: parent.left
                                 anchors.leftMargin: 12
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: "Theme"
+                                text: I18n.t("Theme")
                                 color: "#ffffff"
                                 font.pixelSize: Theme.fontPx(13)
                             }
@@ -1267,7 +1267,7 @@ FloatingWindow {
                                 anchors.left: parent.left
                                 anchors.leftMargin: 12
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: "Wallpaper"
+                                text: I18n.t("Wallpaper")
                                 color: "#ffffff"
                                 font.pixelSize: Theme.fontPx(13)
                             }
@@ -1278,7 +1278,7 @@ FloatingWindow {
                                 spacing: 4
                                 Text {
                                     font.family: Theme.bodyFontFamily
-                                    text: Wallpaper.current.length > 0 ? Wallpaper.current.split("/").pop().replace(/\.[^.]+$/, "") : "Choose…"
+                                    text: Wallpaper.current.length > 0 ? Wallpaper.current.split("/").pop().replace(/\.[^.]+$/, "") : I18n.t("Choose…")
                                     color: Theme.secondaryText
                                     font.pixelSize: Theme.fontPx(11)
                                     elide: Text.ElideLeft
@@ -1303,7 +1303,7 @@ FloatingWindow {
                     }
                     SectionTitle {
                         visible: win.category === 0
-                        text: "Accent"
+                        text: I18n.t("Accent")
                     }
                     Rectangle {
                         visible: win.category === 0
@@ -1316,7 +1316,7 @@ FloatingWindow {
                             anchors.left: parent.left
                             anchors.leftMargin: 12
                             anchors.verticalCenter: parent.verticalCenter
-                            text: "Accent colour"
+                            text: I18n.t("Accent colour")
                             color: "#ffffff"
                             font.pixelSize: Theme.fontPx(13)
                         }
@@ -1362,7 +1362,7 @@ FloatingWindow {
                             anchors.left: parent.left
                             anchors.leftMargin: 12
                             anchors.verticalCenter: parent.verticalCenter
-                            text: "Custom"
+                            text: I18n.t("Custom")
                             color: "#ffffff"
                             font.pixelSize: Theme.fontPx(13)
                         }
@@ -1388,7 +1388,7 @@ FloatingWindow {
                                 validator: RegularExpressionValidator { regularExpression: /^#?[0-9a-fA-F]{6}$/ }
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: "#rrggbb"
+                                    text: I18n.t("#rrggbb")
                                     color: Theme.tertiaryText
                                     font: parent.font
                                     visible: accentInput.text.length === 0
@@ -1411,21 +1411,21 @@ FloatingWindow {
                     ToggleRow {
                         visible: win.category === 0
                         width: parent.width
-                        label: "Color burst"
+                        label: I18n.t("Color burst")
                         checked: Config.appearanceColorBurst
                         onToggled: Config.opt.appearanceColorBurst = !Config.appearanceColorBurst
                     }
                     ChoiceRow {
                         visible: win.category === 0
                         width: parent.width
-                        label: "Color style"
+                        label: I18n.t("Color style")
                         options: [
-                            { value: "scheme-tonal-spot", label: "Soft" },
-                            { value: "scheme-expressive", label: "Expressive" },
-                            { value: "scheme-fidelity", label: "Faithful" },
-                            { value: "scheme-vibrant", label: "Vibrant" },
-                            { value: "scheme-rainbow", label: "Rainbow" },
-                            { value: "scheme-fruit-salad", label: "Fruit salad" }
+                            { value: "scheme-tonal-spot", label: I18n.t("Soft") },
+                            { value: "scheme-expressive", label: I18n.t("Expressive") },
+                            { value: "scheme-fidelity", label: I18n.t("Faithful") },
+                            { value: "scheme-vibrant", label: I18n.t("Vibrant") },
+                            { value: "scheme-rainbow", label: I18n.t("Rainbow") },
+                            { value: "scheme-fruit-salad", label: I18n.t("Fruit salad") }
                         ]
                         current: Config.appearanceMatugenType
                         onPicked: value => {
@@ -1436,11 +1436,11 @@ FloatingWindow {
                     ChoiceRow {
                         visible: win.category === 0
                         width: parent.width
-                        label: "Color intensity"
+                        label: I18n.t("Color intensity")
                         options: [
-                            { value: "0", label: "Pastel" },
-                            { value: "1", label: "Medium" },
-                            { value: "2", label: "Vivid" }
+                            { value: "0", label: I18n.t("Pastel") },
+                            { value: "1", label: I18n.t("Medium") },
+                            { value: "2", label: I18n.t("Vivid") }
                         ]
                         current: String(Config.appearanceMatugenIntensity)
                         onPicked: value => {
@@ -1452,19 +1452,19 @@ FloatingWindow {
                         visible: win.category === 0
                         width: parent.width
                         wrapMode: Text.Wrap
-                        text: "Used when colours come from the wallpaper (Super+W with Colours on). Soft is the Material default; Expressive gives distinct hues. Intensity makes the accent colours deeper; backgrounds and text stay readable."
+                        text: I18n.t("Used when colours come from the wallpaper (Super+W with Colours on). Soft is the Material default; Expressive gives distinct hues. Intensity makes the accent colours deeper; backgrounds and text stay readable.")
                         color: Theme.tertiaryText
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: Theme.fontPx(10)
                     }
                     SectionTitle {
                         visible: win.category === 0
-                        text: "Type"
+                        text: I18n.t("Type")
                     }
                     PxSlider {
                         visible: win.category === 0
                         width: parent.width
-                        label: "Font size"
+                        label: I18n.t("Font size")
                         from: 10
                         to: 24
                         value: Config.appearanceFontSize
@@ -1486,7 +1486,7 @@ FloatingWindow {
                             anchors.left: parent.left
                             anchors.leftMargin: 12
                             anchors.verticalCenter: fontField.verticalCenter
-                            text: "Body font"
+                            text: I18n.t("Body font")
                             color: "#ffffff"
                             font.pixelSize: Theme.fontPx(13)
                         }
@@ -1507,7 +1507,7 @@ FloatingWindow {
                                 anchors.right: fontArrow.left
                                 anchors.rightMargin: 4
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: Config.appearanceBodyFont || "System default"
+                                text: Config.appearanceBodyFont || I18n.t("System default")
                                 color: Theme.text
                                 font.pixelSize: Theme.fontPx(11)
                                 elide: Text.ElideRight
@@ -1555,7 +1555,7 @@ FloatingWindow {
                                     anchors.left: parent.left
                                     anchors.leftMargin: 8
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: modelData
+                                    text: modelData === "System default" ? I18n.t("System default") : modelData
                                     color: Theme.text
                                     font.family: modelData === "System default" ? Theme.bodyFontFamily : modelData
                                     font.pixelSize: Theme.fontPx(11)
@@ -1594,7 +1594,7 @@ FloatingWindow {
                             anchors.left: parent.left
                             anchors.leftMargin: 12
                             anchors.verticalCenter: displayFontField.verticalCenter
-                            text: "Display font"
+                            text: I18n.t("Display font")
                             color: "#ffffff"
                             font.pixelSize: Theme.fontPx(13)
                         }
@@ -1615,7 +1615,7 @@ FloatingWindow {
                                 anchors.right: displayFontArrow.left
                                 anchors.rightMargin: 4
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: Config.appearanceDisplayFont || "System default"
+                                text: Config.appearanceDisplayFont || I18n.t("System default")
                                 color: Theme.text
                                 font.pixelSize: Theme.fontPx(11)
                                 elide: Text.ElideRight
@@ -1662,7 +1662,7 @@ FloatingWindow {
                                     anchors.left: parent.left
                                     anchors.leftMargin: 8
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: modelData
+                                    text: modelData === "System default" ? I18n.t("System default") : modelData
                                     color: Theme.text
                                     font.family: modelData === "System default" ? Theme.displayFontFamily : modelData
                                     font.pixelSize: Theme.fontPx(11)
@@ -1693,8 +1693,8 @@ FloatingWindow {
                     SubsectionRow {
                         visible: win.category === 0
                         width: parent.width
-                        label: "Shape & spacing"
-                        hint: "Spacing, corner radius and icon size"
+                        label: I18n.t("Shape & spacing")
+                        hint: I18n.t("Spacing, corner radius and icon size")
                         open: win.openShape || Overlay.settingsRevealAll
                         onToggled: win.openShape = !win.openShape
                     }
@@ -1705,7 +1705,7 @@ FloatingWindow {
                     ToggleRow {
                         visible: win.category === 0 && (win.openShape || Overlay.settingsRevealAll)
                         width: parent.width
-                        label: "Screen corners"
+                        label: I18n.t("Screen corners")
                         checked: Config.appearanceScreenCorners
                         onToggled: Config.opt.appearanceScreenCorners = !Config.appearanceScreenCorners
                     }
@@ -1716,8 +1716,8 @@ FloatingWindow {
                     SubsectionRow {
                         visible: win.category === 0
                         width: parent.width
-                        label: "Surfaces & text contrast"
-                        hint: "How strong cards, dividers, hover and secondary text look"
+                        label: I18n.t("Surfaces & text contrast")
+                        hint: I18n.t("How strong cards, dividers, hover and secondary text look")
                         open: win.openSurfaces || Overlay.settingsRevealAll
                         onToggled: win.openSurfaces = !win.openSurfaces
                     }
@@ -1732,8 +1732,8 @@ FloatingWindow {
                     SubsectionRow {
                         visible: win.category === 0
                         width: parent.width
-                        label: "Window shadow"
-                        hint: "Opacity, blur, offset and spread"
+                        label: I18n.t("Window shadow")
+                        hint: I18n.t("Opacity, blur, offset and spread")
                         open: win.openShadow || Overlay.settingsRevealAll
                         onToggled: win.openShadow = !win.openShadow
                     }
@@ -1743,7 +1743,7 @@ FloatingWindow {
                     PxSlider { visible: win.category === 0 && (win.openShadow || Overlay.settingsRevealAll); width: parent.width; label: "Spread"; from: 0; to: 450; value: Config.appearanceShadowSpread; onMoved: v => { Config.opt.appearanceShadowSpread = v; WindowShadowSync.scheduleSync(); } }
                     SectionTitle {
                         visible: win.category === 0
-                        text: "Wallpaper"
+                        text: I18n.t("Wallpaper")
                     }
                     PxSlider { visible: win.category === 0; width: parent.width; label: "Wallpaper transition"; from: 500; to: 3000; value: Config.appearanceWallpaperCrossfade; unit: "s"; divisor: 1000; decimals: 2; snap: 50; onMoved: v => Config.opt.appearanceWallpaperCrossfade = v }
 
@@ -1755,7 +1755,7 @@ FloatingWindow {
                         Text {
                             font.family: Theme.bodyFontFamily
                             anchors.centerIn: parent
-                            text: "Coming soon"
+                            text: I18n.t("Coming soon")
                             color: Theme.tertiaryText
                             font.pixelSize: Theme.fontPx(13)
                         }

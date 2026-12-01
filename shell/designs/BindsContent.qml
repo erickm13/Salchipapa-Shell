@@ -95,14 +95,14 @@ Item {
         })
     // Paneles de la shell (hl.dsp.global("salchipapa:…")) sin comentario en keybinds.lua
     readonly property var globals: ({
-            "launcher": "Lanzador (en la isla)",
-            "themes": "Selector de temas (en la isla)",
-            "screenshot": "Captura con selector",
-            "mediaToggle": "Reproducir/pausar",
-            "mediaNext": "Siguiente pista",
-            "mediaPrev": "Pista anterior",
-            "mediaStop": "Detener reproducción",
-            "touchpad": "Activar/desactivar el touchpad"
+            "launcher": "Launcher (in the island)",
+            "themes": "Theme picker (in the island)",
+            "screenshot": "Screenshot with picker",
+            "mediaToggle": "Play/pause",
+            "mediaNext": "Next track",
+            "mediaPrev": "Previous track",
+            "mediaStop": "Stop playback",
+            "touchpad": "Toggle the touchpad"
         })
 
     function setTab(t: string): void {
@@ -157,94 +157,95 @@ Item {
     function describe(action: string): string {
         let m;
         if ((m = action.match(/global\("salchipapa:(\w+)"\)/)))
-            return globals[m[1]] ?? m[1];
+            return I18n.t(globals[m[1]] ?? m[1]);
         if ((m = action.match(/^v\.app\((.+)\)$/))) {
             const app = m[1].replace(/^v\./, "").replace(/"/g, "");
-            return "Abrir " + ({
-                    "terminal": "la terminal",
-                    "browser": "el navegador",
-                    "fileManager": "el gestor de archivos"
-                }[app] ?? app);
+            return ({
+                    "terminal": I18n.t("Open the terminal"),
+                    "browser": I18n.t("Open the browser"),
+                    "fileManager": I18n.t("Open the file manager")
+                }[app] ?? I18n.t("Open {app}", { app: app }));
         }
         if ((m = action.match(/focus\(\{ direction = "(\w+)" \}\)/)))
-            return "Enfocar ventana " + (arrows[m[1]] ?? m[1]);
+            return I18n.t("Focus window {d}", { d: arrows[m[1]] ?? m[1] });
         if ((m = action.match(/focus\(\{ monitor = "(\w+)" \}\)/)))
-            return "Enfocar monitor " + (arrows[m[1]] ?? m[1]);
+            return I18n.t("Focus monitor {d}", { d: arrows[m[1]] ?? m[1] });
         if ((m = action.match(/focus\(\{ workspace = (.+) \}\)/)))
-            return wsTarget(m[1], "Ir al workspace");
+            return wsTarget(m[1], "go");
         if ((m = action.match(/window\.move\(\{ direction = "(\w+)" \}\)/)))
-            return "Mover ventana " + (arrows[m[1]] ?? m[1]);
+            return I18n.t("Move window {d}", { d: arrows[m[1]] ?? m[1] });
         if ((m = action.match(/window\.move\(\{ monitor = "(\w+)" \}\)/)))
-            return "Mover ventana al monitor " + (arrows[m[1]] ?? m[1]);
+            return I18n.t("Move window to monitor {d}", { d: arrows[m[1]] ?? m[1] });
         if ((m = action.match(/window\.move\(\{ workspace = (.+) \}\)/)))
-            return wsTarget(m[1], "Mover ventana al workspace");
+            return wsTarget(m[1], "move");
         if (action.includes("out_of_group"))
-            return "Sacar ventana del grupo";
+            return I18n.t("Take window out of the group");
         if ((m = action.match(/toggle_special\("(\w+)"\)/)))
-            return "Mostrar/ocultar special:" + m[1];
+            return I18n.t("Show/hide special:{name}", { name: m[1] });
         if ((m = action.match(/window\.resize\(\{ x = (-?\d+), y = (-?\d+)/))) {
             const x = Number(m[1]), y = Number(m[2]);
-            return x < 0 ? "Estrechar ventana" : x > 0 ? "Ensanchar ventana" : y < 0 ? "Reducir alto de la ventana" : "Aumentar alto de la ventana";
+            return I18n.t(x < 0 ? "Make window narrower" : x > 0 ? "Make window wider" : y < 0 ? "Make window shorter" : "Make window taller");
         }
         if (action.includes("window.resize()"))
-            return "Redimensionar ventana con el ratón";
+            return I18n.t("Resize window with the mouse");
         if (action.includes("window.drag()"))
-            return "Arrastrar ventana";
+            return I18n.t("Drag window");
         if (action.includes("window.close()"))
-            return "Cerrar ventana";
+            return I18n.t("Close window");
         if (action.includes("dsp.exit()"))
-            return "Salir de Hyprland";
+            return I18n.t("Exit Hyprland");
         if (action.includes("window.fullscreen"))
-            return "Pantalla completa";
+            return I18n.t("Fullscreen");
         if (action.includes("window.pseudo()"))
-            return "Pseudo-tiling";
+            return I18n.t("Pseudo-tiling");
         if (action.includes("togglesplit"))
-            return "Alternar división horizontal/vertical";
+            return I18n.t("Toggle horizontal/vertical split");
         if (action.includes("window.center()"))
-            return "Centrar ventana";
+            return I18n.t("Center window");
         if (action.includes("cycle_next({ next = false })"))
-            return "Ventana anterior";
+            return I18n.t("Previous window");
         if (action.includes("cycle_next()"))
-            return "Ventana siguiente";
+            return I18n.t("Next window");
         if (action.includes("group.next()"))
-            return "Siguiente pestaña del grupo";
+            return I18n.t("Next tab in the group");
         if (action.includes("group.prev()"))
-            return "Pestaña anterior del grupo";
+            return I18n.t("Previous tab in the group");
         if (action.includes("group.toggle()"))
-            return "Agrupar/desagrupar ventanas";
+            return I18n.t("Group/ungroup windows");
         if (action.includes("group.lock"))
-            return "Bloquear/desbloquear el grupo";
+            return I18n.t("Lock/unlock the group");
         if (action.includes("set-volume") && action.includes("%+"))
-            return "Subir volumen";
+            return I18n.t("Volume up");
         if (action.includes("set-volume"))
-            return "Bajar volumen";
+            return I18n.t("Volume down");
         if (action.includes("set-mute @DEFAULT_AUDIO_SOURCE@"))
-            return "Silenciar micrófono";
+            return I18n.t("Mute microphone");
         if (action.includes("set-mute"))
-            return "Silenciar audio";
+            return I18n.t("Mute audio");
         if (action.includes("brightnessctl"))
-            return action.includes("%+") ? "Subir brillo" : "Bajar brillo";
+            return I18n.t(action.includes("%+") ? "Brightness up" : "Brightness down");
         if ((m = action.match(/v\.screenshot \.\. " (\w+)"/)))
-            return m[1] === "region" ? "Captura de una región" : "Captura de pantalla completa";
+            return I18n.t(m[1] === "region" ? "Screenshot of a region" : "Full screenshot");
         return action;
     }
 
     function wsTarget(t: string, verb: string): string {
         t = t.replace(/"/g, "");
+        const go = verb === "go";
         const named = {
-            "-1": "anterior",
-            "+1": "siguiente",
-            "-10": "del grupo anterior",
-            "+10": "del grupo siguiente",
-            "e+1": "ocupado siguiente",
-            "e-1": "ocupado anterior",
-            "e+0": "actual"
+            "-1": go ? "Previous workspace" : "Move window to the previous workspace",
+            "+1": go ? "Next workspace" : "Move window to the next workspace",
+            "-10": go ? "Same workspace in the previous group" : "Move window to the previous group",
+            "+10": go ? "Same workspace in the next group" : "Move window to the next group",
+            "e+1": go ? "Next occupied workspace" : "Move window to the next occupied workspace",
+            "e-1": go ? "Previous occupied workspace" : "Move window to the previous occupied workspace",
+            "e+0": go ? "Current workspace" : "Move window to the current workspace"
         };
         if (named[t])
-            return verb + " " + named[t];
+            return I18n.t(named[t]);
         if (t.startsWith("special:"))
-            return verb + " " + t;
-        return verb + " con ese número";
+            return I18n.t(go ? "Go to {ws}" : "Move window to {ws}", { ws: t });
+        return I18n.t(go ? "Go to that workspace number" : "Move window to that workspace number");
     }
 
     // Separa `código -- comentario` sin confundir un "--" dentro de un string
@@ -338,10 +339,11 @@ Item {
             let action = args.slice(cut + 1).trim().replace(/,\s*\{[^}]*\}\s*$/, "").replace(/,$/, "").trim();
             const auto = describe(action);
             const desc = comment !== "" ? comment : lastComment !== "" ? lastComment : auto !== action ? auto : sectionNote !== "" ? sectionNote : action;
+            const descT = I18n.t(desc);
             out.push({
-                section: section,
+                section: I18n.t(section),
                 keys: parseKeys(args.slice(0, cut), vars),
-                desc: desc.charAt(0).toUpperCase() + desc.slice(1)
+                desc: descT.charAt(0).toUpperCase() + descT.slice(1)
             });
             lastComment = "";
         }
@@ -362,7 +364,16 @@ Item {
         }
     }
 
+    // Al cambiar de idioma, volver a leer los atajos (las descripciones se traducen al leerlos)
+    Connections {
+        target: I18n
+        function onLanguageChanged(): void {
+            root.all = root.parse(bindsFile.text());
+        }
+    }
+
     FileView {
+        id: bindsFile
         path: Quickshell.shellDir + "/../lua/keybinds.lua"
         watchChanges: true
         onFileChanged: reload()
@@ -427,7 +438,7 @@ Item {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: root.tab === "hyprland" ? "Search shortcuts (action or key)…" : "Search " + root.tabInfo.label + " shortcuts…"
+                text: root.tab === "hyprland" ? I18n.t("Search shortcuts (action or key)…") : I18n.t("Search ") + root.tabInfo.label + I18n.t(" shortcuts…")
                 color: Theme.tertiaryText
                 font: parent.font
                 visible: parent.text.length === 0
@@ -633,7 +644,7 @@ Item {
         Text {
             anchors.centerIn: parent
             visible: root.results.length === 0
-            text: root.source.length === 0 ? (root.loading === root.tab && appProc.running ? "Loading…" : root.tab === "hyprland" ? "Loading…" : "No shortcuts found for " + root.tabInfo.label) : "No matching shortcut"
+            text: root.source.length === 0 ? (root.loading === root.tab && appProc.running ? I18n.t("Loading…") : root.tab === "hyprland" ? I18n.t("Loading…") : I18n.t("No shortcuts found for ") + root.tabInfo.label) : I18n.t("No matching shortcut")
             color: Theme.tertiaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(13)
@@ -651,7 +662,7 @@ Item {
             anchors.left: parent.left
             anchors.leftMargin: 18
             anchors.verticalCenter: parent.verticalCenter
-            text: root.tabInfo.label + " · " + root.results.length + " shortcuts · " + root.tabInfo.sub
+            text: root.tabInfo.label + " · " + root.results.length + I18n.t(" shortcuts · ") + I18n.t(root.tabInfo.sub)
             color: Theme.overlay1
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(11)
@@ -660,7 +671,7 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: 14
             anchors.verticalCenter: parent.verticalCenter
-            hints: [{ k: "Tab", t: "switch tab" }, { k: "↑ ↓", t: "move" }, { k: "Esc", t: "close" }]
+            hints: [{ k: "Tab", t: I18n.t("switch tab") }, { k: "↑ ↓", t: I18n.t("move") }, { k: "Esc", t: I18n.t("close") }]
         }
     }
 }

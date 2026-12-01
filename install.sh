@@ -108,7 +108,7 @@ step() {
     if [ "$rc" -eq 0 ]; then
         ok "$desc"
     else
-        fail "$desc ${DIM}(ver log)${RESET}"
+        fail "$desc ${DIM}(see the log)${RESET}"
         FAILED+=("$desc")
     fi
 }
@@ -116,7 +116,7 @@ step() {
 ask() { # ask "pregunta" -> 0 si responde sí
     local r
     while true; do
-        read -rp "  $1 [s/n]: " r </dev/tty || return 1 # sin terminal: no
+        read -rp "  $1 [y/n]: " r </dev/tty || return 1 # sin terminal: no
         case "${r,,}" in
         s | si | sí | y | yes) return 0 ;;
         n | no) return 1 ;;
@@ -128,7 +128,7 @@ ask() { # ask "pregunta" -> 0 si responde sí
 backup() {
     if [ -e "$1" ] || [ -L "$1" ]; then
         mv "$1" "$1.bak-$STAMP"
-        echo "respaldado: $1 -> $1.bak-$STAMP"
+        echo "backed up: $1 -> $1.bak-$STAMP"
     fi
 }
 
@@ -269,7 +269,7 @@ aur_install() {
     # Ya instalado (también su variante sin -bin/-git, p. ej. papirus-folders-git)
     if [ -z "$(pacman -T "$1" || true)" ] || [ -z "$(pacman -T "${1%-bin}" || true)" ] ||
         [ -z "$(pacman -T "${1%-git}" || true)" ]; then
-        echo "ya instalado: $1"
+        echo "already installed: $1"
         return 0
     fi
     if command -v paru >/dev/null; then
@@ -395,10 +395,10 @@ install_asusd_config() {
             sudo install -m644 "$f" "/etc/asusd/$(basename "$f")"
         done
     else
-        echo "otra placa: se omiten curvas de ventilador y RGB"
+        echo "different board: fan curves and RGB skipped"
     fi
     # No crítico: si asusd no está corriendo (o no hay systemd), lee los ajustes al arrancar
-    sudo systemctl try-restart asusd.service || echo "asusd no se reinició: tomará los ajustes al arrancar"
+    sudo systemctl try-restart asusd.service || echo "asusd did not restart: it will pick up the settings on boot"
 }
 
 install_papirus_rule() {
@@ -439,7 +439,7 @@ install_theme_helpers() {
 # Solo si el equipo arranca con GRUB (con systemd-boot se omite).
 install_grub_theme() {
     if [ ! -d /boot/grub ] || ! command -v grub-mkconfig >/dev/null; then
-        echo "sin GRUB: se omite"
+        echo "no GRUB: skipped"
         return 0
     fi
     sudo pacman -S --needed --noconfirm os-prober
@@ -483,69 +483,69 @@ do_install() {
     need_network
     keep_sudo
 
-    section "Paquetes"
-    step "Repositorio multilib (32 bits)" enable_multilib
+    section "Packages"
+    step "multilib repository (32-bit)" enable_multilib
     detect_gpu
     if [ ${#GPUS[@]} -gt 0 ]; then
-        ok "GPU detectada: ${GPUS[*]}"
+        ok "GPU detected: ${GPUS[*]}"
     else
-        warn "No se detectó GPU (¿máquina virtual?): drivers genéricos de mesa; en VirtualBox/VMware la shell dibuja por software"
+        warn "No GPU detected (virtual machine?): generic Mesa drivers; in VirtualBox/VMware the shell draws in software"
     fi
     IS_ASUS=0
     if grep -qi "asus" /sys/class/dmi/id/sys_vendor 2>/dev/null; then
         IS_ASUS=1
         PKGS+=(asusctl) # perfiles Turbo/Silencioso del centro de control, carga, ventiladores, RGB
     fi
-    step "Paquetes oficiales (${#PKGS[@]})" install_pacman
+    step "Official packages (${#PKGS[@]})" install_pacman
     if [[ " ${GPUS[*]} " == *" nvidia "* ]]; then
-        step "NVIDIA: módulos en el arranque (mkinitcpio)" setup_nvidia_initramfs
+        step "NVIDIA: modules at boot (mkinitcpio)" setup_nvidia_initramfs
     fi
-    step "AUR sin paquetes -debug (makepkg del usuario)" disable_makepkg_debug
-    step "Ayudante de AUR" install_aur_helper
-    step "Quickshell (quickshell-git, compilado contra tu Qt)" install_quickshell
+    step "AUR without -debug packages (user makepkg)" disable_makepkg_debug
+    step "AUR helper" install_aur_helper
+    step "Quickshell (quickshell-git, built against your Qt)" install_quickshell
     for p in "${AUR_PKGS[@]}"; do
         step "AUR: $p" aur_install "$p"
     done
-    step "Marcar los paquetes como instalados a mano" mark_explicit
+    step "Mark the packages as explicitly installed" mark_explicit
 
-    section "Archivos del usuario"
-    step "Fuentes (Google Sans Flex, Material Symbols)" install_fonts
-    step "Fondo de pantalla y avatar" install_wallpapers
-    step "Configs: Hyprland, uwsm, shell, monitores, GTK, Qt, btop, cursor" install_configs
-    step "Scripts de bin/ en ~/.local/bin" install_bin
-    step "Cerrar las apps de Chromium al salir de la sesión (systemd)" install_session_cleanup
-    step "Tema GTK, iconos y cursor (gsettings)" set_gsettings
-    step "Apps por defecto (imágenes con imv)" set_default_apps
-    step "Thunar: barra lateral sin Desktop" set_thunar_prefs
+    section "User files"
+    step "Fonts (Google Sans Flex, Material Symbols)" install_fonts
+    step "Wallpaper and avatar" install_wallpapers
+    step "Configs: Hyprland, uwsm, shell, monitors, GTK, Qt, btop, cursor" install_configs
+    step "bin/ scripts in ~/.local/bin" install_bin
+    step "Close Chromium apps on logout (systemd)" install_session_cleanup
+    step "GTK theme, icons and cursor (gsettings)" set_gsettings
+    step "Default apps (images with imv)" set_default_apps
+    step "Thunar: side pane without Desktop" set_thunar_prefs
 
-    section "Sistema"
-    step "Regla sudoers de papirus-folders (color de carpetas)" install_papirus_rule
+    section "System"
+    step "sudoers rule for folder colors (papirus-folders)" install_papirus_rule
     if [ "$mode" = "install" ]; then
-        step "Fondo y colores iniciales" prepare_theme
-        step "Guía de bienvenida en el primer inicio de sesión" mark_welcome
+        step "Starting wallpaper and colors" prepare_theme
+        step "Welcome guide on the first login" mark_welcome
     fi
     if [ "$IS_ASUS" -eq 1 ]; then
-        step "ASUS: ajustes de asusd (carga, perfiles, ventiladores, RGB)" install_asusd_config
+        step "ASUS: asusd settings (charging, profiles, fans, RGB)" install_asusd_config
     fi
-    step "Tema de SDDM ($SDDM_THEME)" install_sddm_theme
-    step "Tema de GRUB ($GRUB_THEME_NAME) y otros sistemas en el menú" install_grub_theme
-    step "Cambiar temas de SDDM/GRUB desde Ajustes (helpers + sudoers)" install_theme_helpers
-    step "Sesión por defecto en SDDM: Hyprland (uwsm)" set_sddm_session
-    step "Servicios: NetworkManager, bluetooth, power-profiles, sddm" enable_services
+    step "SDDM theme ($SDDM_THEME)" install_sddm_theme
+    step "GRUB theme ($GRUB_THEME_NAME) and other systems in the menu" install_grub_theme
+    step "Switch SDDM/GRUB themes from Settings (helpers + sudoers)" install_theme_helpers
+    step "Default SDDM session: Hyprland (uwsm)" set_sddm_session
+    step "Services: NetworkManager, bluetooth, power-profiles, sddm" enable_services
 
-    section "Resumen"
+    section "Summary"
     if [ ${#FAILED[@]} -eq 0 ]; then
-        if [ "$mode" = "install" ]; then ok "Salchipapa-Shell instalada."; else ok "Salchipapa-Shell actualizada."; fi
+        if [ "$mode" = "install" ]; then ok "Salchipapa-Shell installed."; else ok "Salchipapa-Shell updated."; fi
     else
-        warn "Terminó con ${#FAILED[@]} paso(s) fallido(s):"
+        warn "Finished with ${#FAILED[@]} failed step(s):"
         for f in "${FAILED[@]}"; do fail "$f"; done
-        echo -e "  ${DIM}Detalles en $LOG. Puedes volver a ejecutar ./install.sh.${RESET}"
+        echo -e "  ${DIM}Details in $LOG. You can run ./install.sh again.${RESET}"
     fi
 
     echo
     if [ "$mode" = "install" ]; then
-        echo -e "  ${DIM}Al reiniciar entrarás por SDDM en Hyprland: el primer inicio aplica el fondo y el tema y te enseña la guía.${RESET}"
-        if ask "¿Instalar también Salchipapa.Dots (fish, foot, kitty, nvim, agentes…)? En «Terminal» elige Foot"; then
+        echo -e "  ${DIM}After the reboot SDDM logs you into Hyprland: the first start applies the wallpaper and the theme and shows the guide.${RESET}"
+        if ask "Also install Salchipapa.Dots (fish, foot, kitty, nvim, agents…)? Choose Foot as the terminal"; then
             do_dots
         fi
     fi
@@ -556,14 +556,14 @@ do_install() {
 do_update() {
     need_network
     if [ -n "$(git -C "$REPO" status --porcelain --untracked-files=no 2>/dev/null)" ]; then
-        fail "El repo tiene cambios sin guardar ($REPO): guárdalos o descártalos antes de actualizar."
+        fail "The repo has unsaved changes ($REPO): commit or discard them before updating."
         exit 1
     fi
-    section "Actualizar"
+    section "Update"
     if git -C "$REPO" pull --ff-only; then
-        ok "Repo al día: $(git -C "$REPO" log -1 --format='%h %s')"
+        ok "Repo up to date: $(git -C "$REPO" log -1 --format='%h %s')"
     else
-        fail "No se pudo actualizar el repo (git pull --ff-only)."
+        fail "Could not update the repo (git pull --ff-only)."
         exit 1
     fi
     exec "$REPO/install.sh" --pulled update
@@ -578,11 +578,11 @@ unlink_ours() { # unlink_ours <ruta>: quita el enlace si apunta a este repo y re
     *) return 0 ;;
     esac
     rm "$path"
-    echo "quitado: $path"
+    echo "removed: $path"
     bak=$(find "$(dirname "$path")" -maxdepth 1 -name "$(basename "$path").bak-*" 2>/dev/null | sort | tail -1)
     if [ -n "$bak" ]; then
         mv "$bak" "$path"
-        echo "restaurado: $bak -> $path"
+        echo "restored: $bak -> $path"
     fi
 }
 remove_user_files() {
@@ -606,18 +606,18 @@ remove_system_files() {
     fi
 }
 do_uninstall() {
-    echo -e "\n  Se quitarán los enlaces (~/.config/hypr, ~/.config/uwsm, scripts de ~/.local/bin), el servicio de"
-    echo -e "  sesión, las reglas de sudo y sus ayudantes, y los temas de SDDM y GRUB. Lo que el instalador"
-    echo -e "  respaldó (.bak-<fecha>) vuelve a su sitio. ${BOLD}Los paquetes no se desinstalan.${RESET}"
-    ask "¿Desinstalar Salchipapa-Shell?" || exit 0
+    echo -e "\n  This removes the links (~/.config/hypr, ~/.config/uwsm, scripts in ~/.local/bin), the session"
+    echo -e "  service, the sudo rules and their helpers, and the SDDM and GRUB themes. What the installer"
+    echo -e "  backed up (.bak-<date>) goes back in place. ${BOLD}Packages are not uninstalled.${RESET}"
+    ask "Uninstall Salchipapa-Shell?" || exit 0
     keep_sudo
-    section "Desinstalar"
-    step "Enlaces, scripts y servicio de sesión" remove_user_files
-    step "Reglas de sudo, ayudantes de root y temas de SDDM/GRUB" remove_system_files
-    section "Resumen"
-    if [ ${#FAILED[@]} -eq 0 ]; then ok "Salchipapa-Shell desinstalada."; else warn "Algún paso falló: mira $LOG"; fi
-    echo -e "  ${DIM}Quedan tus ajustes (~/.config/salchipapa-shell), los paquetes y el repo ($REPO): bórralos si quieres."
-    echo -e "  Al iniciar sesión, elige otra sesión en SDDM.${RESET}"
+    section "Uninstall"
+    step "Links, scripts and session service" remove_user_files
+    step "sudo rules, root helpers and SDDM/GRUB themes" remove_system_files
+    section "Summary"
+    if [ ${#FAILED[@]} -eq 0 ]; then ok "Salchipapa-Shell uninstalled."; else warn "A step failed: see $LOG"; fi
+    echo -e "  ${DIM}Your settings (~/.config/salchipapa-shell), the packages and the repo ($REPO) are left: remove them if you like."
+    echo -e "  When you log in, pick another session in SDDM.${RESET}"
 }
 
 # Salchipapa.Dots: clona o actualiza y lanza su instalador. Al terminar, Dots ofrece reiniciar
@@ -625,7 +625,7 @@ do_uninstall() {
 do_dots() {
     need_network
     if [ -d "$DOTS_DIR/.git" ]; then
-        git -C "$DOTS_DIR" pull --ff-only || warn "No se pudo actualizar $DOTS_DIR: se usa la versión que hay"
+        git -C "$DOTS_DIR" pull --ff-only || warn "Could not update $DOTS_DIR: using the version already there"
     else
         mkdir -p "$(dirname "$DOTS_DIR")"
         git clone "$DOTS_URL" "$DOTS_DIR"
@@ -635,15 +635,15 @@ do_dots() {
 
 offer_reboot() {
     echo
-    if ask "¿Reiniciar ahora para entrar en Salchipapa-Shell?"; then
+    if ask "Reboot now into Salchipapa-Shell?"; then
         sudo systemctl reboot
     fi
-    echo -e "\n  Reinicia cuando quieras:  ${BOLD}sudo reboot${RESET}\n"
+    echo -e "\n  Reboot when you want:  ${BOLD}sudo reboot${RESET}\n"
 }
 
 need_network() {
     if ! curl -sfI --max-time 10 https://archlinux.org >/dev/null; then
-        echo -e "${RED}Sin conexión a internet.${RESET} Conéctate (p. ej. con nmtui o iwctl) y vuelve a ejecutarlo." >&2
+        echo -e "${RED}No internet connection.${RESET} Connect (e.g. with nmtui or iwctl) and run it again." >&2
         exit 1
     fi
 }
@@ -659,14 +659,14 @@ keep_sudo() {
 
 menu() {
     local choice
-    echo -e "\n  ${BOLD}¿Qué quieres hacer?${RESET}" >&2
-    echo -e "    ${CYAN}1)${RESET} Instalar Salchipapa-Shell" >&2
-    echo -e "    ${CYAN}2)${RESET} Actualizar (bajar la última versión y volver a aplicarla)" >&2
-    echo -e "    ${CYAN}3)${RESET} Desinstalar" >&2
-    echo -e "    ${CYAN}4)${RESET} Solo Salchipapa.Dots (fish, foot, nvim…)" >&2
-    echo -e "    ${CYAN}5)${RESET} Salir" >&2
+    echo -e "\n  ${BOLD}What do you want to do?${RESET}" >&2
+    echo -e "    ${CYAN}1)${RESET} Install Salchipapa-Shell" >&2
+    echo -e "    ${CYAN}2)${RESET} Update (pull the latest version and apply it again)" >&2
+    echo -e "    ${CYAN}3)${RESET} Uninstall" >&2
+    echo -e "    ${CYAN}4)${RESET} Only Salchipapa.Dots (fish, foot, nvim…)" >&2
+    echo -e "    ${CYAN}5)${RESET} Quit" >&2
     while true; do
-        read -rp "  Elige [1-5]: " choice </dev/tty || exit 1
+        read -rp "  Choose [1-5]: " choice </dev/tty || exit 1
         case "$choice" in
         1) echo install; return ;;
         2) echo update; return ;;
@@ -680,11 +680,11 @@ menu() {
 # ── Main ──────────────────────────────────────────────────────────
 # Uso: ./install.sh [install|update|uninstall|dots]   (sin argumento: menú)
 if [ "$(id -u)" -eq 0 ]; then
-    echo "Ejecútalo como tu usuario, sin sudo:  ./install.sh" >&2
+    echo "Run it as your user, without sudo:  ./install.sh" >&2
     exit 1
 fi
 if ! command -v pacman >/dev/null; then
-    echo "Este instalador es para Arch Linux (pacman)." >&2
+    echo "This installer is for Arch Linux (pacman)." >&2
     exit 1
 fi
 mkdir -p "$LOG_DIR"
@@ -696,7 +696,7 @@ if [ "${1:-}" = "--pulled" ]; then
     shift
 fi
 
-echo -e "${BOLD}Salchipapa-Shell${RESET} ${DIM}— instalador${RESET}"
+echo -e "${BOLD}Salchipapa-Shell${RESET} ${DIM}— installer${RESET}"
 echo -e "${DIM}Repo: $REPO · Log: $LOG${RESET}"
 
 action="${1:-}"
@@ -708,7 +708,7 @@ uninstall) do_uninstall ;;
 dots) do_dots ;;
 quit) exit 0 ;;
 *)
-    echo "Uso: ./install.sh [install|update|uninstall|dots]" >&2
+    echo "Usage: ./install.sh [install|update|uninstall|dots]" >&2
     exit 1
     ;;
 esac

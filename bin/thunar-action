@@ -1,7 +1,8 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Acciones del menú de Thunar (defaults/thunar/uca.xml): thunar-action <acción> <archivos...>
 # Van en un script porque Thunar interpreta cada % del comando (%f, %F…).
 # Acciones: copy-path, nvim, pdf-compress, pdf-merge, img-png, img-jpg, img-webp, img-half, img-annotate
+. "$(dirname "$(readlink -f "$0")")/../scripts/i18n.sh" # t "…": mensajes en el idioma de la shell
 
 action="$1"
 shift
@@ -24,7 +25,7 @@ if command -v magick >/dev/null 2>&1; then IM=magick; else IM=convert; fi
 case "$action" in
 copy-path)
   printf '%s\n' "$@" | wl-copy --trim-newline
-  if [ $# -eq 1 ]; then notify "Ruta copiada" "$1"; else notify "Rutas copiadas" "$# archivos"; fi
+  if [ $# -eq 1 ]; then notify "$(t "Path copied")" "$1"; else notify "$(t "Paths copied")" "$(t "{n} files" n "$#")"; fi
   ;;
 nvim)
   for f in "$@"; do
@@ -40,7 +41,7 @@ pdf-compress)
     out="$(free_name "${f%.*}-compressed.pdf")"
     if gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/ebook \
       -dNOPAUSE -dBATCH -dQUIET -sOutputFile="$out" "$f"; then
-      notify "PDF comprimido" "$(basename "$out"): $(human "$f") → $(human "$out")"
+      notify "$(t "PDF compressed")" "$(basename "$out"): $(human "$f") → $(human "$out")"
     else
       rm -f "$out"
       fail "$f"
@@ -48,13 +49,13 @@ pdf-compress)
   done
   ;;
 pdf-merge)
-  [ $# -ge 2 ] || { fail "Selecciona al menos dos PDF"; exit 1; }
+  [ $# -ge 2 ] || { fail "$(t "Select at least two PDFs")"; exit 1; }
   out="$(free_name "$(dirname "$1")/merged.pdf")"
   if gs -sDEVICE=pdfwrite -dNOPAUSE -dBATCH -dQUIET -sOutputFile="$out" "$@"; then
-    notify "PDF unidos" "$# archivos → $(basename "$out")"
+    notify "$(t "PDFs merged")" "$(t "{n} files" n "$#") → $(basename "$out")"
   else
     rm -f "$out"
-    fail "No se pudieron unir"
+    fail "$(t "Could not merge them")"
   fi
   ;;
 img-png | img-jpg | img-webp)
@@ -64,20 +65,20 @@ img-png | img-jpg | img-webp)
     # [0]: solo el primer cuadro (GIF animados, PDF…)
     "$IM" "${f}[0]" "$out" || fail "$f"
   done
-  notify "Imágenes convertidas" "$# → .$ext"
+  notify "$(t "Images converted")" "$# → .$ext"
   ;;
 img-half)
   for f in "$@"; do
     out="$(free_name "${f%.*}-half.${f##*.}")"
     "$IM" "$f" -resize 50% "$out" || fail "$f"
   done
-  notify "Imágenes reducidas al 50%" "$# archivo(s)"
+  notify "$(t "Images resized to 50%")" "$(t "{n} file(s)" n "$#")"
   ;;
 img-annotate)
   for f in "$@"; do swappy -f "$f" & done
   ;;
 *)
-  fail "Acción desconocida"
+  fail "$(t "Unknown action")"
   exit 1
   ;;
 esac

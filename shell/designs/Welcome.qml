@@ -13,14 +13,14 @@ FloatingWindow {
     id: win
 
     readonly property ShellScreen openScreen: Quickshell.screens.find(s => s.name === Overlay.primaryMonitor) ?? Quickshell.screens[0]
-    // Diseñada a 760×430; se amplía como Ajustes y se reduce si la pantalla no da
-    readonly property real uiScale: Math.min(1.3, (openScreen.width - 96) / 760, (openScreen.height - 144) / 430)
+    // Diseñada a 760×470; se amplía como Ajustes y se reduce si la pantalla no da
+    readonly property real uiScale: Math.min(1.3, (openScreen.width - 96) / 760, (openScreen.height - 144) / 470)
 
     title: "Salchipapa Welcome"
     screen: openScreen
     color: "transparent"
     implicitWidth: Math.round(760 * uiScale)
-    implicitHeight: Math.round(430 * uiScale)
+    implicitHeight: Math.round(470 * uiScale)
     // Escondida mientras se prueba un panel (isla o Ajustes); vuelve al cerrarlo
     property bool trying: false
     visible: !trying || (Overlay.mode === "" && !Overlay.settings)
@@ -32,6 +32,41 @@ FloatingWindow {
     property int page: Math.min(Overlay.welcomeStart, pages.length - 1)
     // Herramientas instaladas (para la página "Your tools"): solo las que existen en este equipo
     property var installed: []
+
+    // Primera página: idioma, tema de colores y mascota
+    property var schemes: [] // [{ name, swatches: [color] }] de shell/themes/schemes.json
+    property string currentScheme: ""
+    function applyScheme(name: string): void {
+        currentScheme = name;
+        schemeApply.exec([Quickshell.shellDir + "/../scripts/apply-colors.sh", "scheme", name]);
+    }
+    Process {
+        running: true
+        command: ["cat", Quickshell.shellDir + "/themes/schemes.json"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const data = JSON.parse(text);
+                    win.schemes = Object.keys(data).filter(n => n !== "dynamic").sort().map(name => {
+                        const c = data[name][Object.keys(data[name])[0]];
+                        return { name: name, swatches: ["primary", "secondary", "tertiary"].map(r => c[r] ? "#" + c[r] : "#555555") };
+                    });
+                } catch (e) {
+                    win.schemes = [];
+                }
+            }
+        }
+    }
+    Process {
+        running: true
+        command: ["sh", "-c", "cat \"$HOME/.local/state/salchipapa-shell/scheme\" 2>/dev/null"]
+        stdout: StdioCollector {
+            onStreamFinished: win.currentScheme = text.trim()
+        }
+    }
+    Process {
+        id: schemeApply
+    }
 
     readonly property var tools: [
         { cmd: "foot", name: "foot", what: I18n.t("Terminal"), keys: "Super Return" },
@@ -50,8 +85,8 @@ FloatingWindow {
     readonly property var pages: [
         {
             icon: "waving_hand", title: I18n.t("Welcome to Salchipapa Shell"),
-            body: I18n.t("A Hyprland desktop built around the Dynamic Island, the pill at the top of the screen. This guide shows you its parts in a minute. Use ← → or the buttons; \"Try it\" opens each part for real."),
-            hints: [{ k: "← →", t: I18n.t("navigate") }, { k: "Esc", t: I18n.t("close the guide") }], action: ""
+            body: I18n.t("A Hyprland desktop built around the Dynamic Island, the pill at the top of the screen. Set it up below, then the guide shows you its parts; \"Try it\" opens each one for real."),
+            hints: [{ k: "← →", t: I18n.t("navigate") }, { k: "Esc", t: I18n.t("close the guide") }], action: "", setup: true
         },
         {
             icon: "pill", title: I18n.t("The Dynamic Island"),
@@ -223,6 +258,118 @@ FloatingWindow {
                     ScriptAction { script: walkArea.dir = 1 }
                     NumberAnimation { target: mascot; property: "x"; to: walkArea.width - walkArea.size; duration: 3200 }
                     PauseAnimation { duration: 700 }
+                }
+            }
+
+            // Primera página: elegir idioma, tema y mascota sin ir a Ajustes
+            Column {
+                visible: win.current.setup === true
+                anchors.top: body.bottom
+                anchors.topMargin: Math.round(18 * win.uiScale)
+                width: parent.width
+                spacing: Math.round(10 * win.uiScale)
+
+                component Choice: Rectangle {
+                    id: choice
+                    property string label
+                    property bool on: false
+                    property var dots: []
+                    signal picked
+                    width: choiceRow.implicitWidth + Math.round(22 * win.uiScale)
+                    height: Math.round(32 * win.uiScale)
+                    radius: Theme.radiusSmall
+                    color: on ? Theme.selectedFill : (choiceMouse.containsMouse ? Theme.panelCardHi : Theme.panelCard)
+                    border.width: on ? 1 : 0
+                    border.color: Theme.green
+                    Row {
+                        id: choiceRow
+                        anchors.centerIn: parent
+                        spacing: Math.round(6 * win.uiScale)
+                        Repeater {
+                            model: choice.dots
+                            delegate: Rectangle {
+                                required property string modelData
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: Math.round(9 * win.uiScale)
+                                height: width
+                                radius: width / 2
+                                color: modelData
+                            }
+                        }
+                        Text {
+                            text: choice.label
+                            color: choice.on ? Theme.green : Theme.text
+                            font.family: Theme.bodyFontFamily
+                            font.pixelSize: Math.round(Theme.fontPx(13) * win.uiScale)
+                        }
+                    }
+                    MouseArea {
+                        id: choiceMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: choice.picked()
+                    }
+                }
+                component SetupRow: Item {
+                    id: setupRow
+                    property string label
+                    default property alias choices: choicesRow.data
+                    width: parent.width
+                    height: Math.max(Math.round(34 * win.uiScale), choicesRow.height)
+                    Text {
+                        y: Math.round(8 * win.uiScale)
+                        width: Math.round(130 * win.uiScale)
+                        text: setupRow.label
+                        color: Theme.secondaryText
+                        font.family: Theme.bodyFontFamily
+                        font.pixelSize: Math.round(Theme.fontPx(13) * win.uiScale)
+                    }
+                    // Flow: si no caben (p. ej. muchos temas), pasan a la línea siguiente
+                    Flow {
+                        id: choicesRow
+                        x: Math.round(130 * win.uiScale)
+                        width: parent.width - x
+                        spacing: Math.round(6 * win.uiScale)
+                    }
+                }
+
+                SetupRow {
+                    label: I18n.t("Language")
+                    Repeater {
+                        model: [
+                            { value: "auto", label: I18n.t("Auto") + " (" + (I18n.systemLanguage === "es" ? "Español" : "English") + ")" },
+                            { value: "en", label: "English" },
+                            { value: "es", label: "Español" }
+                        ]
+                        delegate: Choice {
+                            required property var modelData
+                            label: modelData.label
+                            on: (Config.opt.language || "auto") === modelData.value
+                            onPicked: Config.opt.language = modelData.value
+                        }
+                    }
+                }
+                SetupRow {
+                    label: I18n.t("Color theme")
+                    Repeater {
+                        model: win.schemes
+                        delegate: Choice {
+                            required property var modelData
+                            label: modelData.name
+                            dots: modelData.swatches
+                            on: win.currentScheme === modelData.name
+                            onPicked: win.applyScheme(modelData.name)
+                        }
+                    }
+                }
+                SetupRow {
+                    label: I18n.t("Mascot")
+                    Choice {
+                        label: I18n.t("Walks in the island")
+                        on: Config.mascotEnabled
+                        onPicked: Config.opt.mascotEnabled = !Config.mascotEnabled
+                    }
                 }
             }
 

@@ -15,11 +15,11 @@ Item {
         spacing: Theme.space(3)
 
         SectionTitle {
-            text: "Size"
+            text: I18n.t("Size")
         }
         RangeRow {
             width: parent.width
-            label: "Width"
+            label: I18n.t("Width")
             from: 360
             to: 900
             value: Config.launcherWidth
@@ -28,7 +28,7 @@ Item {
         }
         RangeRow {
             width: parent.width
-            label: "Row height"
+            label: I18n.t("Row height")
             from: 36
             to: 80
             value: Config.launcherRowHeight
@@ -37,7 +37,7 @@ Item {
         }
         RangeRow {
             width: parent.width
-            label: "Visible rows"
+            label: I18n.t("Visible rows")
             from: 3
             to: 12
             value: Config.launcherRowsBeforeScrolling

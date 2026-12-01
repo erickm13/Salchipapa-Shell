@@ -26,7 +26,7 @@ Item {
         spacing: Theme.space(4)
 
         SettingGroup {
-            title: "Shortcuts glossary (Super + /)"
+            title: I18n.t("Shortcuts glossary (Super + /)")
             width: parent.width
 
             Repeater {
@@ -34,7 +34,7 @@ Item {
                 delegate: SettingToggleRow {
                     required property var modelData
                     label: modelData.label
-                    sublabel: modelData.sub
+                    sublabel: I18n.t(modelData.sub)
                     checked: !Config.keybindHidden.includes(modelData.id)
                     onToggled: root.setShown(modelData.id, !checked)
                 }
@@ -43,7 +43,7 @@ Item {
 
         Text {
             width: parent.width
-            text: "Each app is a tab in the glossary: Tab / Shift+Tab switch between them. At least one stays visible."
+            text: I18n.t("Each app is a tab in the glossary: Tab / Shift+Tab switch between them. At least one stays visible.")
             color: Theme.tertiaryText
             wrapMode: Text.Wrap
             font.family: Theme.bodyFontFamily

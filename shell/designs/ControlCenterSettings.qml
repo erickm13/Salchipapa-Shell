@@ -12,15 +12,15 @@ Item {
     implicitHeight: editorColumn.implicitHeight
 
     readonly property var controlCatalog: [
-        { id: "wifi", label: "Wi-Fi", icon: "wifi", kind: "toggle" },
-        { id: "focus", label: "Focus", icon: "do_not_disturb_on", kind: "toggle" },
-        { id: "bluetooth", label: "Bluetooth", icon: "bluetooth", kind: "toggle" },
-        { id: "gameMode", label: "Game Mode", icon: "sports_esports", kind: "toggle" },
-        { id: "keys", label: "Show keys", icon: "keyboard", kind: "toggle" },
-        { id: "sound", label: "Sound", icon: "volume_up", kind: "card" },
-        { id: "display", label: "Display", icon: "brightness_6", kind: "card" },
-        { id: "record", label: "Screen recording", icon: "screen_record", kind: "card" },
-        { id: "notifications", label: "Notifications", icon: "notifications", kind: "notifications" }
+        { id: "wifi", label: I18n.t("Wi-Fi"), icon: "wifi", kind: "toggle" },
+        { id: "focus", label: I18n.t("Focus"), icon: "do_not_disturb_on", kind: "toggle" },
+        { id: "bluetooth", label: I18n.t("Bluetooth"), icon: "bluetooth", kind: "toggle" },
+        { id: "gameMode", label: I18n.t("Game Mode"), icon: "sports_esports", kind: "toggle" },
+        { id: "keys", label: I18n.t("Show keys"), icon: "keyboard", kind: "toggle" },
+        { id: "sound", label: I18n.t("Sound"), icon: "volume_up", kind: "card" },
+        { id: "display", label: I18n.t("Display"), icon: "brightness_6", kind: "card" },
+        { id: "record", label: I18n.t("Screen recording"), icon: "screen_record", kind: "card" },
+        { id: "notifications", label: I18n.t("Notifications"), icon: "notifications", kind: "notifications" }
     ]
 
     readonly property var defaultLayout: [
@@ -113,7 +113,7 @@ Item {
         spacing: Theme.space(3)
 
         SectionTitle {
-            text: "Layout"
+            text: I18n.t("Layout")
         }
         // ---- Barra: deshacer / restablecer ----
         Item {
@@ -125,7 +125,7 @@ Item {
                 spacing: 6
                 Chip {
                     icon: "undo"
-                    label: "Undo"
+                    label: I18n.t("Undo")
                     enabled: root.undoStack.length > 0
                     onClicked: {
                         const stack = root.undoStack.slice();
@@ -136,7 +136,7 @@ Item {
                 }
                 Chip {
                     icon: "restart_alt"
-                    label: "Reset"
+                    label: I18n.t("Reset")
                     onClicked: {
                         root.commit(root.defaultLayout);
                         root.selected = "";
@@ -155,7 +155,7 @@ Item {
             Text {
                 visible: root.selectedEntry === null
                 anchors.centerIn: parent
-                text: "Select a control in the preview to edit it"
+                text: I18n.t("Select a control in the preview to edit it")
                 color: Theme.secondaryText
                 font.family: Theme.bodyFontFamily
                 font.pixelSize: Theme.fontPx(13)
@@ -193,25 +193,25 @@ Item {
                 Chip {
                     visible: !parent.isNotif
                     icon: parent.isToggle ? "arrow_back" : "arrow_upward"
-                    label: parent.isToggle ? "Before" : "Up"
+                    label: parent.isToggle ? I18n.t("Before") : I18n.t("Up")
                     enabled: root.selectedEntry !== null && root.canMove(root.selected, -1)
                     onClicked: root.move(root.selected, -1)
                 }
                 Chip {
                     visible: !parent.isNotif
                     icon: parent.isToggle ? "arrow_forward" : "arrow_downward"
-                    label: parent.isToggle ? "After" : "Down"
+                    label: parent.isToggle ? I18n.t("After") : I18n.t("Down")
                     enabled: root.selectedEntry !== null && root.canMove(root.selected, 1)
                     onClicked: root.move(root.selected, 1)
                 }
                 Chip {
                     icon: "aspect_ratio"
-                    label: root.selectedEntry && root.selectedEntry.size >= 2 ? (parent.isNotif ? "Make short" : "Make compact") : (parent.isNotif ? "Show full history" : "Make large")
+                    label: root.selectedEntry && root.selectedEntry.size >= 2 ? (parent.isNotif ? I18n.t("Make short") : I18n.t("Make compact")) : (parent.isNotif ? I18n.t("Show full history") : I18n.t("Make large"))
                     onClicked: root.resize(root.selected)
                 }
                 Chip {
                     icon: "delete"
-                    label: "Remove"
+                    label: I18n.t("Remove")
                     danger: true
                     onClicked: root.remove(root.selected)
                 }
@@ -221,7 +221,7 @@ Item {
         // ---- Añadir ----
         SectionTitle {
             visible: addFlow.children.length > 1
-            text: "Add a control"
+            text: I18n.t("Add a control")
         }
         Flow {
             id: addFlow
@@ -311,7 +311,7 @@ Item {
                     opacity: 0.55
                     Text {
                         anchors.centerIn: parent
-                        text: "Power mode"
+                        text: I18n.t("Power mode")
                         color: Theme.secondaryText
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: Theme.fontPx(10)
@@ -356,7 +356,7 @@ Item {
         Text {
             width: parent.width
             wrapMode: Text.Wrap
-            text: "Same layout as the real control center. Lock, night light and Power mode are always shown. Changes save automatically."
+            text: I18n.t("Same layout as the real control center. Lock, night light and Power mode are always shown. Changes save automatically.")
             color: Theme.tertiaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(12)

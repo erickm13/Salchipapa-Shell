@@ -60,48 +60,48 @@ Item {
             PillButton {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                label: "Preview lock screen"
+                label: I18n.t("Preview lock screen")
                 accent: true
                 onClicked: LockScreen.previewing = true
             }
         }
 
         SettingGroup {
-            title: "Clock"
+            title: I18n.t("Clock")
             width: parent.width
             SettingChipsRow {
-                label: "Show"
+                label: I18n.t("Show")
                 chips: [
-                    { label: "Clock", key: "lockShowClock" },
-                    { label: "Date", key: "lockShowDate" },
-                    { label: "24-hour time", key: "lockClock24Hour" }
+                    { label: I18n.t("Clock"), key: "lockShowClock" },
+                    { label: I18n.t("Date"), key: "lockShowDate" },
+                    { label: I18n.t("24-hour time"), key: "lockClock24Hour" }
                 ]
             }
         }
 
         SettingGroup {
-            title: "Content"
+            title: I18n.t("Content")
             width: parent.width
             SettingChipsRow {
-                label: "Show on the lock screen"
-                hint: "Cards around the clock. Side cards only fit on wide screens."
+                label: I18n.t("Show on the lock screen")
+                hint: I18n.t("Cards around the clock. Side cards only fit on wide screens.")
                 chips: [
-                    { label: "Side cards", key: "lockShowSystemCards" },
-                    { label: "Wi-Fi & battery", key: "lockShowStatus" },
-                    { label: "Music player", key: "lockShowMusic" },
-                    { label: "Notifications", key: "lockShowNotifications" },
-                    { label: "Mascot", key: "lockShowMascot" }
+                    { label: I18n.t("Side cards"), key: "lockShowSystemCards" },
+                    { label: I18n.t("Wi-Fi & battery"), key: "lockShowStatus" },
+                    { label: I18n.t("Music player"), key: "lockShowMusic" },
+                    { label: I18n.t("Notifications"), key: "lockShowNotifications" },
+                    { label: I18n.t("Mascot"), key: "lockShowMascot" }
                 ]
             }
             SettingToggleRow {
-                label: "Player cover as background"
+                label: I18n.t("Player cover as background")
                 sublabel: "Off: the cover goes in a box next to the title"
                 enabled: Config.lockShowMusic
                 checked: Config.lockPlayerArtBackground
                 onToggled: Config.opt.lockPlayerArtBackground = !Config.lockPlayerArtBackground
             }
             SettingToggleRow {
-                label: "Notification text"
+                label: I18n.t("Notification text")
                 sublabel: "Off: only which app sent it, not what it says"
                 enabled: Config.lockShowNotifications
                 checked: Config.lockNotificationContent
@@ -111,8 +111,8 @@ Item {
 
         // Foto de perfil (~/.face): imagen, encuadre, forma ondulada y animación
         SettingGroup {
-            title: "Profile picture"
-            hint: "Photo, wavy shape and animation"
+            title: I18n.t("Profile picture")
+            hint: I18n.t("Photo, wavy shape and animation")
             collapsible: true
             width: parent.width
             // Miniatura (con el encuadre guardado) + "Adjust…" (editor de encuadre) + "Change…" (elige
@@ -141,14 +141,14 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 3
                     Text {
-                        text: "Profile picture"
+                        text: I18n.t("Profile picture")
                         color: Theme.text
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: Theme.fontPx(14)
                     }
                     Text {
                         width: parent.width
-                        text: faceProc.running ? "Choosing…" : "~/.face"
+                        text: faceProc.running ? I18n.t("Choosing…") : I18n.t("~/.face")
                         color: Theme.tertiaryText
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: Theme.fontPx(12)
@@ -163,11 +163,11 @@ Item {
                     spacing: 6
                     PillButton {
                         visible: !root.editing
-                        label: "Adjust…"
+                        label: I18n.t("Adjust…")
                         onClicked: root.startEdit(false)
                     }
                     PillButton {
-                        label: "Change…"
+                        label: I18n.t("Change…")
                         onClicked: if (!faceProc.running) faceProc.running = true
                     }
                 }
@@ -289,7 +289,7 @@ Item {
                     }
 
                     SettingSliderRow {
-                        label: "Zoom"
+                        label: I18n.t("Zoom")
                         value: Math.round(root.editZoom * 100)
                         from: 100; to: 400; unit: "%"
                         onMoved: v => root.setZoom(v / 100)
@@ -300,7 +300,7 @@ Item {
                         anchors.rightMargin: 14
                         spacing: 6
                         PillButton {
-                            label: "Reset"
+                            label: I18n.t("Reset")
                             onClicked: {
                                 root.editZoom = 1;
                                 root.editCx = 0.5;
@@ -308,11 +308,11 @@ Item {
                             }
                         }
                         PillButton {
-                            label: "Cancel"
+                            label: I18n.t("Cancel")
                             onClicked: root.editing = false
                         }
                         PillButton {
-                            label: "Save"
+                            label: I18n.t("Save")
                             accent: true
                             onClicked: root.saveEdit()
                         }
@@ -329,39 +329,39 @@ Item {
                 }
             }
             SettingSliderRow {
-                label: "Profile picture size"
+                label: I18n.t("Profile picture size")
                 value: Config.lockAvatarSize
                 from: 120; to: 280; unit: " px"
                 onMoved: v => Config.opt.lockAvatarSize = v
             }
             SettingSliderRow {
-                label: "Waves"
+                label: I18n.t("Waves")
                 value: Config.lockAvatarWaves
                 from: 0; to: 16; unit: ""
                 onMoved: v => Config.opt.lockAvatarWaves = v
             }
             SettingSliderRow {
                 visible: Config.lockAvatarWaves > 0
-                label: "Wave depth"
+                label: I18n.t("Wave depth")
                 value: Config.lockAvatarWaveDepth
                 from: 2; to: 20; unit: "%"
                 onMoved: v => Config.opt.lockAvatarWaveDepth = v
             }
             SettingToggleRow {
                 visible: Config.lockAvatarWaves > 0
-                label: "Rotate shape"
+                label: I18n.t("Rotate shape")
                 checked: Config.lockAvatarSpin
                 onToggled: Config.opt.lockAvatarSpin = !Config.lockAvatarSpin
             }
             SettingSliderRow {
                 visible: Config.lockAvatarWaves > 0 && Config.lockAvatarSpin
-                label: "Rotation time"
+                label: I18n.t("Rotation time")
                 value: Config.lockAvatarSpinSeconds
                 from: 6; to: 60; unit: " s per turn"
                 onMoved: v => Config.opt.lockAvatarSpinSeconds = v
             }
             SettingSliderRow {
-                label: "Breathing"
+                label: I18n.t("Breathing")
                 value: Config.lockAvatarBreathe
                 from: 0; to: 20; unit: "%"
                 onMoved: v => Config.opt.lockAvatarBreathe = v
@@ -369,18 +369,18 @@ Item {
         }
 
         SettingGroup {
-            title: "Background"
-            hint: "Blur and dim of the wallpaper"
+            title: I18n.t("Background")
+            hint: I18n.t("Blur and dim of the wallpaper")
             collapsible: true
             width: parent.width
             SettingSliderRow {
-                label: "Background blur"
+                label: I18n.t("Background blur")
                 value: Config.lockBackgroundBlur
                 from: 0; to: 100; unit: "%"
                 onMoved: v => Config.opt.lockBackgroundBlur = v
             }
             SettingSliderRow {
-                label: "Background dim"
+                label: I18n.t("Background dim")
                 value: Config.lockBackgroundDim
                 from: 0; to: 80; unit: "%"
                 onMoved: v => Config.opt.lockBackgroundDim = v
@@ -389,8 +389,8 @@ Item {
 
         // Enchufado (o equipo sin batería): claves idle*. Con la batería: idleBattery*.
         IdleGroup {
-            title: Battery.available ? "When idle · plugged in" : "When idle"
-            hint: "Lock and suspend after a while without use"
+            title: Battery.available ? I18n.t("When idle · plugged in") : I18n.t("When idle")
+            hint: I18n.t("Lock and suspend after a while without use")
             collapsible: true
             width: parent.width
             lockEnabled: Config.idleLockEnabled
@@ -405,8 +405,8 @@ Item {
 
         IdleGroup {
             visible: Battery.available
-            title: "When idle · on battery"
-            hint: "Lock and suspend sooner on battery"
+            title: I18n.t("When idle · on battery")
+            hint: I18n.t("Lock and suspend sooner on battery")
             collapsible: true
             width: parent.width
             lockEnabled: Config.idleBatteryLockEnabled

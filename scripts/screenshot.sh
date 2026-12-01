@@ -7,6 +7,7 @@
 #   screen  -> monitor activo -> portapapeles + guardado + notificación
 #   window  -> capturar la ventana bajo el cursor (x/y opcionales)
 set -euo pipefail
+. "$(dirname "$(readlink -f "$0")")/i18n.sh" # t "…": mensajes en el idioma de la shell
 
 mode="${1:-region}"
 dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
@@ -28,12 +29,12 @@ case "$mode" in
         grim -o "$mon" "$file"
         wl-copy -t image/png < "$file"
         if command -v notify-send >/dev/null; then
-            notify-send -i "$file" "Captura guardada" "$file"
+            notify-send -i "$file" "$(t "Screenshot saved")" "$file"
         fi
         ;;
     window)
         window_error() {
-            notify-send -u critical "No se pudo capturar la ventana" "$1" 2>/dev/null || true
+            notify-send -u critical "$(t "Could not capture the window")" "$1" 2>/dev/null || true
             printf 'Error al capturar ventana: %s\n' "$1" >&2
             exit 1
         }
@@ -82,7 +83,7 @@ case "$mode" in
             fi
         fi
         if [[ -z "$geometry" ]]; then
-            notify-send "Captura cancelada" "No hay una ventana bajo el cursor" 2>/dev/null || true
+            notify-send "$(t "Screenshot cancelled")" "$(t "There is no window under the cursor")" 2>/dev/null || true
             exit 0
         fi
 

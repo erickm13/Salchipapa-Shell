@@ -7,6 +7,7 @@
 # Uno: aviso con Abrir (también el clic) y Mostrar en carpeta. Varios: un solo aviso con los nombres
 # y el total, que abre la carpeta. Se queda esperando la respuesta.
 set -uo pipefail
+. "$(dirname "$(readlink -f "$0")")/i18n.sh" # t "…": mensajes en el idioma de la shell
 
 sizes() {
     local f
@@ -38,7 +39,7 @@ if [ ${#new[@]} -gt 1 ]; then
     for f in "${new[@]}"; do total=$((total + $(stat -c %s "$f"))); done
     names=$(for f in "${new[@]:0:3}"; do basename "$f"; done | paste -sd ',' | sed 's/,/, /g')
     [ ${#new[@]} -gt 3 ] && names="$names and $((${#new[@]} - 3)) more"
-    action=$(notify-send -a Downloads -i folder-download -A default="Show in folder" \
+    action=$(notify-send -a Downloads -i folder-download -A default="$(t "Show in folder")" \
         "${#new[@]} downloads complete" "$names · $(human "$total")")
     [ "$action" = default ] && xdg-open "$dir"
     exit 0
@@ -66,7 +67,7 @@ case "$mime" in
     *) icon=text-x-generic ;;
 esac
 
-action=$(notify-send -a Downloads -i "$icon" -A default=Open -A folder="Show in folder" \
+action=$(notify-send -a Downloads -i "$icon" -A default="$(t "Open")" -A folder="$(t "Show in folder")" \
     "Download complete" "$name · $size")
 case "$action" in
     default) xdg-open "$file" ;;

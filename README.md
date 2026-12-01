@@ -116,8 +116,11 @@ It pairs with [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my
   - wallpaper picker, with animated wallpapers from Wallpaper Engine if you install
     [linux-wallpaperengine](https://github.com/Almamu/linux-wallpaperengine)
   - screen recording timer, download notifications, key-press overlay
-- **Welcome guide** on your first login: a page per part of the island, each with its shortcuts and a
-  *Try it* button that opens it, plus how to add wallpapers. Open it again with
+- **English and Spanish**: pick the language in *Settings → System* (or *Auto*, from your system); it
+  switches live, including dates, the lock screen and the keybind glossary.
+- **Welcome guide** on your first login: choose the language, color theme and mascot on the first page,
+  then a page per part of the island, each with its shortcuts and a *Try it* button that opens it, plus
+  how to add wallpapers. Open it again with
   `qs ipc --path ~/.config/hypr/shell/shell.qml call salchipapa-welcome open`.
 - **Settings app** (`Super + I`): appearance, bar and island, displays, Wi-Fi, Bluetooth,
   notifications, media, control center, lock screen, clock, launcher, motion, system, login and boot

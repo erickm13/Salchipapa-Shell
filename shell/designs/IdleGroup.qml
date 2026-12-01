@@ -13,18 +13,18 @@ SettingGroup {
     signal setLockMinutes(int v)
     signal toggleSuspend
     signal setSuspendMinutes(int v)
-    SettingToggleRow { label: "Lock when idle"; checked: ig.lockEnabled; onToggled: ig.toggleLock() }
+    SettingToggleRow { label: I18n.t("Lock when idle"); checked: ig.lockEnabled; onToggled: ig.toggleLock() }
     SettingSliderRow {
         visible: ig.lockEnabled
-        label: "Lock after"
+        label: I18n.t("Lock after")
         value: ig.lockMinutes
         from: 1; to: 60; unit: " min"
         onMoved: v => ig.setLockMinutes(v)
     }
-    SettingToggleRow { label: "Suspend when idle"; checked: ig.suspendEnabled; onToggled: ig.toggleSuspend() }
+    SettingToggleRow { label: I18n.t("Suspend when idle"); checked: ig.suspendEnabled; onToggled: ig.toggleSuspend() }
     SettingSliderRow {
         visible: ig.suspendEnabled
-        label: "Suspend after"
+        label: I18n.t("Suspend after")
         value: ig.suspendMinutes
         from: 5; to: 120; unit: " min"
         onMoved: v => ig.setSuspendMinutes(v)

@@ -1,8 +1,9 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Extrae cada archivo comprimido en una carpeta con su nombre: acción "Extract to Folder"
 # de Thunar (defaults/thunar/uca.xml). Va en un script porque Thunar interpreta cada %
 # del comando (%f, %F…) y rompería ${f%.*}.
+. "$(dirname "$(readlink -f "$0")")/../scripts/i18n.sh" # t "…": mensajes en el idioma de la shell
 for f in "$@"; do
     d="${f%.*}"; d="${d%.tar}"
-    mkdir -p "$d" && bsdtar -xf "$f" -C "$d" || notify-send "Error al extraer" "$f"
+    mkdir -p "$d" && bsdtar -xf "$f" -C "$d" || notify-send "$(t "Could not extract")" "$f"
 done

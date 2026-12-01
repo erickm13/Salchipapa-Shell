@@ -244,7 +244,7 @@ Item {
         width: parent.width
         spacing: Theme.space(4)
 
-        SectionTitle { text: "Layout" }
+        SectionTitle { text: I18n.t("Layout") }
 
         // ---- Vista previa: arrastra los monitores para colocarlos ----
         Rectangle {
@@ -311,7 +311,7 @@ Item {
                             }
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                text: root.currentRes(box.modelData) + " · " + Math.round(box.modelData.refreshRate) + " Hz"
+                                text: root.currentRes(box.modelData) + " · " + Math.round(box.modelData.refreshRate) + I18n.t(" Hz")
                                 color: Theme.secondaryText
                                 font.family: Theme.bodyFontFamily
                                 font.pixelSize: Theme.fontPx(11)
@@ -383,7 +383,7 @@ Item {
                                 }
                                 Text {
                                     anchors.horizontalCenter: parent.horizontalCenter
-                                    text: "Off"
+                                    text: I18n.t("Off")
                                     color: Theme.secondaryText
                                     font.family: Theme.bodyFontFamily
                                     font.pixelSize: Theme.fontPx(11)
@@ -405,7 +405,7 @@ Item {
                 Text {
                     anchors.centerIn: parent
                     visible: root.monitors.length === 0
-                    text: "Reading monitors…"
+                    text: I18n.t("Reading monitors…")
                     color: Theme.tertiaryText
                     font.family: Theme.bodyFontFamily
                     font.pixelSize: Theme.fontPx(12)
@@ -419,7 +419,7 @@ Item {
             spacing: 8
             PillButton {
                 visible: root.hasUnsavedPositions
-                label: "Apply positions"
+                label: I18n.t("Apply positions")
                 accent: true
                 onClicked: {
                     const prev = {};
@@ -433,7 +433,7 @@ Item {
             }
             PillButton {
                 visible: root.hasUnsavedPositions
-                label: "Revert"
+                label: I18n.t("Revert")
                 onClicked: {
                     root.pendingPositions = ({});
                     root.hasUnsavedPositions = false;
@@ -441,7 +441,7 @@ Item {
             }
             PillButton {
                 visible: root.countdown > 0
-                label: "Keep changes"
+                label: I18n.t("Keep changes")
                 accent: true
                 onClicked: {
                     root.countdown = 0;
@@ -450,7 +450,7 @@ Item {
             }
             PillButton {
                 visible: root.countdown > 0
-                label: "Revert (" + root.countdown + "s)"
+                label: I18n.t("Revert (") + root.countdown + "s)"
                 onClicked: {
                     root.countdown = 0;
                     root.applyPositions(root.previousPositions);
@@ -466,26 +466,26 @@ Item {
         }
 
         SettingGroup {
-            title: "Selected monitor"
+            title: I18n.t("Selected monitor")
             visible: root.selected !== null
             width: parent.width
 
             SettingToggleRow {
-                label: "Enabled"
+                label: I18n.t("Enabled")
                 sublabel: root.selected && !root.selected.disabled && root.enabledMonitors.length === 1 ? "It's the only screen on: it can't be turned off" : "Turn this monitor on or off"
                 checked: root.selected ? !root.selected.disabled : false
                 onToggled: root.setEnabled(root.selected, root.selected.disabled)
             }
             SelectRow {
                 visible: root.selected !== null && !root.selected.disabled
-                label: "Resolution"
+                label: I18n.t("Resolution")
                 options: root.resolutions(root.selected)
                 current: root.currentRes(root.selected)
                 onPicked: value => root.apply(root.monitorLua(root.selected, { res: value, hz: root.rates(root.selected, value)[0] }))
             }
             SelectRow {
                 visible: root.selected !== null && !root.selected.disabled
-                label: "Refresh rate"
+                label: I18n.t("Refresh rate")
                 options: root.rates(root.selected, root.currentRes(root.selected))
                 current: root.selected ? root.currentRate(root.selected) : ""
                 suffix: " Hz"
@@ -493,14 +493,14 @@ Item {
             }
             SelectRow {
                 visible: root.selected !== null && !root.selected.disabled
-                label: "Orientation"
+                label: I18n.t("Orientation")
                 options: root.orientationLabels
                 current: root.selected ? (root.orientationLabels[root.selected.transform] ?? root.orientationLabels[0]) : ""
                 onPicked: value => root.apply(root.monitorLua(root.selected, { transform: root.orientationLabels.indexOf(value) }))
             }
             SettingToggleRow {
                 visible: root.selected !== null && !root.selected.disabled && root.enabledMonitors.length > 1
-                label: "Primary monitor"
+                label: I18n.t("Primary monitor")
                 sublabel: "Move workspace 1 to this monitor"
                 checked: root.selected ? root.selected.name === Overlay.primaryMonitor : false
                 onToggled: if (!checked) root.makePrimary(root.selected)
@@ -509,7 +509,7 @@ Item {
 
         Text {
             width: parent.width
-            text: "Saved per set of monitors and reapplied when you reconnect them. After moving monitors, keep the change within 10 s or it reverts."
+            text: I18n.t("Saved per set of monitors and reapplied when you reconnect them. After moving monitors, keep the change within 10 s or it reverts.")
             color: Theme.tertiaryText
             wrapMode: Text.Wrap
             font.family: Theme.bodyFontFamily

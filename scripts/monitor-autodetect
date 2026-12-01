@@ -20,6 +20,7 @@
 # conectado (otro monitor en el mismo puerto) se usa "preferred". Pedir un modo inexistente y
 # encadenar modesets sin pausa tumbó Hyprland con dos monitores en la NVIDIA (segfault en aquamarine).
 set -uo pipefail
+. "$(dirname "$(readlink -f "$0")")/i18n.sh" # t "…": mensajes en el idioma de la shell
 
 profiles="${XDG_CONFIG_HOME:-$HOME/.config}/salchipapa-shell/display-profiles.json"
 log_file=/tmp/monitor-autodetect.log
@@ -88,7 +89,7 @@ apply_profile() {
         sleep 1 9>&-
     done <<<"$lua"
     log "perfil aplicado"
-    notify-send -i display -t 3000 "Display" "Perfil de monitores aplicado" 2>/dev/null || true
+    notify-send -i display -t 3000 "$(t "Display")" "$(t "Monitor profile applied")" 2>/dev/null || true
     sleep 0.5
     wake
 }

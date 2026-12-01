@@ -77,7 +77,7 @@ Item {
         spacing: Theme.space(3)
 
         SectionTitle {
-            text: "Themes"
+            text: I18n.t("Themes")
         }
         // ---- SDDM / GRUB + buscador ----
         Item {
@@ -97,7 +97,7 @@ Item {
                     anchors.centerIn: parent
                     spacing: 2
                     Repeater {
-                        model: [{ key: "sddm", label: "Login (SDDM)", icon: "login" }, { key: "grub", label: "Boot (GRUB)", icon: "power_settings_new" }]
+                        model: [{ key: "sddm", label: I18n.t("Login (SDDM)"), icon: "login" }, { key: "grub", label: I18n.t("Boot (GRUB)"), icon: "power_settings_new" }]
                         delegate: Rectangle {
                             id: seg
                             required property var modelData
@@ -161,7 +161,7 @@ Item {
                     Text {
                         anchors.fill: parent
                         verticalAlignment: Text.AlignVCenter
-                        text: "Search themes (" + root.section.themes.length + ")"
+                        text: I18n.t("Search themes (") + root.section.themes.length + ")"
                         color: Theme.tertiaryText
                         font: parent.font
                         visible: parent.text.length === 0
@@ -184,7 +184,7 @@ Item {
                 anchors.right: applyBtn.left
                 anchors.rightMargin: 10
                 anchors.verticalCenter: parent.verticalCenter
-                text: root.status !== "" && root.selected === "" || root.status === "applying" ? root.statusText : "Selected: " + root.selected
+                text: root.status !== "" && root.selected === "" || root.status === "applying" ? root.statusText : I18n.t("Selected: ") + root.selected
                 color: root.status === "error" ? Theme.red : root.status === "ok" ? Theme.green : Theme.text
                 font.family: Theme.bodyFontFamily
                 font.pixelSize: Theme.fontPx(13)
@@ -203,7 +203,7 @@ Item {
                 Text {
                     id: applyText
                     anchors.centerIn: parent
-                    text: "Apply"
+                    text: I18n.t("Apply")
                     color: Theme.crust
                     font.family: Theme.bodyFontFamily
                     font.pixelSize: Theme.fontPx(13)
@@ -285,7 +285,7 @@ Item {
                             Text {
                                 id: badge
                                 anchors.centerIn: parent
-                                text: card.isCurrent ? "● Active" : "Video"
+                                text: card.isCurrent ? I18n.t("● Active") : I18n.t("Video")
                                 color: card.isCurrent ? Theme.green : "#ffffff"
                                 font.family: Theme.bodyFontFamily
                                 font.pixelSize: Theme.fontPx(11)
@@ -336,7 +336,7 @@ Item {
             visible: root.themes.length === 0
             horizontalAlignment: Text.AlignHCenter
             topPadding: 20
-            text: root.loading ? "Reading themes…" : root.section.themes.length === 0 ? (root.kind === "grub" ? "No themes in /boot/grub/themes (does this machine boot with GRUB?)" : "No themes in /usr/share/sddm/themes") : "No matching themes"
+            text: root.loading ? I18n.t("Reading themes…") : root.section.themes.length === 0 ? (root.kind === "grub" ? I18n.t("No themes in /boot/grub/themes (does this machine boot with GRUB?)") : I18n.t("No themes in /usr/share/sddm/themes")) : I18n.t("No matching themes")
             color: Theme.tertiaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(12)
@@ -344,7 +344,7 @@ Item {
 
         Text {
             width: parent.width
-            text: "Pick a theme and press Apply. SDDM shows on logout; GRUB on reboot."
+            text: I18n.t("Pick a theme and press Apply. SDDM shows on logout; GRUB on reboot.")
             color: Theme.tertiaryText
             wrapMode: Text.Wrap
             font.family: Theme.bodyFontFamily

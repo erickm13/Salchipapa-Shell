@@ -12,6 +12,7 @@
 # las flotantes no cuentan. Se compara por nombre: en Hyprland 0.57 los especiales no tienen id.
 # Pausado se queda el último fotograma: no se nota y no gasta GPU.
 set -euo pipefail
+. "$(dirname "$(readlink -f "$0")")/i18n.sh" # t "…": mensajes en el idioma de la shell
 
 repo="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 workshop="${WALLPAPER_ENGINE_DIR:-$HOME/.local/share/Steam/steamapps/workshop/content/431960}"
@@ -133,8 +134,8 @@ start() {
     if [ -f "$pj" ] && [ -z "$(jq -r '.type // empty' "$pj")" ]; then
         bg=$(jq -r '.dependency // empty' "$pj")
         [ -n "$bg" ] && [ -d "$workshop/$bg" ] || {
-            notify-send -u critical -i dialog-error "Fondo animado" "El preset $id necesita el fondo $bg: suscríbete a él en la Workshop" 2>/dev/null || true
-            echo "preset $id: falta el fondo base $bg" >&2
+            notify-send -u critical -i dialog-error "$(t "Animated wallpaper")" "$(t "The preset {id} needs the wallpaper {bg}: subscribe to it in the Workshop" id "$id" bg "$bg")" 2>/dev/null || true
+            echo "preset $id: missing base wallpaper $bg" >&2
             return 1
         }
     fi
@@ -173,8 +174,8 @@ start() {
     if [ -z "$(engine_pids)" ]; then
         local err
         err=$(tail -n 3 "$log" | tr '\n' ' ')
-        notify-send -u critical -i dialog-error "Fondo animado" "linux-wallpaperengine no arrancó: $err" 2>/dev/null || true
-        echo "linux-wallpaperengine no arrancó: $err" >&2
+        notify-send -u critical -i dialog-error "$(t "Animated wallpaper")" "$(t "linux-wallpaperengine did not start: {err}" err "$err")" 2>/dev/null || true
+        echo "linux-wallpaperengine did not start: $err" >&2
         return 1
     fi
     setsid -f "$(readlink -f "$0")" watch >>"$log" 2>&1
