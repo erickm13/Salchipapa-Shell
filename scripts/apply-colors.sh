@@ -14,6 +14,18 @@ repo="${SALCHIPAPA_SHELL_DIR:-$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
 schemes="$repo/shell/themes/schemes.json"
 state="$HOME/.local/state/salchipapa-shell"
 mkdir -p "$state"
+# Un cambio de tema a la vez: dos seguidos (p. ej. dos clics en la guía) se pisaban al alternar el
+# tema GTK y lo dejaban en Adwaita. El siguiente espera a que termine el anterior.
+# (Lo que se lanza desde aquí cierra el fd 9 con `9>&-` para no heredar el candado; y como mucho se
+# espera 15 s, por si algo se quedara con él.)
+exec 9>"$state/apply-colors.lock"
+flock -w 15 9 || true
+
+# Tema GTK y de iconos configurados (los que restaura el toggle de abajo). Se leen de settings.ini y
+# no de gsettings: si un toggle se cortó a medias, gsettings dice "Adwaita" y se quedaría así.
+gtk_ini() { sed -n "s/^$1=//p" "$HOME/.config/gtk-3.0/settings.ini" 2>/dev/null | head -n1; }
+gtk_theme_conf=$(gtk_ini gtk-theme-name)
+icon_theme_conf=$(gtk_ini gtk-icon-theme-name)
 
 mode="${1:-}"
 arg="${2:-}"
@@ -698,6 +710,7 @@ if command -v gsettings >/dev/null; then
     saved=""
     for s in $schemas; do
         cur=$(gsettings get "$s" gtk-theme 2>/dev/null | tr -d "'")
+        [ -n "$gtk_theme_conf" ] && cur="$gtk_theme_conf"
         [ -n "$cur" ] || continue
         saved="$saved$s=$cur
 "
@@ -756,7 +769,7 @@ if [ "$mode" = "scheme" ] && [ -z "${SALCHIPAPA_FROM_WALLPAPER:-}" ] && [ -n "$a
     if [ "$(jq -r --arg id "$animated" '.[$id] // empty' "$amap" 2>/dev/null)" != "$arg" ]; then
         apick=$(jq -r --arg t "$arg" 'to_entries[] | select(.value == $t) | .key' "$amap" 2>/dev/null | shuf -n1)
         if [ -n "$apick" ]; then
-            setsid -f "$repo/scripts/animated-wallpaper.sh" set "$apick" nocolors >/dev/null 2>&1 || true
+            setsid -f "$repo/scripts/animated-wallpaper.sh" set "$apick" nocolors >/dev/null 2>&1 9>&- || true
         fi
     fi
 elif [ "$mode" = "scheme" ] && [ -z "${SALCHIPAPA_FROM_WALLPAPER:-}" ]; then
@@ -765,7 +778,7 @@ elif [ "$mode" = "scheme" ] && [ -z "${SALCHIPAPA_FROM_WALLPAPER:-}" ]; then
     if [ -d "$wdir" ] && [ "${cur%/*}" != "$wdir" ]; then
         pick=$(find "$wdir" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | shuf -n1)
         if [ -n "$pick" ]; then
-            "$repo/scripts/wallpaper.sh" "$pick" nocolors >/dev/null 2>&1 || true
+            "$repo/scripts/wallpaper.sh" "$pick" nocolors >/dev/null 2>&1 9>&- || true
         fi
     fi
 fi
@@ -781,11 +794,12 @@ if [ -n "${folder_color:-}" ]; then
         command -v gsettings >/dev/null || return
         for sch in org.gnome.desktop.interface org.cinnamon.desktop.interface; do
             cur=$(gsettings get "$sch" icon-theme 2>/dev/null | tr -d "'") || continue
+            [ -n "$icon_theme_conf" ] && cur="$icon_theme_conf"
             [ -z "$cur" ] && continue
             gsettings set "$sch" icon-theme Adwaita 2>/dev/null || true
             sleep 0.3
             gsettings set "$sch" icon-theme "$cur" 2>/dev/null || true
         done
     }
-    setsid -f sh -c "$(declare -f bg_folders); folder_color='$folder_color' bg_folders" >/dev/null 2>&1
+    setsid -f sh -c "$(declare -f bg_folders); folder_color='$folder_color' icon_theme_conf='$icon_theme_conf' bg_folders" >/dev/null 2>&1 9>&-
 fi
