@@ -14,4 +14,4 @@ for _ in $(seq 20); do
     qs list --path "$config" 2>/dev/null | grep -q "Process ID" || break
     sleep 0.1
 done
-hyprctl dispatch "hl.dsp.exec_cmd(\"qs -p $config\")" >/dev/null
+hyprctl dispatch "hl.dsp.exec_cmd(\"$repo/scripts/start-shell.sh $config\")" >/dev/null

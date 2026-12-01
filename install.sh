@@ -24,7 +24,7 @@ FAILED=()
 PKGS=(
     base-devel git curl rsync
     # Compositor, sesión y shell
-    hyprland uwsm sddm quickshell polkit xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
+    hyprland uwsm sddm polkit xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
     xdg-terminal-exec # uwsm abre con él las apps de terminal del launcher (Yazi, btop…)
     qt6-wayland qt6-5compat qt6-svg qt6-imageformats qt6-multimedia qt6-multimedia-ffmpeg qt5-wayland
     # Vídeo del tema de SDDM
@@ -44,8 +44,6 @@ PKGS=(
     gpu-screen-recorder # grabar pantalla (scripts/record.sh)
     hyprsunset # luz nocturna del centro de control
     qps showmethekey # Ctrl+Alt+Esc, Super+Alt+Shift+K
-    ghostty # terminal (además de foot y kitty)
-    baobab # analizador de uso de disco (gráfico)
     wtype # el selector de emojis escribe el elegido en la ventana
     # Thunar: miniaturas, montaje de USB/móvil (MTP, iPhone) y discos NTFS
     tumbler ffmpegthumbnailer thunar-volman gvfs gvfs-mtp gvfs-afc ntfs-3g xdg-utils
@@ -63,8 +61,9 @@ PKGS=(
     ttf-jetbrains-mono-nerd # la de foot
 )
 # Paquetes de AUR (se instalan de uno en uno: si falla uno, siguen los demás)
-AUR_PKGS=(qtengine bibata-cursor-theme-bin papirus-folders otf-geist ttf-rubik-vf spotify vesktop-bin visual-studio-code-bin
-    linux-wallpaperengine-git) # fondos animados de Wallpaper Engine (necesita Steam + la Workshop)
+# Solo lo que usa la shell: las apps personales (Spotify, Vesktop, VS Code, Wallpaper Engine, VirtualBox…)
+# no las instala este script, cada uno pone las suyas (las mías: extras/salchipapa-apps.sh)
+AUR_PKGS=(qtengine bibata-cursor-theme-bin papirus-folders otf-geist ttf-rubik-vf)
 
 # ── Salida ────────────────────────────────────────────────────────
 BOLD=$'\e[1m' DIM=$'\e[2m' RED=$'\e[31m' GREEN=$'\e[32m' YELLOW=$'\e[33m' CYAN=$'\e[36m' RESET=$'\e[0m'
@@ -177,20 +176,6 @@ detect_gpu() {
     fi
 }
 
-# VirtualBox con sus módulos en DKMS: necesitan los headers de cada kernel instalado
-add_virtualbox() {
-    local k
-    PKGS+=(virtualbox virtualbox-host-dkms virtualbox-guest-iso)
-    for k in $( (pacman -Qq linux linux-lts linux-zen linux-hardened 2>/dev/null || true)); do PKGS+=("$k-headers"); done
-}
-
-# KVM se adueña de VT-x al cargar y VirtualBox no puede arrancar VMs (VERR_VMX_IN_VMX_ROOT_MODE):
-# que KVM solo lo active cuando una VM suya lo use. Y el usuario en vboxusers (USB en la VM).
-setup_virtualbox() {
-    echo -e '# VirtualBox necesita VT-x libre: KVM solo lo activa cuando una VM de KVM lo usa\noptions kvm enable_virt_at_load=0' |
-        sudo tee /etc/modprobe.d/kvm-virtualbox.conf >/dev/null
-    sudo usermod -aG vboxusers "$USER"
-}
 
 # NVIDIA: cargar sus módulos al arrancar (KMS temprano, evita pantalla negra al iniciar Hyprland)
 setup_nvidia_initramfs() {
@@ -245,16 +230,27 @@ mark_explicit() {
     sudo pacman -D --asexplicit "${names[@]}"
 }
 
+# Quickshell desde git: el paquete oficial se compila contra una versión de Qt y, cuando Arch actualiza Qt
+# antes de recompilarlo, la shell no arranca (pantalla vacía). quickshell-git se compila aquí, contra el
+# Qt instalado. Si ya estaba el oficial se cambia; si la compilación falla, se vuelve a poner el oficial.
+install_quickshell() {
+    if [ "$(pacman -Qq quickshell 2>/dev/null)" = "quickshell" ]; then
+        sudo pacman -Rdd --noconfirm quickshell
+        aur_install quickshell-git || {
+            sudo pacman -S --noconfirm quickshell
+            return 1
+        }
+    else
+        aur_install quickshell-git
+    fi
+}
+
 aur_install() {
-    # Ya instalado (también su variante sin -bin/-git, p. ej. vesktop en vez de vesktop-bin)
+    # Ya instalado (también su variante sin -bin/-git, p. ej. papirus-folders-git)
     if [ -z "$(pacman -T "$1" || true)" ] || [ -z "$(pacman -T "${1%-bin}" || true)" ] ||
         [ -z "$(pacman -T "${1%-git}" || true)" ]; then
         echo "ya instalado: $1"
         return 0
-    fi
-    # spotify verifica su .deb con la clave del repositorio de Spotify
-    if [ "$1" = "spotify" ]; then
-        curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.gpg | gpg --import -
     fi
     if command -v paru >/dev/null; then
         paru -S --needed --noconfirm --skipreview "$1"
@@ -393,8 +389,12 @@ install_sddm_theme() {
     # sin `local`: el trap EXIT del paso (subshell) se ejecuta cuando la función ya terminó
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
-    git clone -q "$QYLOCK_URL" "$tmp/qylock"
-    git -C "$tmp/qylock" checkout -q "$QYLOCK_REV"
+    # Solo la carpeta del tema, de esa versión: el repo entero (todos los temas, con vídeos) pasa de
+    # 1 GB; así baja unos 40 MB (descarga parcial + sparse checkout)
+    git init -q "$tmp/qylock"
+    git -C "$tmp/qylock" sparse-checkout set --no-cone "/themes/$SDDM_THEME/"
+    git -C "$tmp/qylock" fetch -q --depth 1 --filter=blob:none "$QYLOCK_URL" "$QYLOCK_REV"
+    git -C "$tmp/qylock" checkout -q FETCH_HEAD
     sudo rm -rf "/usr/share/sddm/themes/$SDDM_THEME"
     sudo mkdir -p /usr/share/sddm/themes /etc/sddm.conf.d
     sudo cp -r "$tmp/qylock/themes/$SDDM_THEME" "/usr/share/sddm/themes/$SDDM_THEME"
@@ -481,20 +481,20 @@ detect_gpu
 if [ ${#GPUS[@]} -gt 0 ]; then
     ok "GPU detectada: ${GPUS[*]}"
 else
-    warn "No se detectó GPU (¿máquina virtual?): solo drivers genéricos de mesa"
+    warn "No se detectó GPU (¿máquina virtual?): drivers genéricos de mesa; en VirtualBox/VMware la shell dibuja por software"
 fi
 IS_ASUS=0
 if grep -qi "asus" /sys/class/dmi/id/sys_vendor 2>/dev/null; then
     IS_ASUS=1
     PKGS+=(asusctl) # perfiles Turbo/Silencioso del centro de control, carga, ventiladores, RGB
 fi
-add_virtualbox
 step "Paquetes oficiales (${#PKGS[@]})" install_pacman
 if [[ " ${GPUS[*]} " == *" nvidia "* ]]; then
     step "NVIDIA: módulos en el arranque (mkinitcpio)" setup_nvidia_initramfs
 fi
 step "AUR sin paquetes -debug (makepkg del usuario)" disable_makepkg_debug
 step "Ayudante de AUR" install_aur_helper
+step "Quickshell (quickshell-git, compilado contra tu Qt)" install_quickshell
 for p in "${AUR_PKGS[@]}"; do
     step "AUR: $p" aur_install "$p"
 done
@@ -519,7 +519,6 @@ fi
 step "Tema de SDDM ($SDDM_THEME)" install_sddm_theme
 step "Tema de GRUB ($GRUB_THEME_NAME) y otros sistemas en el menú" install_grub_theme
 step "Cambiar temas de SDDM/GRUB desde Ajustes (helpers + sudoers)" install_theme_helpers
-step "VirtualBox: VT-x libre de KVM y usuario en vboxusers" setup_virtualbox
 step "Sesión por defecto en SDDM: Hyprland (uwsm)" set_sddm_session
 step "Servicios: NetworkManager, bluetooth, power-profiles, sddm" enable_services
 

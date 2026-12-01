@@ -17,7 +17,9 @@ count=$(hyprctl clients -j | jq --arg c "$class" '[.[] | select((.class // "") |
 if [ "${count:-0}" -eq 0 ]; then
     # Lanzar la app (la windowrule la envía a special:$name)
     # Dentro de la sesión (app.sh -> uwsm app). $* sin comillas: el comando llega en un solo argumento
-    "$(dirname "$(readlink -f "$0")")/app.sh" $* >/dev/null 2>&1 || true
+    # Si no está instalada, app.sh ya avisó: no mostrar un workspace especial vacío
+    # shellcheck disable=SC2048,SC2086 # el comando llega en un solo argumento: hay que partirlo
+    "$(dirname "$(readlink -f "$0")")/app.sh" $* >/dev/null 2>&1 || exit 0
 fi
 
 # Mostrar/ocultar el workspace especial (sintaxis Lua)

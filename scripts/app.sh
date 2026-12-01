@@ -5,6 +5,16 @@
 #   app.sh <programa> [args…]      (también acepta un .desktop: app.sh firefox.desktop)
 # Fuera de una sesión uwsm (p. ej. la sesión "Hyprland" sin uwsm), la lanza desacoplada como antes.
 # Siempre en segundo plano: `uwsm app` espera a que la app termine, y scratch.sh se quedaría bloqueado
+# Si el programa no está instalado (las apps de los atajos son opcionales: Spotify, Vesktop, VS Code…),
+# avisar en la isla en vez de no hacer nada
+case "$1" in
+*.desktop) ;;
+*) if ! command -v "$1" >/dev/null; then
+    notify-send -a "Salchipapa Shell" -i dialog-information "$1 is not installed" \
+        "Install it to use this shortcut." 2>/dev/null || true
+    exit 1
+fi ;;
+esac
 if [ -n "${UWSM_FINALIZE_VARNAMES:-}" ] && command -v uwsm >/dev/null; then
     exec setsid -f uwsm app -- "$@"
 fi

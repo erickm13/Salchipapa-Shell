@@ -16,6 +16,8 @@ Item {
     property var files: [] // rutas de los wallpapers
     property bool applyColors: true // switch: generar colores del wallpaper (matugen)
     property bool animatedTab: false // pestaña de fondos animados (Wallpaper Engine)
+    // Solo con linux-wallpaperengine instalado (lo instala extras/salchipapa-apps.sh, no install.sh)
+    property bool animatedAvailable: false
     property var animatedList: [] // [{id, title, type, preview}]
     // Tema de cada fondo: estáticos, el de su carpeta (~/Pictures/Wallpapers/<tema>/); animados, el
     // de ~/.config/salchipapa-shell/animated-themes.json (scripts/classify-animated.py).
@@ -83,7 +85,7 @@ Item {
     }
 
     function setTab(animated: bool): void {
-        if (animatedTab === animated)
+        if (animatedTab === animated || (animated && !animatedAvailable))
             return;
         animatedTab = animated;
         if (animated && animatedList.length === 0)
@@ -124,6 +126,12 @@ Item {
         }
     }
 
+    Process {
+        id: lweCheck
+        running: true
+        command: ["sh", "-c", "command -v linux-wallpaperengine >/dev/null"]
+        onExited: code => root.animatedAvailable = code === 0
+    }
     Process {
         id: listProc
         command: ["sh", "-c", "find \"$HOME/Pictures/Wallpapers\" -maxdepth 2 -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \\) | sort"]
@@ -291,6 +299,7 @@ Item {
             }
 
             Rectangle {
+                visible: root.animatedAvailable
                 width: tabRow.implicitWidth + 6
                 height: 32
                 radius: 12
@@ -569,6 +578,6 @@ Item {
         anchors.bottom: parent.bottom
         anchors.margins: 12
         size: 13
-        hints: [{ k: "← →", t: "browse" }, { k: "↑ ↓", t: "theme" }, { k: "Tab", t: "static / animated" }, { k: "Enter", t: "apply" }]
+        hints: root.animatedAvailable ? [{ k: "← →", t: "browse" }, { k: "↑ ↓", t: "theme" }, { k: "Tab", t: "static / animated" }, { k: "Enter", t: "apply" }] : [{ k: "← →", t: "browse" }, { k: "↑ ↓", t: "theme" }, { k: "Enter", t: "apply" }]
     }
 }

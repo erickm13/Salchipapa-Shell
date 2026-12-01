@@ -113,7 +113,8 @@ It pairs with [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my
   - music panel with synced lyrics and a visualizer
   - performance monitor (CPU, GPU, RAM, disks, fans, network)
   - searchable keybind glossary for Hyprland, Neovim, VS Code, the terminal and more
-  - wallpaper picker with static wallpapers and animated ones from Wallpaper Engine
+  - wallpaper picker, with animated wallpapers from Wallpaper Engine if you install
+    [linux-wallpaperengine](https://github.com/Almamu/linux-wallpaperengine)
   - screen recording timer, download notifications, key-press overlay
 - **Settings app** (`Super + I`): appearance, bar and island, displays, Wi-Fi, Bluetooth,
   notifications, media, control center, lock screen, clock, launcher, motion, system, login and boot
@@ -156,8 +157,8 @@ It pairs with [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my
 > This sets up a **whole desktop**, not just a theme. Besides your user files it changes system
 > settings: it enables `multilib`, replaces the **SDDM** and **GRUB** themes, adds two `sudoers`
 > rules (folder icon colors and the login/boot theme switcher; each one only runs a small root-owned
-> helper in `/usr/local/bin` that accepts a validated name), enables services and installs apps I
-> use (Spotify, Vesktop, VS Code, VirtualBox, Firefox). Anything it replaces in your home is backed up
+> helper in `/usr/local/bin` that accepts a validated name) and enables services. It installs what the
+> shell needs and nothing else: your own apps are up to you. Anything it replaces in your home is backed up
 > first, but it is meant for a machine you are setting up, not one you depend on.
 > Read [`install.sh`](install.sh) before running it.
 
@@ -208,10 +209,10 @@ the theme.
 | Step | Details |
 |---|---|
 | Packages | Hyprland, uwsm, SDDM, Quickshell, PipeWire, NetworkManager, Bluetooth, fonts, icons and everything the island and scripts use. GPU drivers by detection; `asusctl` only on ASUS laptops. |
-| AUR | Installs `yay` if there is no AUR helper, then `qtengine`, Bibata cursor, `papirus-folders`, fonts, Spotify, Vesktop, VS Code and `linux-wallpaperengine-git`. |
+| AUR | Installs `yay` if there is no AUR helper, then `quickshell-git` (built against your Qt, so a Qt update never leaves you without the shell), `qtengine`, Bibata cursor, `papirus-folders` and fonts. |
 | Your files | Fonts, a starter wallpaper and avatar with the mascot (`~/Pictures/Wallpapers/salchipapa/`, `~/.face`), shell settings, GTK, Qt, cursor, Thunar actions and bookmarks, imv as the image viewer. |
 | Links | `~/.config/hypr` → this repo, `~/.config/uwsm` → `uwsm/`, scripts in `bin/` → `~/.local/bin`. |
-| System | `multilib`, SDDM theme and default session, GRUB theme, `sudoers` rules, VirtualBox setup, services (NetworkManager, bluetooth, power-profiles-daemon, sddm). |
+| System | `multilib`, SDDM theme and default session, GRUB theme, `sudoers` rules, services (NetworkManager, bluetooth, power-profiles-daemon, sddm). |
 | Optional | At the end it offers to install [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my terminal setup (fish, foot, Neovim, CLI tools). Choose **Foot** as the terminal. |
 
 - **Safe to re-run**: it skips what is already installed and only reports the steps that failed.
@@ -226,8 +227,13 @@ the theme.
   Delete an entry with `Del` in the panel, or wipe it all with `cliphist wipe`.
 - **Lyrics**: the music panel looks up synced lyrics on [LRCLIB](https://lrclib.net) with the
   song's title and artist.
-- **Salchipapa.Dots**: `Super + Shift + Return` (herdr) and `Super + Alt + I` (opencode) need tools
-  that come with Salchipapa.Dots, which the installer offers at the end.
+- **Apps for some shortcuts** are not installed, install the ones you want: Spotify (`Super + M`),
+  Vesktop (`Super + D`), VS Code (`Super + C`). Without them the shortcut just tells you the app is
+  missing. `Super + Shift + Return` (herdr) and `Super + Alt + I` (opencode) need tools that come
+  with Salchipapa.Dots, which the installer offers at the end. (My own apps are in
+  [`extras/salchipapa-apps.sh`](extras/salchipapa-apps.sh); the installer never runs it.)
+- **Virtual machines**: in VirtualBox and VMware the shell is drawn in software (the virtual GPU
+  makes Hyprland drop it), so it is slower there. Force it on or off with `SALCHIPAPA_SOFTWARE_GL=1` or `0`.
 
 #### Undo
 
@@ -258,7 +264,7 @@ Press **`Super + /`** to open the full, searchable list. The main ones:
 | `Super + Shift + Esc` | Performance monitor |
 | `Super + Alt + P` or `Ctrl + Alt + Delete` | Power menu |
 | `Super + Backspace` | Lock screen |
-| `Super + B` / `Super + C` | Browser / VS Code |
+| `Super + B` / `Super + C` | Browser (Firefox) / VS Code, if installed |
 | `Super + E` / `Super + Alt + E` | Files: yazi / Thunar |
 | `Super + Q` | Close window |
 | `Super + F` / `Super + Alt + F` | Fullscreen / maximize |
@@ -269,7 +275,7 @@ Press **`Super + /`** to open the full, searchable list. The main ones:
 | `Super + 1-0` / `Super + Shift + 1-0` | Go to / move window to workspace |
 | `Ctrl + Super + ←/→` | Previous / next workspace |
 | `Super + S` | Scratchpad |
-| `Super + M` / `Super + D` | Spotify / Vesktop scratchpads |
+| `Super + M` / `Super + D` | Spotify / Vesktop scratchpads, if installed |
 | `Ctrl + Shift + Esc` | btop |
 | `Super + Shift + S` | Screenshot: hover a window or drag a region |
 | `Print` / `Super + Shift + Alt + S` | Full screen / region screenshot |
@@ -310,6 +316,7 @@ Press **`Super + /`** to open the full, searchable list. The main ones:
 | `grub/themes/` | GRUB themes |
 | `uwsm/` | Session environment variables (→ `~/.config/uwsm`) |
 | `systemd/` | User service that closes Chromium/Electron apps when you log out |
+| `extras/` | My personal apps (`salchipapa-apps.sh`), not run by the installer |
 | `install.sh` | Installer for Arch Linux |
 | `bootstrap.sh` | One-line install: clones the repo and runs `install.sh` |
 
