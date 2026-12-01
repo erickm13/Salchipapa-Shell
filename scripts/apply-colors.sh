@@ -801,5 +801,6 @@ if [ -n "${folder_color:-}" ]; then
             gsettings set "$sch" icon-theme "$cur" 2>/dev/null || true
         done
     }
-    setsid -f sh -c "$(declare -f bg_folders); folder_color='$folder_color' icon_theme_conf='$icon_theme_conf' bg_folders" >/dev/null 2>&1 9>&-
+    # sh -c no ve las variables del script: todas las que usa bg_folders van aquí
+    setsid -f sh -c "$(declare -f bg_folders); papirus_helper='$papirus_helper' folder_color='$folder_color' icon_theme_conf='$icon_theme_conf' bg_folders" >/dev/null 2>&1 9>&-
 fi
