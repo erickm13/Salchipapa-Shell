@@ -13,4 +13,13 @@ if [ "$#" -ne 1 ] || ! [[ "$color" =~ ^[a-z]{2,20}$ ]]; then
     echo "usage: papirus-color-apply <colour>" >&2
     exit 1
 fi
-exec /usr/bin/papirus-folders -C "$color" -t Papirus-Dark -u
+# Los SVG de las carpetas están en Papirus/<tamaño>/places (Papirus-Dark y -Light enlazan ahí), así
+# que basta con cambiar los enlaces del tema base. Sin reconstruir las cachés: con Papirus-Dark,
+# papirus-folders rehace las de los tres temas (~5 s), y no hace falta porque los iconos se siguen
+# llamando igual (solo cambia a qué color apunta folder.svg). Se marcan al día con touch: GTK solo
+# las descarta si la carpeta es más nueva que la caché.
+DISABLE_UPDATE_ICON_CACHE=1 /usr/bin/papirus-folders -C "$color" -t Papirus
+for t in Papirus Papirus-Dark Papirus-Light; do
+    [ -f "/usr/share/icons/$t/icon-theme.cache" ] && touch "/usr/share/icons/$t/icon-theme.cache"
+done
+exit 0
