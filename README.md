@@ -7,9 +7,7 @@
 [![License][license-shield]][license-url]
 [![Arch Linux][arch-shield]][arch-url]
 
-<a href="https://github.com/erickm13/Salchipapa-Shell">
-  <img src="images/logo.gif" alt="Salchipapa" width="96" height="96">
-</a>
+https://github.com/user-attachments/assets/7012ec31-7a95-49b5-a3d6-a959b3f950f1
 
 <h3 align="center">Salchipapa-Shell</h3>
 
@@ -19,8 +17,6 @@
   <a href="#installation"><strong>Install »</strong></a>
   <br />
   <br />
-  <a href="#demo">Demo</a>
-  &middot;
   <a href="#try-it-without-installing">Try it</a>
   &middot;
   <a href="#keybinds">Keybinds</a>
@@ -35,7 +31,6 @@
     <li>
       <a href="#about-the-project">About The Project</a>
       <ul>
-        <li><a href="#demo">Demo</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#built-with">Built With</a></li>
       </ul>
@@ -73,10 +68,6 @@ config plus its own shell written in [Quickshell](https://quickshell.org/). Ever
 
 It pairs with [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my terminal setup
 (fish, foot, Neovim…), which the installer offers at the end.
-
-### Demo
-
-https://github.com/user-attachments/assets/7012ec31-7a95-49b5-a3d6-a959b3f950f1
 
 ### Features
 
@@ -316,7 +307,7 @@ Press **`Super + /`** to open the full, searchable list. The main ones:
 - **Wallpapers**: the repo only ships a starter wallpaper with the mascot. Add your own images to
   `~/Pictures/Wallpapers/<theme>/` (for example `~/Pictures/Wallpapers/gruvbox/`); the folder decides
   which theme shows each wallpaper in the picker (`Super + W`). [wallhaven.cc](https://wallhaven.cc)
-  is a good place to find them. The ones in the demo are not included.
+  is a good place to find them. The ones in the video are not included.
 - **Themes**: palettes are in `shell/themes/schemes.json` and per-app files in `shell/themes/<theme>/`.
   See [`shell/themes/README.md`](shell/themes/README.md) to make your own.
 - **Hyprland**: everything is split by topic in `lua/` (see below). Edit and save; Hyprland reloads.
