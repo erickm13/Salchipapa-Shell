@@ -26,11 +26,17 @@ Item {
     readonly property string scripts: Quickshell.shellDir + "/../scripts"
 
     // Estáticos: rutas. Animados: objetos. Las celdas usan titleOf/previewOf para ambos.
+    // La búsqueda mira el nombre y el tema del fondo ("salchipapa" saca los de ese tema). No la ruta
+    // entera: contiene el usuario (/home/salchipapa/…) y coincidiría con todos. Guiones y espacios
+    // cuentan igual ("solarized osaka" encuentra solarized-osaka).
+    function matches(item, q: string): bool {
+        const norm = s => String(s).toLowerCase().replace(/[-_]+/g, " ");
+        return norm(titleOf(item)).includes(q) || norm(themeOf(item)).includes(q);
+    }
     readonly property var results: {
-        const q = query.trim().toLowerCase();
-        if (animatedTab)
-            return q === "" ? animatedList : animatedList.filter(w => w.title.toLowerCase().includes(q));
-        return q === "" ? files : files.filter(f => f.toLowerCase().includes(q));
+        const q = query.trim().toLowerCase().replace(/[-_]+/g, " ");
+        const list = animatedTab ? animatedList : files;
+        return q === "" ? list : list.filter(item => matches(item, q));
     }
 
     function nameOf(path) {
