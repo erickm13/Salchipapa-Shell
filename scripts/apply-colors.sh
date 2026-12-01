@@ -14,17 +14,16 @@ repo="${SALCHIPAPA_SHELL_DIR:-$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
 schemes="$repo/shell/themes/schemes.json"
 state="$HOME/.local/state/salchipapa-shell"
 mkdir -p "$state"
-# Un cambio de tema a la vez: dos seguidos (p. ej. dos clics en la guía) se pisaban al alternar el
-# tema GTK y lo dejaban en Adwaita. El siguiente espera a que termine el anterior.
+# Un cambio de tema a la vez: dos seguidos (p. ej. dos clics en la guía) se pisaban (elegían la
+# misma copia del tema GTK, alternaban los iconos a la vez…). El siguiente espera al anterior.
 # (Lo que se lanza desde aquí cierra el fd 9 con `9>&-` para no heredar el candado; y como mucho se
 # espera 15 s, por si algo se quedara con él.)
 exec 9>"$state/apply-colors.lock"
 flock -w 15 9 || true
 
-# Tema GTK y de iconos configurados (los que restaura el toggle de abajo). Se leen de settings.ini y
-# no de gsettings: si un toggle se cortó a medias, gsettings dice "Adwaita" y se quedaría así.
+# Tema de iconos configurado (el que restaura el toggle del color de carpetas). Se lee de settings.ini
+# y no de gsettings: si un toggle se cortó a medias, gsettings dice "Adwaita" y se quedaría así.
 gtk_ini() { sed -n "s/^$1=//p" "$HOME/.config/gtk-3.0/settings.ini" 2>/dev/null | head -n1; }
-gtk_theme_conf=$(gtk_ini gtk-theme-name)
 icon_theme_conf=$(gtk_ini gtk-icon-theme-name)
 
 mode="${1:-}"
@@ -150,16 +149,38 @@ gtk_css() {
 EOF
 }
 
-# El del tema (gtk.css) o, por defecto, el generado con los roles de la paleta.
-for d in gtk-3.0 gtk-4.0; do
-    mkdir -p "$HOME/.config/$d"
+# Colores GTK: el gtk.css del tema o, por defecto, el generado con los roles de la paleta.
+gtk_colors() {
     if f=$(theme_file gtk.css); then
-        { echo "/* Generado por Salchipapa-Shell (apply-colors.sh) desde $f. No editar a mano. */"; cat "$f"; } \
-            >"$HOME/.config/$d/gtk.css"
+        echo "/* Generado por Salchipapa-Shell (apply-colors.sh) desde $f. No editar a mano. */"
+        cat "$f"
     else
-        gtk_css >"$HOME/.config/$d/gtk.css"
+        gtk_css
     fi
-done
+}
+# GTK 4: ~/.config/gtk-4.0/gtk.css (gtk4-live-css lo relee en vivo; si no, al reabrir la app).
+mkdir -p "$HOME/.config/gtk-4.0"
+gtk_colors >"$HOME/.config/gtk-4.0/gtk.css"
+# GTK 3 (Thunar, Nemo): lee ~/.config/gtk-3.0/gtk.css UNA vez al arrancar, y Thunar se queda abierto
+# en segundo plano, así que un cambio ahí no llegaba hasta cerrarlo del todo. El TEMA sí lo relee al
+# cambiar gtk-theme: los colores van en un tema propio (adw-gtk3-dark + colores) con dos copias,
+# Salchipapa-A y Salchipapa-B, y cada cambio escribe la que no está en uso y pasa a ella (más abajo).
+gtk_cur=$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null | tr -d "'" || true)
+if [ "$gtk_cur" = Salchipapa-A ]; then gtk_next=Salchipapa-B; else gtk_next=Salchipapa-A; fi
+gtk_tdir="${XDG_DATA_HOME:-$HOME/.local/share}/themes/$gtk_next"
+adw=/usr/share/themes/adw-gtk3-dark
+mkdir -p "$gtk_tdir/gtk-3.0" "$gtk_tdir/gtk-4.0"
+printf '[Desktop Entry]\nType=X-GNOME-Metatheme\nName=%s\nComment=adw-gtk3-dark with the Salchipapa-Shell colors\n\n[X-GNOME-Metatheme]\nGtkTheme=%s\n' \
+    "$gtk_next" "$gtk_next" >"$gtk_tdir/index.theme"
+{ echo "@import url(\"file://$adw/gtk-3.0/gtk.css\");"; gtk_colors; } >"$gtk_tdir/gtk-3.0/gtk.css"
+cp "$gtk_tdir/gtk-3.0/gtk.css" "$gtk_tdir/gtk-3.0/gtk-dark.css"
+# GTK 4 sin libadwaita también busca el tema: la base de adw-gtk3 (sus colores, de ~/.config/gtk-4.0)
+echo "@import url(\"file://$adw/gtk-4.0/gtk.css\");" >"$gtk_tdir/gtk-4.0/gtk.css"
+cp "$gtk_tdir/gtk-4.0/gtk.css" "$gtk_tdir/gtk-4.0/gtk-dark.css"
+# Sin colores aquí: este archivo va por encima del tema y taparía los nuevos
+mkdir -p "$HOME/.config/gtk-3.0"
+echo "/* Salchipapa-Shell: los colores de GTK 3 van en el tema $gtk_next (~/.local/share/themes). */" \
+    >"$HOME/.config/gtk-3.0/gtk.css"
 
 # ------------------------------------------------------------------ kitty
 kdir="$HOME/.config/kitty"
@@ -699,26 +720,12 @@ if command -v hyprctl >/dev/null && [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; t
 fi
 
 # ------------------------------------------------------------------ Live-reload
-# GTK: toggle del tema para que las apps relean gtk.css (GTK3 en vivo; GTK4/libadwaita
-# a veces necesita reabrir la ventana).
+# GTK 3: pasar al tema recién escrito (Salchipapa-A/B, ver arriba). GTK lo carga de nuevo al
+# cambiar de nombre, en vivo y sin el parpadeo del antiguo toggle a Adwaita. (settings.ini no se
+# toca: en Wayland GTK lee gsettings, y ahí sigue adw-gtk3-dark como respaldo sin la shell.)
 if command -v gsettings >/dev/null; then
-    # Toggle de gtk-theme (GNOME + Cinnamon/Nemo) para que relean gtk.css. UNA sola
-    # pausa para todos los schemas (antes era una por schema -> el doble de lento).
-    schemas="org.gnome.desktop.interface"
-    gsettings list-schemas 2>/dev/null | grep -qx org.cinnamon.desktop.interface &&
-        schemas="$schemas org.cinnamon.desktop.interface"
-    saved=""
-    for s in $schemas; do
-        cur=$(gsettings get "$s" gtk-theme 2>/dev/null | tr -d "'")
-        [ -n "$gtk_theme_conf" ] && cur="$gtk_theme_conf"
-        [ -n "$cur" ] || continue
-        saved="$saved$s=$cur
-"
-        gsettings set "$s" gtk-theme "Adwaita" 2>/dev/null || true
-    done
-    sleep 0.4 # que las apps GTK registren el cambio y relean gtk.css
-    printf '%s' "$saved" | while IFS='=' read -r s v; do
-        [ -n "$s" ] && gsettings set "$s" gtk-theme "$v" 2>/dev/null || true
+    for s in org.gnome.desktop.interface org.cinnamon.desktop.interface; do
+        gsettings set "$s" gtk-theme "$gtk_next" 2>/dev/null || true
     done
 fi
 # (El refresco del tema de ICONOS por el nuevo color de carpeta va en el bloque de

@@ -390,9 +390,13 @@ set_thunar_prefs() {
 }
 
 set_gsettings() {
-    local s=org.gnome.desktop.interface
+    local s=org.gnome.desktop.interface gtk=adw-gtk3-dark
+    # Al actualizar, mantener el tema GTK con los colores de la shell (Salchipapa-A/B, de apply-colors.sh)
+    case "$(gsettings get $s gtk-theme 2>/dev/null)" in
+    "'Salchipapa-A'" | "'Salchipapa-B'") gtk=$(gsettings get $s gtk-theme | tr -d "'") ;;
+    esac
     dbus-run-session -- sh -ec "
-        gsettings set $s gtk-theme 'adw-gtk3-dark'
+        gsettings set $s gtk-theme '$gtk'
         gsettings set $s icon-theme 'Papirus-Dark'
         gsettings set $s cursor-theme 'Bibata-Modern-Classic'
         gsettings set $s cursor-size 24
@@ -622,6 +626,9 @@ remove_user_files() {
     rm -f "$HOME/.config/systemd/user/salchipapa-session-cleanup.service" \
         "$HOME/.config/systemd/user/graphical-session.target.wants/salchipapa-session-cleanup.service"
     systemctl --user daemon-reload 2>/dev/null || true
+    # Tema GTK con los colores de la shell (apply-colors.sh): volver a adw-gtk3-dark
+    rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/themes/Salchipapa-A" "${XDG_DATA_HOME:-$HOME/.local/share}/themes/Salchipapa-B"
+    gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark 2>/dev/null || true
 }
 remove_system_files() {
     sudo rm -fv /etc/sudoers.d/salchipapa-papirus-folders /etc/sudoers.d/salchipapa-boot-themes \
