@@ -32,6 +32,16 @@ Item {
         refreshTimer.restart();
     }
 
+    // Al abrir el panel, datos frescos: si la resolución se cambió desde Ajustes (Super+I) u otro sitio,
+    // Quickshell seguía mostrando la anterior (solo refrescaba tras los cambios de este panel)
+    Connections {
+        target: Overlay
+        function onModeChanged(): void {
+            if (Overlay.mode === "display")
+                Hyprland.refreshMonitors();
+        }
+    }
+
     // Hyprland no siempre notifica el cambio de monitor a Quickshell; forzamos el refresco
     Timer {
         id: refreshTimer
