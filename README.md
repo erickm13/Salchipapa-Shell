@@ -105,11 +105,12 @@ It pairs with [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my
 
 ### Built With
 
-* [![Hyprland][hyprland-shield]][hyprland-url]
-* [![Quickshell][quickshell-shield]][quickshell-url]
-* [![Lua][lua-shield]][lua-url]
-* [![Bash][bash-shield]][bash-url]
-* [![Python][python-shield]][python-url]
+<p>
+  <a href="https://hyprland.org/"><img src="images/hyprland.svg" alt="Hyprland" height="48"></a>
+  <a href="https://quickshell.org/"><img src="https://skillicons.dev/icons?i=qt,lua,bash,python" alt="Quickshell (Qt/QML), Lua, Bash, Python" height="48"></a>
+</p>
+
+Hyprland · [Quickshell](https://quickshell.org/) (Qt/QML) · Lua · Bash · Python
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -371,21 +372,11 @@ Created from scratch by **Salchipapa** · [@erickm13](https://github.com/erickm1
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- MARKDOWN LINKS & IMAGES -->
-[stars-shield]: https://img.shields.io/github/stars/erickm13/Salchipapa-Shell?style=for-the-badge
+[stars-shield]: https://img.shields.io/github/stars/erickm13/Salchipapa-Shell?style=for-the-badge&labelColor=0F211F&color=3DD1B0&logo=github&logoColor=F5E2C5
 [stars-url]: https://github.com/erickm13/Salchipapa-Shell/stargazers
-[commit-shield]: https://img.shields.io/github/last-commit/erickm13/Salchipapa-Shell?style=for-the-badge
+[commit-shield]: https://img.shields.io/github/last-commit/erickm13/Salchipapa-Shell?style=for-the-badge&labelColor=0F211F&color=3DD1B0&logo=git&logoColor=F5E2C5
 [commit-url]: https://github.com/erickm13/Salchipapa-Shell/commits/main
-[license-shield]: https://img.shields.io/github/license/erickm13/Salchipapa-Shell?style=for-the-badge
+[license-shield]: https://img.shields.io/github/license/erickm13/Salchipapa-Shell?style=for-the-badge&labelColor=0F211F&color=3DD1B0
 [license-url]: https://github.com/erickm13/Salchipapa-Shell/blob/main/LICENSE
-[arch-shield]: https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white
+[arch-shield]: https://img.shields.io/badge/Arch_Linux-0F211F?style=for-the-badge&logo=archlinux&logoColor=3DD1B0
 [arch-url]: https://archlinux.org/
-[hyprland-shield]: https://img.shields.io/badge/Hyprland-58E1FF?style=for-the-badge&logo=hyprland&logoColor=black
-[hyprland-url]: https://hyprland.org/
-[quickshell-shield]: https://img.shields.io/badge/Quickshell_(QML)-41CD52?style=for-the-badge&logo=qt&logoColor=white
-[quickshell-url]: https://quickshell.org/
-[lua-shield]: https://img.shields.io/badge/Lua-2C2D72?style=for-the-badge&logo=lua&logoColor=white
-[lua-url]: https://www.lua.org/
-[bash-shield]: https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white
-[bash-url]: https://www.gnu.org/software/bash/
-[python-shield]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
-[python-url]: https://www.python.org/
