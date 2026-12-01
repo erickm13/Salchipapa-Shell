@@ -116,6 +116,9 @@ It pairs with [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my
   - wallpaper picker, with animated wallpapers from Wallpaper Engine if you install
     [linux-wallpaperengine](https://github.com/Almamu/linux-wallpaperengine)
   - screen recording timer, download notifications, key-press overlay
+- **Welcome guide** on your first login: a page per part of the island, each with its shortcuts and a
+  *Try it* button that opens it, plus how to add wallpapers. Open it again with
+  `qs ipc --path ~/.config/hypr/shell/shell.qml call salchipapa-welcome open`.
 - **Settings app** (`Super + I`): appearance, bar and island, displays, Wi-Fi, Bluetooth,
   notifications, media, control center, lock screen, clock, launcher, motion, system, login and boot
   themes, shortcuts.
@@ -200,9 +203,20 @@ git clone https://github.com/erickm13/Salchipapa-Shell ~/.local/share/salchipapa
 ~/.local/share/salchipapa-shell/install.sh
 ```
 
+The installer starts with a menu:
+
+| Option | What it does |
+|---|---|
+| **Install** | The full setup below. At the end it offers Salchipapa.Dots and a reboot |
+| **Update** | Pulls the latest version and applies it again (safe to repeat) |
+| **Uninstall** | Removes what it set up (links, scripts, sudo rules, SDDM/GRUB themes) and restores your backups. Packages stay |
+| **Salchipapa.Dots** | Installs or updates only the terminal setup |
+
+Skip the menu with an argument: `install.sh install`, `update`, `uninstall` or `dots`.
+
 `~/.config/hypr` becomes a symlink to the clone, so **don't move or delete that folder afterwards**.
-Reboot when it finishes: SDDM logs you into Hyprland and the first start applies the wallpaper and
-the theme.
+After the reboot, SDDM logs you into Hyprland: the first start applies the wallpaper and the theme,
+and a **welcome guide** walks you through the island.
 
 #### What the installer does
 
@@ -237,9 +251,8 @@ the theme.
 
 #### Undo
 
-There is no uninstaller. To go back, remove the links (`~/.config/hypr`, `~/.config/uwsm` and the
-scripts in `~/.local/bin` that point to this repo), restore the `.bak-<date>` copies and pick another
-session in SDDM.
+Run the installer and pick **Uninstall** (or `install.sh uninstall`), then choose another session in
+SDDM. Your settings (`~/.config/salchipapa-shell`), the packages and the clone are left for you to remove.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
