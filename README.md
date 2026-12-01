@@ -182,14 +182,26 @@ Some panels need the tools the installer brings (`matugen`, `cliphist`, `gpu-scr
 
 ### Installation
 
+Start from a fresh Arch Linux, even a **minimal install with no desktop**: log in on the TTY, make sure
+you are online (`nmtui`, or `iwctl` for Wi-Fi) and run, as your normal user:
+
 ```sh
-git clone https://github.com/erickm13/Salchipapa-Shell ~/proyects/Salchipapa-Shell
-~/proyects/Salchipapa-Shell/install.sh      # as your user, it asks for sudo when needed
+curl -fsSL https://raw.githubusercontent.com/erickm13/Salchipapa-Shell/main/bootstrap.sh | bash
 ```
 
-You can clone it anywhere: `~/.config/hypr` becomes a symlink to the repo, so **don't move or delete
-the folder afterwards**. Reboot when it finishes; SDDM logs you into Hyprland and the first start
-applies the wallpaper and the theme.
+[`bootstrap.sh`](bootstrap.sh) installs `git`, clones the repo into `~/.local/share/salchipapa-shell`
+(or `$SALCHIPAPA_SHELL_DIR`) and runs the installer, which asks for your password when it needs
+`sudo`. Prefer to read it first? Do the same by hand:
+
+```sh
+sudo pacman -S --needed git
+git clone https://github.com/erickm13/Salchipapa-Shell ~/.local/share/salchipapa-shell
+~/.local/share/salchipapa-shell/install.sh
+```
+
+`~/.config/hypr` becomes a symlink to the clone, so **don't move or delete that folder afterwards**.
+Reboot when it finishes: SDDM logs you into Hyprland and the first start applies the wallpaper and
+the theme.
 
 #### What the installer does
 
@@ -299,6 +311,7 @@ Press **`Super + /`** to open the full, searchable list. The main ones:
 | `uwsm/` | Session environment variables (→ `~/.config/uwsm`) |
 | `systemd/` | User service that closes Chromium/Electron apps when you log out |
 | `install.sh` | Installer for Arch Linux |
+| `bootstrap.sh` | One-line install: clones the repo and runs `install.sh` |
 
 > The config uses Hyprland's **Lua** format (`hyprland.lua`); the old `.conf` format is removed in
 > Hyprland 0.57.
