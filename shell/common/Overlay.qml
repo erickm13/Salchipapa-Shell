@@ -69,11 +69,14 @@ Singleton {
     property int welcomeStart: 0
     IpcHandler {
         target: "salchipapa-welcome"
+        // Siempre se recrea (aunque ya estuviera abierta u oculta tras "Pruébalo"): sale en el
+        // workspace actual, al frente y sin paneles abiertos encima
         function open(): void {
-            root.welcomeStart = 0;
-            root.welcome = true;
+            openAt(0);
         }
         function openAt(page: int): void {
+            root.close();
+            root.settings = false;
             root.welcome = false;
             root.welcomeStart = Math.max(0, page);
             root.welcome = true;

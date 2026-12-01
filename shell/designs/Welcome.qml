@@ -27,6 +27,20 @@ FloatingWindow {
     onVisibleChanged: if (visible) {
         trying = false;
         content.forceActiveFocus();
+        // Al volver de "Pruébalo": un instante sin aceptar Esc (la tecla que cerró el panel no
+        // cierra también la guía) y traer la ventana al frente
+        justBack = true;
+        backTimer.restart();
+        focusProc.exec(["hyprctl", "dispatch", "hl.dsp.focus({ window = \"title:^Salchipapa Welcome$\" })"]);
+    }
+    property bool justBack: false
+    Timer {
+        id: backTimer
+        interval: 400
+        onTriggered: win.justBack = false
+    }
+    Process {
+        id: focusProc
     }
 
     property int page: Math.min(Overlay.welcomeStart, pages.length - 1)
@@ -179,7 +193,10 @@ FloatingWindow {
         Keys.onRightPressed: win.next()
         Keys.onReturnPressed: win.next()
         Keys.onEnterPressed: win.next()
-        Keys.onEscapePressed: Overlay.finishWelcome()
+        Keys.onEscapePressed: event => {
+            if (!event.isAutoRepeat && !win.justBack)
+                Overlay.finishWelcome();
+        }
 
         Item {
             anchors.fill: parent
