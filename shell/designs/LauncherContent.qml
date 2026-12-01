@@ -157,29 +157,29 @@ Item {
         Overlay.mode = m;
     }
     readonly property var commands: [
-        { id: "lock", title: "Lock Screen", glyph: "lock", kw: "bloquear pantalla", run: () => { Overlay.close(); LockScreen.lock(); } },
-        { id: "suspend", title: "Suspend", glyph: "bedtime", kw: "suspender dormir sleep", run: () => { Overlay.close(); LockScreen.suspend(); } },
-        { id: "logout", title: "Log Out", glyph: "logout", kw: "cerrar sesión salir", run: () => { Overlay.powerRequest = "logout"; root.openMode("power"); } },
-        { id: "reboot", title: "Reboot", glyph: "restart_alt", kw: "reiniciar restart", run: () => { Overlay.powerRequest = "reboot"; root.openMode("power"); } },
-        { id: "poweroff", title: "Power Off", glyph: "power_settings_new", kw: "apagar shutdown", run: () => { Overlay.powerRequest = "poweroff"; root.openMode("power"); } },
-        { id: "power", title: "Power Menu", glyph: "power_settings_new", kw: "energía menú", run: () => root.openMode("power") },
-        { id: "settings", title: "Settings", glyph: "settings", kw: "ajustes configuración preferencias", run: () => { Overlay.close(); if (!Overlay.settings) Overlay.toggleSettings(); } },
-        { id: "control", title: "Control Center", glyph: "tune", kw: "centro de control", run: () => root.openMode("control") },
-        { id: "wifi", title: "Wi-Fi", glyph: "wifi", kw: "red internet network", run: () => root.openMode("wifi") },
-        { id: "bluetooth", title: "Bluetooth", glyph: "bluetooth", kw: "auriculares dispositivos", run: () => root.openMode("bluetooth") },
-        { id: "sound", title: "Sound", glyph: "volume_up", kw: "sonido audio volumen micrófono", run: () => root.openMode("sound") },
-        { id: "display", title: "Displays", glyph: "desktop_windows", kw: "pantalla monitor resolución", run: () => root.openMode("display") },
-        { id: "themes", title: "Themes", glyph: "palette", kw: "temas colores", run: () => root.openMode("themes") },
-        { id: "wallpaper", title: "Wallpaper", glyph: "wallpaper", kw: "fondo de pantalla", run: () => root.openMode("wallpaper") },
-        { id: "clipboard", title: "Clipboard History", glyph: "content_paste", kw: "portapapeles historial", run: () => root.openMode("clipboard") },
-        { id: "emoji", title: "Emoji Picker", glyph: "mood", kw: "emojis", run: () => root.openMode("emoji") },
-        { id: "music", title: "Music", glyph: "music_note", kw: "música spotify reproductor", run: () => root.openMode("music") },
-        { id: "perf", title: "Performance", glyph: "monitoring", kw: "rendimiento cpu ram gpu", run: () => root.openMode("perf") },
-        { id: "binds", title: "Keybinds", glyph: "keyboard", kw: "atajos teclas glosario", run: () => root.openMode("binds") },
-        { id: "calendar", title: "Calendar", glyph: "calendar_month", kw: "calendario fecha", run: () => root.openMode("calendar") },
+        { id: "lock", title: I18n.t("Lock Screen"), glyph: "lock", kw: "bloquear pantalla", run: () => { Overlay.close(); LockScreen.lock(); } },
+        { id: "suspend", title: I18n.t("Suspend"), glyph: "bedtime", kw: "suspender dormir sleep", run: () => { Overlay.close(); LockScreen.suspend(); } },
+        { id: "logout", title: I18n.t("Log Out"), glyph: "logout", kw: "cerrar sesión salir", run: () => { Overlay.powerRequest = "logout"; root.openMode("power"); } },
+        { id: "reboot", title: I18n.t("Reboot"), glyph: "restart_alt", kw: "reiniciar restart", run: () => { Overlay.powerRequest = "reboot"; root.openMode("power"); } },
+        { id: "poweroff", title: I18n.t("Power Off"), glyph: "power_settings_new", kw: "apagar shutdown", run: () => { Overlay.powerRequest = "poweroff"; root.openMode("power"); } },
+        { id: "power", title: I18n.t("Power Menu"), glyph: "power_settings_new", kw: "energía menú", run: () => root.openMode("power") },
+        { id: "settings", title: I18n.t("Settings"), glyph: "settings", kw: "ajustes configuración preferencias", run: () => { Overlay.close(); if (!Overlay.settings) Overlay.toggleSettings(); } },
+        { id: "control", title: I18n.t("Control Center"), glyph: "tune", kw: "centro de control", run: () => root.openMode("control") },
+        { id: "wifi", title: I18n.t("Wi-Fi"), glyph: "wifi", kw: "red internet network", run: () => root.openMode("wifi") },
+        { id: "bluetooth", title: I18n.t("Bluetooth"), glyph: "bluetooth", kw: "auriculares dispositivos", run: () => root.openMode("bluetooth") },
+        { id: "sound", title: I18n.t("Sound"), glyph: "volume_up", kw: "sonido audio volumen micrófono", run: () => root.openMode("sound") },
+        { id: "display", title: I18n.t("Displays"), glyph: "desktop_windows", kw: "pantalla monitor resolución", run: () => root.openMode("display") },
+        { id: "themes", title: I18n.t("Themes"), glyph: "palette", kw: "temas colores", run: () => root.openMode("themes") },
+        { id: "wallpaper", title: I18n.t("Wallpaper"), glyph: "wallpaper", kw: "fondo de pantalla", run: () => root.openMode("wallpaper") },
+        { id: "clipboard", title: I18n.t("Clipboard History"), glyph: "content_paste", kw: "portapapeles historial", run: () => root.openMode("clipboard") },
+        { id: "emoji", title: I18n.t("Emoji Picker"), glyph: "mood", kw: "emojis", run: () => root.openMode("emoji") },
+        { id: "music", title: I18n.t("Music"), glyph: "music_note", kw: "música spotify reproductor", run: () => root.openMode("music") },
+        { id: "perf", title: I18n.t("Performance"), glyph: "monitoring", kw: "rendimiento cpu ram gpu", run: () => root.openMode("perf") },
+        { id: "binds", title: I18n.t("Keybinds"), glyph: "keyboard", kw: "atajos teclas glosario", run: () => root.openMode("binds") },
+        { id: "calendar", title: I18n.t("Calendar"), glyph: "calendar_month", kw: "calendario fecha", run: () => root.openMode("calendar") },
         // La espera deja que la isla se cierre antes de capturar
-        { id: "shot-region", title: "Screenshot Region", glyph: "screenshot_region", kw: "captura de pantalla área recorte", run: () => { Overlay.close(); Quickshell.execDetached(["sh", "-c", 'sleep 0.4; exec "$0" region', Quickshell.shellDir + "/../scripts/screenshot.sh"]); } },
-        { id: "shot-screen", title: "Screenshot Screen", glyph: "screenshot_monitor", kw: "captura de pantalla completa monitor", run: () => { Overlay.close(); Quickshell.execDetached(["sh", "-c", 'sleep 0.4; exec "$0" screen', Quickshell.shellDir + "/../scripts/screenshot.sh"]); } }
+        { id: "shot-region", title: I18n.t("Screenshot Region"), glyph: "screenshot_region", kw: "captura de pantalla área recorte", run: () => { Overlay.close(); Quickshell.execDetached(["sh", "-c", 'sleep 0.4; exec "$0" region', Quickshell.shellDir + "/../scripts/screenshot.sh"]); } },
+        { id: "shot-screen", title: I18n.t("Screenshot Screen"), glyph: "screenshot_monitor", kw: "captura de pantalla completa monitor", run: () => { Overlay.close(); Quickshell.execDetached(["sh", "-c", 'sleep 0.4; exec "$0" screen', Quickshell.shellDir + "/../scripts/screenshot.sh"]); } }
     ]
 
     // --- Web ---
@@ -196,7 +196,7 @@ Item {
     }
     function webItem(engine: string, text: string): var {
         const e = engines[engine];
-        return { kind: "web", id: "", title: "Search " + e.name + " for “" + text + "”", subtitle: e.url.replace(/^https:\/\/(www\.)?/, "").split("/")[0], glyph: "travel_explore", tag: "Web", run: () => root.openUrl(e.url + encodeURIComponent(text)) };
+        return { kind: "web", id: "", title: I18n.t("Search ") + e.name + I18n.t(" for “") + text + "”", subtitle: e.url.replace(/^https:\/\/(www\.)?/, "").split("/")[0], glyph: "travel_explore", tag: "Web", run: () => root.openUrl(e.url + encodeURIComponent(text)) };
     }
 
     // --- Archivos: fd en ~ (sin ocultos ni lo que ignora git), con espera para no lanzar uno por tecla ---
@@ -273,7 +273,7 @@ Item {
         }
         // Algo con pinta de URL (con esquema o "www.") va primero
         const isUrl = /^(https?:\/\/|www\.)\S+$/i.test(raw);
-        const urlItem = { kind: "web", id: "", title: "Open " + raw, subtitle: "Link", glyph: "open_in_new", tag: "Web", run: () => root.openUrl(/^https?:/i.test(raw) ? raw : "https://" + raw) };
+        const urlItem = { kind: "web", id: "", title: I18n.t("Open ") + raw, subtitle: I18n.t("Link"), glyph: "open_in_new", tag: "Web", run: () => root.openUrl(/^https?:/i.test(raw) ? raw : "https://" + raw) };
         if (isUrl)
             out.push(urlItem);
 
@@ -285,7 +285,7 @@ Item {
         if (q !== "")
             for (const c of commands)
                 if (c.title.toLowerCase().includes(q) || c.kw.includes(q) || c.id.includes(q))
-                    items.push({ kind: "cmd", id: "cmd:" + c.id, title: c.title, subtitle: "Command", glyph: c.glyph, tag: "Command", run: c.run });
+                    items.push({ kind: "cmd", id: "cmd:" + c.id, title: c.title, subtitle: I18n.t("Command"), glyph: c.glyph, tag: "Command", run: c.run });
 
         // Primero los que EMPIEZAN por la búsqueda, luego los que la tienen en el nombre y al final
         // los que solo coinciden por id/descripción ("thunar" → "Thunar File Manager" antes que "Bulk Rename")
@@ -388,7 +388,7 @@ Item {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Search apps, commands, files, the web…"
+                text: I18n.t("Search apps, commands, files, the web…")
                 color: Theme.tertiaryText
                 font: parent.font
                 visible: parent.text.length === 0

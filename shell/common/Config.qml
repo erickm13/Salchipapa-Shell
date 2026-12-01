@@ -186,6 +186,7 @@ Singleton {
 
             // General
             property int workspaceCount: 5
+            property string language: "auto" // "auto" (el de $LANG), "en" o "es" (common/I18n.qml)
 
             // Bar & Island
             property bool notchMode: false

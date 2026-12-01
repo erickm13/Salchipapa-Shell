@@ -237,7 +237,7 @@ Item {
                             spacing: 1
                             Text {
                                 width: parent.width
-                                text: Net.type === "wifi" ? (Net.connectedSsid || Net.name || "Wi-Fi") : Net.type === "ethernet" ? "Ethernet" : "Offline"
+                                text: Net.type === "wifi" ? (Net.connectedSsid || Net.name || I18n.t("Wi-Fi")) : Net.type === "ethernet" ? I18n.t("Ethernet") : I18n.t("Offline")
                                 color: page.ink
                                 elide: Text.ElideRight
                                 font.family: Theme.displayFontFamily
@@ -246,7 +246,7 @@ Item {
                             }
                             Text {
                                 width: parent.width
-                                text: Net.type === "wifi" ? "Wi-Fi · signal " + Net.wifiSignal + "%" : Net.type === "ethernet" ? "Wired connection" : (Net.wifiEnabled ? "Wi-Fi, no network" : "Wi-Fi off")
+                                text: Net.type === "wifi" ? I18n.t("Wi-Fi · signal ") + Net.wifiSignal + "%" : Net.type === "ethernet" ? I18n.t("Wired connection") : (Net.wifiEnabled ? I18n.t("Wi-Fi, no network") : I18n.t("Wi-Fi off"))
                                 color: page.inkDim
                                 elide: Text.ElideRight
                                 font.family: Theme.bodyFontFamily
@@ -315,7 +315,7 @@ Item {
                                 font.weight: Font.DemiBold
                             }
                             Text {
-                                text: Battery.charging ? "Charging" : statusCard.lowBattery ? "Low battery" : "On battery"
+                                text: Battery.charging ? I18n.t("Charging") : statusCard.lowBattery ? I18n.t("Low battery") : I18n.t("On battery")
                                 color: page.inkDim
                                 font.family: Theme.bodyFontFamily
                                 font.pixelSize: 12
@@ -525,7 +525,7 @@ Item {
                             spacing: 2
                             MarqueeText {
                                 width: parent.width
-                                text: playerCard.media?.title || "Untitled"
+                                text: playerCard.media?.title || I18n.t("Untitled")
                                 color: page.ink
                                 font.family: Theme.displayFontFamily
                                 font.pixelSize: 18
@@ -643,7 +643,7 @@ Item {
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            text: "Nothing playing"
+                            text: I18n.t("Nothing playing")
                             color: page.ink
                             font.family: Theme.displayFontFamily
                             font.pixelSize: 17
@@ -651,7 +651,7 @@ Item {
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            text: "Put some music on"
+                            text: I18n.t("Put some music on")
                             color: page.inkDim
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: 13
@@ -683,9 +683,9 @@ Item {
                     anchors.margins: 16
                     Repeater {
                         model: [
-                            { glyph: "memory", label: "CPU", value: Sys.cpu, tint: Theme.blue, note: page.tempC > 0 ? page.tempC + "°C" : "", hot: page.tempC >= 85 },
-                            { glyph: "memory_alt", label: "RAM", value: Sys.mem, tint: Theme.purple, note: "", hot: false },
-                            { glyph: "hard_drive", label: "Disk", value: page.diskPct / 100, tint: Theme.aqua, note: "", hot: false }
+                            { glyph: "memory", label: I18n.t("CPU"), value: Sys.cpu, tint: Theme.blue, note: page.tempC > 0 ? page.tempC + "°C" : "", hot: page.tempC >= 85 },
+                            { glyph: "memory_alt", label: I18n.t("RAM"), value: Sys.mem, tint: Theme.purple, note: "", hot: false },
+                            { glyph: "hard_drive", label: I18n.t("Disk"), value: page.diskPct / 100, tint: Theme.aqua, note: "", hot: false }
                         ]
                         delegate: Item {
                             id: gauge
@@ -794,7 +794,7 @@ Item {
                     id: notifHeader
                     x: 18
                     y: 16
-                    text: Notifs.activeCount === 0 ? "No notifications" : Notifs.activeCount === 1 ? "1 notification" : Notifs.activeCount + " notifications"
+                    text: Notifs.activeCount === 0 ? I18n.t("No notifications") : Notifs.activeCount === 1 ? I18n.t("1 notification") : Notifs.activeCount + I18n.t(" notifications")
                     color: page.inkDim
                     font.family: "monospace"
                     font.pixelSize: 13
@@ -830,7 +830,7 @@ Item {
                             spacing: 2
                             Text {
                                 width: parent.width
-                                text: modelData.appName || "Notification"
+                                text: modelData.appName || I18n.t("Notification")
                                 color: page.ink
                                 elide: Text.ElideRight
                                 font.family: Theme.bodyFontFamily
@@ -840,7 +840,7 @@ Item {
                             // El texto del aviso solo si se permite (Ajustes > Lock Screen)
                             Text {
                                 width: parent.width
-                                text: Config.lockNotificationContent ? (modelData.summary || "") : "Content hidden"
+                                text: Config.lockNotificationContent ? (modelData.summary || "") : I18n.t("Content hidden")
                                 color: page.inkDim
                                 elide: Text.ElideRight
                                 textFormat: Text.PlainText
@@ -865,7 +865,7 @@ Item {
                     }
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: "All caught up"
+                        text: I18n.t("All caught up")
                         color: page.inkDim
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: 15
@@ -891,7 +891,7 @@ Item {
 
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: Qt.formatDateTime(lockClock.date, Config.lockClock24Hour ? "HH:mm" : "h:mm AP")
+                    text: I18n.date(lockClock.date, Config.lockClock24Hour ? "HH:mm" : "h:mm AP")
                     color: Theme.green
                     font.family: Theme.displayFontFamily
                     font.pixelSize: Math.min(104, centerCol.width * 0.2)
@@ -900,7 +900,7 @@ Item {
                 }
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: Qt.formatDateTime(lockClock.date, "dddd • d MMM").toUpperCase()
+                    text: I18n.date(lockClock.date, "dddd • d MMM").toUpperCase()
                     color: page.inkDim
                     font.family: Theme.displayFontFamily
                     font.pixelSize: 17
@@ -923,7 +923,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
-                        text: Notifs.activeCount === 1 ? "1 notification" : Notifs.activeCount + " notifications"
+                        text: Notifs.activeCount === 1 ? I18n.t("1 notification") : Notifs.activeCount + I18n.t(" notifications")
                         color: "#e8f1f0"
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: 14
@@ -963,9 +963,9 @@ Item {
 
                 Repeater {
                     model: [
-                        { label: "Suspend", action: "suspend", glyph: "bedtime" },
-                        { label: "Reboot", action: "reboot", glyph: "restart_alt" },
-                        { label: "Power Off", action: "poweroff", glyph: "power_settings_new" }
+                        { label: I18n.t("Suspend"), action: "suspend", glyph: "bedtime" },
+                        { label: I18n.t("Reboot"), action: "reboot", glyph: "restart_alt" },
+                        { label: I18n.t("Power Off"), action: "poweroff", glyph: "power_settings_new" }
                     ]
 
                     Rectangle {
@@ -1175,7 +1175,7 @@ Item {
                     Text {
                         anchors.centerIn: parent
                         visible: passwordInput.text.length === 0
-                        text: page.preview ? "Preview" : "Enter your password"
+                        text: page.preview ? I18n.t("Preview") : I18n.t("Enter your password")
                         color: "#d9e4e2"
                         opacity: 0.75
                         font.family: Theme.bodyFontFamily
@@ -1247,7 +1247,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
-                        text: "Caps Lock is on"
+                        text: I18n.t("Caps Lock is on")
                         color: Theme.yellow
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: 13
@@ -1294,7 +1294,7 @@ Item {
 
                 Text {
                     width: parent.width
-                    text: page.lock.powerAction === "reboot" ? "Restart the computer?" : "Power off the computer?"
+                    text: page.lock.powerAction === "reboot" ? I18n.t("Restart the computer?") : I18n.t("Power off the computer?")
                     color: page.ink
                     font.family: Theme.displayFontFamily
                     font.pixelSize: 19
@@ -1303,7 +1303,7 @@ Item {
                 }
                 Text {
                     width: parent.width
-                    text: "Your current session will be closed."
+                    text: I18n.t("Your current session will be closed.")
                     color: page.inkDim
                     font.family: Theme.bodyFontFamily
                     font.pixelSize: 13
@@ -1319,7 +1319,7 @@ Item {
                         color: "#342b29"
                         Text {
                             anchors.centerIn: parent
-                            text: "Cancel"
+                            text: I18n.t("Cancel")
                             color: "#e2e9e7"
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: 13
@@ -1333,7 +1333,7 @@ Item {
                         color: Theme.red
                         Text {
                             anchors.centerIn: parent
-                            text: page.lock.powerAction === "reboot" ? "Reboot" : "Power Off"
+                            text: page.lock.powerAction === "reboot" ? I18n.t("Reboot") : I18n.t("Power Off")
                             color: "#160908"
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: 13

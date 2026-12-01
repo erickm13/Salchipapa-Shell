@@ -43,7 +43,7 @@ Item {
             anchors.left: parent.left
             anchors.leftMargin: 40
             anchors.verticalCenter: parent.verticalCenter
-            text: "Sound"
+            text: I18n.t("Sound")
             color: "#ffffff"
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(15)
@@ -61,7 +61,7 @@ Item {
         spacing: 6
 
         Text {
-            text: "Output"
+            text: I18n.t("Output")
             color: Theme.secondaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(12)
@@ -95,7 +95,7 @@ Item {
                     anchors.leftMargin: 8
                     anchors.rightMargin: 6
                     anchors.verticalCenter: parent.verticalCenter
-                    text: outputRow.modelData.description || outputRow.modelData.nickname || outputRow.modelData.name || "Output"
+                    text: outputRow.modelData.description || outputRow.modelData.nickname || outputRow.modelData.name || I18n.t("Output")
                     color: "#ffffff"
                     font.family: Theme.bodyFontFamily
                     font.pixelSize: Theme.fontPx(12)
@@ -132,7 +132,7 @@ Item {
         }
 
         Text {
-            text: "Input"
+            text: I18n.t("Input")
             color: Theme.secondaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(12)
@@ -166,7 +166,7 @@ Item {
                     anchors.leftMargin: 8
                     anchors.rightMargin: 6
                     anchors.verticalCenter: parent.verticalCenter
-                    text: inputRow.modelData.description || inputRow.modelData.nickname || inputRow.modelData.name || "Input"
+                    text: inputRow.modelData.description || inputRow.modelData.nickname || inputRow.modelData.name || I18n.t("Input")
                     color: "#ffffff"
                     font.family: Theme.bodyFontFamily
                     font.pixelSize: Theme.fontPx(12)

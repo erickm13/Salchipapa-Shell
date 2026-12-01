@@ -99,7 +99,7 @@ Item {
             anchors.left: parent.left
             anchors.leftMargin: 16
             anchors.verticalCenter: parent.verticalCenter
-            text: "Performance"
+            text: I18n.t("Performance")
             color: Theme.text
             font.family: Theme.displayFontFamily
             font.pixelSize: Theme.fontPx(20)
@@ -109,7 +109,7 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: 16
             anchors.verticalCenter: parent.verticalCenter
-            text: root.d ? root.d.cpu.model.replace(/\(R\)|\(TM\)/g, "").replace(/\s+/g, " ") + " · " + root.d.cpu.threads + " threads" : ""
+            text: root.d ? root.d.cpu.model.replace(/\(R\)|\(TM\)/g, "").replace(/\s+/g, " ") + " · " + root.d.cpu.threads + I18n.t(" threads") : ""
             color: Theme.secondaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(14)
@@ -123,31 +123,31 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         spacing: 28
         Gauge {
-            label: "CPU"
+            label: I18n.t("CPU")
             value: Sys.cpu
             big: Math.round(Sys.cpu * 100) + "%"
             sub: root.d && root.d.cpu.temp !== null ? root.d.cpu.temp + " °C" : ""
             subColor: root.d && root.d.cpu.temp !== null ? root.heat(root.d.cpu.temp) : Theme.secondaryText
         }
         Gauge {
-            label: "GPU"
+            label: I18n.t("GPU")
             readonly property bool sleeping: root.nvidia !== null && root.nvidia.state === "suspended"
             value: root.nvidia && root.nvidia.util !== undefined ? root.nvidia.util / 100 : 0
             big: sleeping ? "zzz" : (root.nvidia && root.nvidia.util !== undefined ? root.nvidia.util + "%" : "—")
-            sub: sleeping ? "Asleep" : (root.nvidia && root.nvidia.temp !== undefined ? root.nvidia.temp + " °C" : "")
+            sub: sleeping ? I18n.t("Asleep") : (root.nvidia && root.nvidia.temp !== undefined ? root.nvidia.temp + " °C" : "")
             subColor: root.nvidia && root.nvidia.temp !== undefined ? root.heat(root.nvidia.temp) : Theme.secondaryText
         }
         Gauge {
-            label: "RAM"
+            label: I18n.t("RAM")
             value: root.d ? root.memUsed / root.d.mem.MemTotal : 0
             big: root.d ? Math.round(root.memUsed / root.d.mem.MemTotal * 100) + "%" : "—"
             sub: root.d ? root.gb(root.memUsed) : ""
         }
         Gauge {
-            label: "Disk /"
+            label: I18n.t("Disk /")
             value: root.rootDisk ? root.rootDisk.used / root.rootDisk.size : 0
             big: root.rootDisk ? Math.round(root.rootDisk.used / root.rootDisk.size * 100) + "%" : "—"
-            sub: root.rootDisk ? root.gb(root.rootDisk.size - root.rootDisk.used) + " free" : ""
+            sub: root.rootDisk ? root.gb(root.rootDisk.size - root.rootDisk.used) + I18n.t(" free") : ""
         }
     }
 
@@ -169,7 +169,7 @@ Item {
             id: gpuCard
             width: parent.cellW
             height: Math.max(naturalHeight, memCard.naturalHeight)
-            title: "GPU"
+            title: I18n.t("GPU")
             icon: "memory"
             readonly property bool nvAwake: root.nvidia !== null && root.nvidia.state !== "suspended" && root.nvidia.memUsed !== undefined
             InfoLine {
@@ -180,18 +180,18 @@ Item {
             }
             Bar {
                 visible: gpuCard.nvAwake
-                label: "VRAM"
+                label: I18n.t("VRAM")
                 value: gpuCard.nvAwake ? root.nvidia.memUsed / root.nvidia.memTotal : 0
                 detail: gpuCard.nvAwake ? root.gb(root.nvidia.memUsed) + " / " + root.gb(root.nvidia.memTotal) : ""
             }
             InfoLine {
                 visible: gpuCard.nvAwake && root.nvidia.freq != null
-                label: "Clocks"
+                label: I18n.t("Clocks")
                 value: gpuCard.nvAwake && root.nvidia.freq != null ? root.nvidia.freq + " / " + root.nvidia.maxFreq + " MHz" + (root.nvidia.memFreq ? " · mem " + root.nvidia.memFreq + " MHz" : "") : ""
             }
             InfoLine {
                 visible: gpuCard.nvAwake && (root.nvidia.pstate ?? "") !== ""
-                label: "Power state"
+                label: I18n.t("Power state")
                 value: gpuCard.nvAwake ? (root.nvidia.pstate ?? "") + (root.nvidia.pstate === "P0" ? " (max performance)" : root.nvidia.pstate === "P8" ? " (idle)" : "") : ""
             }
             Bar {
@@ -205,32 +205,32 @@ Item {
             id: memCard
             width: parent.cellW
             height: Math.max(naturalHeight, gpuCard.naturalHeight)
-            title: "Memory"
+            title: I18n.t("Memory")
             icon: "memory_alt"
             Bar {
-                label: "RAM"
+                label: I18n.t("RAM")
                 value: root.d ? root.memUsed / root.d.mem.MemTotal : 0
                 detail: root.d ? root.gb(root.memUsed) + " / " + root.gb(root.d.mem.MemTotal) : ""
             }
             Bar {
                 visible: root.d !== null && root.d.mem.SwapTotal > 0
-                label: "Swap"
+                label: I18n.t("Swap")
                 value: root.d && root.d.mem.SwapTotal > 0 ? root.swapUsed / root.d.mem.SwapTotal : 0
                 detail: root.d ? root.gb(root.swapUsed) + " / " + root.gb(root.d.mem.SwapTotal) : ""
             }
             InfoLine {
                 visible: root.d !== null
-                label: "Available"
+                label: I18n.t("Available")
                 value: root.d ? root.gb(root.d.mem.MemAvailable) : ""
             }
             InfoLine {
                 visible: root.d !== null && root.d.mem.Cached !== undefined
-                label: "Cache & buffers"
+                label: I18n.t("Cache & buffers")
                 value: root.d && root.d.mem.Cached !== undefined ? root.gb(root.d.mem.Cached + root.d.mem.Buffers) : ""
             }
             InfoLine {
                 visible: root.d !== null && root.d.mem.Committed_AS !== undefined
-                label: "Committed"
+                label: I18n.t("Committed")
                 value: root.d && root.d.mem.Committed_AS !== undefined ? root.gb(root.d.mem.Committed_AS) + " of " + root.gb(root.d.mem.MemTotal + root.d.mem.SwapTotal) : ""
             }
         }
@@ -238,7 +238,7 @@ Item {
             id: diskCard
             width: parent.cellW
             height: Math.max(naturalHeight, fanCard.naturalHeight)
-            title: "Disks"
+            title: I18n.t("Disks")
             icon: "hard_drive"
             readonly property var io: root.d && root.d.io && root.d.io.dev ? root.d.io : null
             InfoLine {
@@ -248,7 +248,7 @@ Item {
             }
             InfoLine {
                 visible: diskCard.io !== null
-                label: "Read / Write"
+                label: I18n.t("Read / Write")
                 value: "↓ " + root.rate(root.readRate) + "   ↑ " + root.rate(root.writeRate)
             }
             Repeater {
@@ -265,7 +265,7 @@ Item {
             id: fanCard
             width: parent.cellW
             height: Math.max(naturalHeight, diskCard.naturalHeight)
-            title: "Fans & Network"
+            title: I18n.t("Fans & Network")
             icon: "mode_fan"
             Repeater {
                 model: root.d ? root.d.fans : []
@@ -277,12 +277,12 @@ Item {
             }
             InfoLine {
                 visible: root.d !== null && root.d.net.iface !== ""
-                label: root.d ? "Network (" + root.d.net.iface + ")" : ""
+                label: root.d ? I18n.t("Network (") + root.d.net.iface + ")" : ""
                 value: "↓ " + root.rate(root.rxRate) + "   ↑ " + root.rate(root.txRate)
             }
             InfoLine {
                 visible: root.d !== null && root.d.net.iface !== ""
-                label: "Since boot"
+                label: I18n.t("Since boot")
                 value: root.d ? "↓ " + root.size(root.d.net.rx) + "   ↑ " + root.size(root.d.net.tx) : ""
             }
         }
@@ -292,7 +292,7 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 10
-        hints: [{ t: "Updates every 2 s" }, { k: "Esc", t: "close" }]
+        hints: [{ t: I18n.t("Updates every 2 s") }, { k: "Esc", t: I18n.t("close") }]
     }
 
     focus: active

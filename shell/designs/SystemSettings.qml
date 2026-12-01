@@ -74,19 +74,72 @@ Item {
         width: parent.width
         spacing: Theme.space(4)
 
+        // Idioma de la shell (common/I18n.qml): cambia en vivo
         SettingGroup {
-            title: "Input"
+            title: I18n.t("Language")
             width: parent.width
-            SettingToggleRow {
-                label: "Touchpad"
-                checked: Config.touchpadEnabled
-                onToggled: Touchpad.toggle()
+            Item {
+                width: parent.width
+                height: 48
+                Text {
+                    anchors.left: parent.left
+                    anchors.leftMargin: 12
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: I18n.t("Shell language")
+                    color: Theme.text
+                    font.family: Theme.bodyFontFamily
+                    font.pixelSize: Theme.fontPx(13)
+                }
+                Row {
+                    anchors.right: parent.right
+                    anchors.rightMargin: 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 6
+                    Repeater {
+                        // Cada idioma con su propio nombre (así lo encuentra quien no entiende el otro)
+                        model: [
+                            { value: "auto", label: I18n.t("Auto") + " (" + (I18n.systemLanguage === "es" ? I18n.t("Español") : I18n.t("English")) + ")" },
+                            { value: "en", label: I18n.t("English") },
+                            { value: "es", label: I18n.t("Español") }
+                        ]
+                        delegate: Rectangle {
+                            id: chip
+                            required property var modelData
+                            readonly property bool on: (Config.opt.language || "auto") === modelData.value
+                            width: chipText.implicitWidth + 24
+                            height: 32
+                            radius: 8
+                            color: on ? Theme.selectedFill : (chipMouse.containsMouse ? Theme.panelCardHi : Theme.panelCard)
+                            border.width: on ? 1 : 0
+                            border.color: Theme.green
+                            Text {
+                                id: chipText
+                                anchors.centerIn: parent
+                                text: chip.modelData.label
+                                color: chip.on ? Theme.green : Theme.text
+                                font.family: Theme.bodyFontFamily
+                                font.pixelSize: Theme.fontPx(13)
+                            }
+                            MouseArea {
+                                id: chipMouse
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: Config.opt.language = chip.modelData.value
+                            }
+                            KeyButton {
+                                radius: chip.radius
+                                onActivated: Config.opt.language = chip.modelData.value
+                            }
+                        }
+                    }
+                }
             }
         }
 
         Text {
             width: parent.width
-            text: "The keyboard's touchpad key also toggles it."
+            text: I18n.t("Auto follows your system language. Settings is still being translated.")
             color: Theme.tertiaryText
             wrapMode: Text.Wrap
             font.family: Theme.bodyFontFamily
@@ -94,22 +147,41 @@ Item {
         }
 
         SettingGroup {
-            title: "Blur"
+            title: I18n.t("Input")
             width: parent.width
             SettingToggleRow {
-                label: "Window blur"
+                label: I18n.t("Touchpad")
+                checked: Config.touchpadEnabled
+                onToggled: Touchpad.toggle()
+            }
+        }
+
+        Text {
+            width: parent.width
+            text: I18n.t("The keyboard's touchpad key also toggles it.")
+            color: Theme.tertiaryText
+            wrapMode: Text.Wrap
+            font.family: Theme.bodyFontFamily
+            font.pixelSize: Theme.fontPx(12)
+        }
+
+        SettingGroup {
+            title: I18n.t("Blur")
+            width: parent.width
+            SettingToggleRow {
+                label: I18n.t("Window blur")
                 checked: Config.windowBlurEnabled
                 onToggled: Config.opt.windowBlurEnabled = !Config.windowBlurEnabled
             }
             SettingSliderRow {
-                label: "Blur size"
+                label: I18n.t("Blur size")
                 value: Config.windowBlurSize
                 from: 1; to: 20; unit: ""
                 enabled: Config.windowBlurEnabled
                 onMoved: v => Config.opt.windowBlurSize = v
             }
             SettingSliderRow {
-                label: "Blur passes"
+                label: I18n.t("Blur passes")
                 value: Config.windowBlurPasses
                 from: 1; to: 6; unit: ""
                 enabled: Config.windowBlurEnabled
@@ -119,7 +191,7 @@ Item {
 
         Text {
             width: parent.width
-            text: "Global Hyprland blur. Per-app exceptions need window rules."
+            text: I18n.t("Global Hyprland blur. Per-app exceptions need window rules.")
             color: Theme.tertiaryText
             wrapMode: Text.Wrap
             font.family: Theme.bodyFontFamily
@@ -127,7 +199,7 @@ Item {
         }
 
         SectionTitle {
-            text: "Task manager"
+            text: I18n.t("Task manager")
         }
 
         Rectangle {
@@ -145,7 +217,7 @@ Item {
                     Text {
                         anchors.left: parent.left; anchors.leftMargin: 12
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Running apps"
+                        text: I18n.t("Running apps")
                         color: Theme.text
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: Theme.fontPx(14)
@@ -186,7 +258,7 @@ Item {
                         Text {
                             anchors.fill: parent
                             verticalAlignment: Text.AlignVCenter
-                            text: "Filter"
+                            text: I18n.t("Filter")
                             color: Theme.tertiaryText
                             font: parent.font
                             visible: parent.text.length === 0
@@ -217,7 +289,7 @@ Item {
                                     anchors.left: parent.left; anchors.leftMargin: 10
                                     anchors.right: endButton.left; anchors.rightMargin: 8
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: processRow.modelData.name + "  ·  PID " + processRow.modelData.pid + "  ·  " + processRow.modelData.cpu + "% CPU  ·  " + processRow.modelData.memory + "% RAM"
+                                    text: processRow.modelData.name + I18n.t("  ·  PID ") + processRow.modelData.pid + "  ·  " + processRow.modelData.cpu + I18n.t("% CPU  ·  ") + processRow.modelData.memory + I18n.t("% RAM")
                                     color: Theme.text
                                     font.family: Theme.bodyFontFamily
                                     font.pixelSize: Theme.fontPx(12)
@@ -232,7 +304,7 @@ Item {
                                     Text {
                                         id: endLabel
                                         anchors.centerIn: parent
-                                        text: processRow.modelData.pid === root.pendingPid ? "Confirm" : "End"
+                                        text: processRow.modelData.pid === root.pendingPid ? I18n.t("Confirm") : I18n.t("End")
                                         color: Theme.text
                                         font.family: Theme.bodyFontFamily
                                         font.pixelSize: Theme.fontPx(12)
@@ -262,7 +334,7 @@ Item {
                     }
                     Text {
                         anchors.centerIn: parent
-                        text: "No matching processes"
+                        text: I18n.t("No matching processes")
                         color: Theme.tertiaryText
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: Theme.fontPx(12)
@@ -274,7 +346,7 @@ Item {
 
         Text {
             width: parent.width
-            text: "Only your processes. End sends SIGTERM; session processes are hidden."
+            text: I18n.t("Only your processes. End sends SIGTERM; session processes are hidden.")
             color: Theme.tertiaryText
             wrapMode: Text.Wrap
             font.family: Theme.bodyFontFamily
@@ -282,10 +354,10 @@ Item {
         }
 
         SettingGroup {
-            title: "Island"
+            title: I18n.t("Island")
             width: parent.width
             SettingSliderRow {
-                label: "Workspaces"
+                label: I18n.t("Workspaces")
                 value: Config.workspaceCount
                 from: 1; to: 10; unit: ""
                 onMoved: v => Config.opt.workspaceCount = v
@@ -294,7 +366,7 @@ Item {
 
         Text {
             width: parent.width
-            text: "Number of workspace indicators in the island."
+            text: I18n.t("Number of workspace indicators in the island.")
             color: Theme.tertiaryText
             wrapMode: Text.Wrap
             font.family: Theme.bodyFontFamily
@@ -312,15 +384,15 @@ Item {
                 anchors.top: parent.top; anchors.margins: 12
                 spacing: 8
                 Text {
-                    text: "System information"
+                    text: I18n.t("System information")
                     color: Theme.text
                     font.family: Theme.bodyFontFamily
                     font.pixelSize: Theme.fontPx(14)
                     font.bold: true
                 }
-                InfoRow { label: "Compositor"; value: Quickshell.env("XDG_CURRENT_DESKTOP") || "Hyprland" }
-                InfoRow { label: "Session"; value: Quickshell.env("XDG_SESSION_TYPE") || "Wayland" }
-                InfoRow { label: "Settings file"; value: "~/.config/salchipapa-shell/config.json" }
+                InfoRow { label: I18n.t("Compositor"); value: Quickshell.env("XDG_CURRENT_DESKTOP") || I18n.t("Hyprland") }
+                InfoRow { label: I18n.t("Session"); value: Quickshell.env("XDG_SESSION_TYPE") || I18n.t("Wayland") }
+                InfoRow { label: I18n.t("Settings file"); value: I18n.t("~/.config/salchipapa-shell/config.json") }
             }
         }
 

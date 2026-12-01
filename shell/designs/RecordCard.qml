@@ -58,7 +58,7 @@ Rectangle {
         spacing: 1
         Text {
             width: parent.width
-            text: "Screen recording"
+            text: I18n.t("Screen recording")
             color: Theme.text
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(15)
@@ -67,7 +67,7 @@ Rectangle {
         }
         Text {
             width: parent.width
-            text: Recorder.recording ? (Recorder.paused ? "Paused · " : "Recording · ") + Recorder.elapsedText : (Config.recordSound ? "With sound" : "No sound") + " · ~/Videos/Recordings"
+            text: Recorder.recording ? (Recorder.paused ? I18n.t("Paused · ") : I18n.t("Recording · ")) + Recorder.elapsedText : (Config.recordSound ? I18n.t("With sound") : I18n.t("No sound")) + I18n.t(" · ~/Videos/Recordings")
             color: Recorder.recording ? (Recorder.paused ? Theme.yellow : Theme.red) : Theme.secondaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(13.75)
@@ -92,13 +92,13 @@ Rectangle {
         TextPill {
             visible: !Recorder.recording
             glyph: "desktop_windows"
-            label: "Screen"
+            label: I18n.t("Screen")
             onClicked: card.start("screen")
         }
         TextPill {
             visible: !Recorder.recording
             glyph: "crop_free"
-            label: "Region"
+            label: I18n.t("Region")
             onClicked: card.start("region")
         }
 
@@ -106,13 +106,13 @@ Rectangle {
         TextPill {
             visible: Recorder.recording
             glyph: Recorder.paused ? "play_arrow" : "pause"
-            label: Recorder.paused ? "Resume" : "Pause"
+            label: Recorder.paused ? I18n.t("Resume") : I18n.t("Pause")
             onClicked: Recorder.togglePause()
         }
         TextPill {
             visible: Recorder.recording
             glyph: "stop"
-            label: "Stop"
+            label: I18n.t("Stop")
             danger: true
             onClicked: Recorder.stop()
         }

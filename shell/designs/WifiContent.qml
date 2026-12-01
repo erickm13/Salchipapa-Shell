@@ -101,7 +101,7 @@ Item {
             anchors.left: backBtn.visible ? backBtn.right : parent.left
             anchors.leftMargin: backBtn.visible ? Math.round((10) * root.k) : Math.round((4) * root.k)
             anchors.verticalCenter: parent.verticalCenter
-            text: "Wi-Fi"
+            text: I18n.t("Wi-Fi")
             color: Theme.text
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(Math.round((18) * root.k))
@@ -186,7 +186,7 @@ Item {
             }
             Text {
                 width: parent.width
-                text: "Connected" + (Net.connectedSecurity ? " · " + Net.connectedSecurity : "") + " · " + Net.wifiSignal + "% signal"
+                text: I18n.t("Connected") + (Net.connectedSecurity ? " · " + Net.connectedSecurity : "") + " · " + Net.wifiSignal + I18n.t("% signal")
                 color: Theme.secondaryText
                 font.family: Theme.bodyFontFamily
                 font.pixelSize: Theme.fontPx(Math.round((12) * root.k))
@@ -199,7 +199,7 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: Math.round((12) * root.k)
             anchors.verticalCenter: parent.verticalCenter
-            label: "Disconnect"
+            label: I18n.t("Disconnect")
             onClicked: Net.disconnectWifi()
         }
     }
@@ -211,7 +211,7 @@ Item {
         anchors.topMargin: Math.round((14) * root.k)
         anchors.left: parent.left
         anchors.leftMargin: Math.round((4) * root.k)
-        text: "Networks"
+        text: I18n.t("Networks")
         color: Theme.secondaryText
         font.family: Theme.bodyFontFamily
         font.pixelSize: Theme.fontPx(Math.round((12) * root.k))
@@ -231,7 +231,7 @@ Item {
             color: Net.scanning ? Theme.yellow : Theme.green
         }
         Text {
-            text: Net.scanning ? "Scanning…" : "Scan"
+            text: Net.scanning ? I18n.t("Scanning…") : I18n.t("Scan")
             color: scanMouse.containsMouse ? Theme.text : Theme.tertiaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(Math.round((12) * root.k))
@@ -309,7 +309,7 @@ Item {
                     }
                     Text {
                         width: parent.width
-                        text: networkItem.connecting ? "Connecting…" : (networkItem.modelData.security || "Open") + " · " + networkItem.modelData.signal + "% signal"
+                        text: networkItem.connecting ? I18n.t("Connecting…") : (networkItem.modelData.security || I18n.t("Open")) + " · " + networkItem.modelData.signal + I18n.t("% signal")
                         color: networkItem.connecting ? Theme.green : Theme.tertiaryText
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: Theme.fontPx(Math.round((11) * root.k))
@@ -357,7 +357,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
                 visible: networkList.count === 0
-                text: !Net.wifiEnabled ? "Turn on Wi-Fi to see networks" : (Net.scanning ? "Looking for networks…" : "No networks found")
+                text: !Net.wifiEnabled ? I18n.t("Turn on Wi-Fi to see networks") : (Net.scanning ? I18n.t("Looking for networks…") : I18n.t("No networks found"))
                 color: Theme.tertiaryText
                 font.family: Theme.bodyFontFamily
                 font.pixelSize: Theme.fontPx(Math.round((12) * root.k))
@@ -384,7 +384,7 @@ Item {
             spacing: Math.round((10) * root.k)
             Text {
                 width: parent.width
-                text: root.showConnectError ? "Could not connect · check the password" : "Password for " + root.passwordSsid
+                text: root.showConnectError ? I18n.t("Could not connect · check the password") : I18n.t("Password for ") + root.passwordSsid
                 color: root.showConnectError ? Theme.red : Theme.text
                 font.family: Theme.bodyFontFamily
                 font.pixelSize: Theme.fontPx(Math.round((13) * root.k))
@@ -423,11 +423,11 @@ Item {
                     color: Theme.green
                 }
                 Pill {
-                    label: "Cancel"
+                    label: I18n.t("Cancel")
                     onClicked: root.passwordSsid = ""
                 }
                 Pill {
-                    label: Net.connectionPending ? "Connecting…" : "Connect"
+                    label: Net.connectionPending ? I18n.t("Connecting…") : I18n.t("Connect")
                     accent: true
                     enabled: !Net.connectionPending && passwordInput.text.length > 0
                     onClicked: Net.connectTo(root.passwordSsid, passwordInput.text)

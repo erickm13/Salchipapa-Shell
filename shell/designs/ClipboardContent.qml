@@ -113,7 +113,7 @@ Item {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Search clipboard (" + root.items.length + ")…"
+                text: I18n.t("Search clipboard (") + root.items.length + ")…"
                 color: Theme.tertiaryText
                 font: parent.font
                 visible: parent.text.length === 0
@@ -150,7 +150,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 Text {
-                    text: root.confirmWipe ? "Clear all?" : "Clear"
+                    text: root.confirmWipe ? I18n.t("Clear all?") : I18n.t("Clear")
                     font.family: Theme.bodyFontFamily
                     font.pixelSize: Theme.fontPx(13)
                     font.bold: root.confirmWipe
@@ -287,7 +287,7 @@ Item {
         Text {
             anchors.centerIn: parent
             visible: root.results.length === 0
-            text: root.items.length === 0 ? "Clipboard is empty" : "No matches (search skips images)"
+            text: root.items.length === 0 ? I18n.t("Clipboard is empty") : I18n.t("No matches (search skips images)")
             color: Theme.tertiaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(14)
@@ -299,6 +299,6 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 10
-        hints: [{ k: "Enter", t: "copy" }, { k: "Del", t: "remove" }]
+        hints: [{ k: "Enter", t: I18n.t("copy") }, { k: "Del", t: I18n.t("remove") }]
     }
 }

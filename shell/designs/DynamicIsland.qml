@@ -779,7 +779,7 @@ PanelWindow {
                         id: idleClock
                         font.family: Theme.displayFontFamily
                         anchors.fill: parent
-                        text: Qt.formatDateTime(clock.date, Config.clock24Hour ? (Config.clockShowSeconds ? "HH:mm:ss" : "HH:mm") : (Config.clockShowSeconds ? "h:mm:ss AP" : "h:mm AP"))
+                        text: I18n.date(clock.date, Config.clock24Hour ? (Config.clockShowSeconds ? "HH:mm:ss" : "HH:mm") : (Config.clockShowSeconds ? "h:mm:ss AP" : "h:mm AP"))
                         color: "#ffffff"
                         font.pixelSize: Theme.fontPx(island.s(16))
                         font.letterSpacing: 0.6
@@ -805,7 +805,7 @@ PanelWindow {
                             anchors.verticalCenter: parent.verticalCenter
                         }
                         Text {
-                            text: "GAME MODE"
+                            text: I18n.t("GAME MODE")
                             color: Theme.yellow
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: Theme.fontPx(island.s(10))
@@ -1039,7 +1039,7 @@ PanelWindow {
                                 spacing: 0
                                 Text {
                                     font.family: Theme.bodyFontFamily
-                                    text: "Active window"
+                                    text: I18n.t("Active window")
                                     color: Theme.secondaryText
                                     font.pixelSize: Theme.fontPx(11)
                                 }
@@ -1061,7 +1061,7 @@ PanelWindow {
                         }
                         Text {
                             font.family: Theme.bodyFontFamily
-                            text: island.inSpecial ? "Scratchpads" : "Workspaces"
+                            text: island.inSpecial ? I18n.t("Scratchpads") : I18n.t("Workspaces")
                             color: Theme.secondaryText
                             font.pixelSize: Theme.fontPx(11)
                         }
@@ -1096,7 +1096,7 @@ PanelWindow {
                             Text {
                                 font.family: Theme.displayFontFamily
                                 width: parent.width
-                                text: Qt.formatDateTime(clock.date, Config.clock24Hour ? (Config.clockShowSeconds ? "HH:mm:ss" : "HH:mm") : (Config.clockShowSeconds ? "h:mm:ss AP" : "h:mm AP"))
+                                text: I18n.date(clock.date, Config.clock24Hour ? (Config.clockShowSeconds ? "HH:mm:ss" : "HH:mm") : (Config.clockShowSeconds ? "h:mm:ss AP" : "h:mm AP"))
                                 color: "#ffffff"
                                 font.pixelSize: Theme.fontPx(28.8)
                                 font.bold: true
@@ -1105,7 +1105,7 @@ PanelWindow {
                             Text {
                                 font.family: Theme.bodyFontFamily
                                 width: parent.width
-                                text: Qt.formatDateTime(clock.date, "ddd, MMM d")
+                                text: I18n.date(clock.date, "ddd, MMM d")
                                 color: Theme.secondaryText
                                 font.pixelSize: Theme.fontPx(16.2)
                                 horizontalAlignment: Text.AlignHCenter
@@ -1166,14 +1166,14 @@ PanelWindow {
                         Repeater {
                             model: [
                                 { glyph: island.networkGlyph, outlined: true, value: Net.type === "wifi" ? (Net.connectedSsid || Net.name || "Wi-Fi") : Net.type === "ethernet" ? "Ethernet" : "Offline",
-                                  label: "Network", on: Net.online, warn: false, mode: "wifi" },
+                                  label: I18n.t("Network"), on: Net.online, warn: false, mode: "wifi" },
                                 { glyph: Battery.available ? (Battery.charging ? "bolt" : island.batteryGlyph) : "power", outlined: true,
-                                  value: Battery.available ? Battery.percent + "%" : "AC", label: Battery.available ? (Battery.charging ? "Charging" : "Battery") : "Power",
+                                  value: Battery.available ? Battery.percent + "%" : "AC", label: Battery.available ? (Battery.charging ? I18n.t("Charging") : I18n.t("Battery")) : I18n.t("Power"),
                                   on: true, warn: Battery.available && Battery.percent <= 20 && !Battery.charging, mode: "control" },
                                 { glyph: Audio.muted ? "volume_off" : "volume_up", outlined: false, value: Audio.muted ? "Muted" : Math.round(Audio.volume * 100) + "%",
-                                  label: "Volume", on: !Audio.muted, warn: Audio.muted, mode: "sound" },
+                                  label: I18n.t("Volume"), on: !Audio.muted, warn: Audio.muted, mode: "sound" },
                                 { glyph: Notifs.activeCount > 0 ? "notifications_active" : "notifications", outlined: false,
-                                  value: Notifs.activeCount > 0 ? "" + Notifs.activeCount : "None", label: "Alerts", on: Notifs.activeCount > 0, warn: false, mode: "control" }
+                                  value: Notifs.activeCount > 0 ? "" + Notifs.activeCount : "None", label: I18n.t("Alerts"), on: Notifs.activeCount > 0, warn: false, mode: "control" }
                             ]
                             delegate: Rectangle {
                                 id: tile
@@ -1264,7 +1264,7 @@ PanelWindow {
                             font.family: Theme.bodyFontFamily
                             // el resto de la fila, para que las flechas queden en los extremos
                             width: parent.width - prevMonth.width - nextMonth.width - parent.spacing * 2
-                            text: Qt.formatDateTime(island.calendarMonthDate, "MMMM yyyy")
+                            text: I18n.date(island.calendarMonthDate, "MMMM yyyy")
                             color: Theme.secondaryText
                             font.pixelSize: Theme.fontPx(21)
                             horizontalAlignment: Text.AlignHCenter
@@ -1291,7 +1291,7 @@ PanelWindow {
                                 required property int index
                                 width: (parent.width - 12) / 7
                                 height: 30
-                                text: ["S", "M", "T", "W", "T", "F", "S"][(index + Config.clockWeekStart) % 7]
+                                text: I18n.locale.dayName((index + Config.clockWeekStart) % 7, Locale.NarrowFormat)
                                 color: Theme.tertiaryText
                                 font.family: Theme.bodyFontFamily
                                 font.pixelSize: Theme.fontPx(15)
@@ -1600,7 +1600,7 @@ PanelWindow {
                                 anchors.right: notifMeta.left
                                 anchors.rightMargin: 8
                                 font.family: Theme.bodyFontFamily
-                                text: island.notifUrgent ? (island.notifApp || "Notification") + "  ·  urgent" : (island.notifApp || "Notification")
+                                text: island.notifUrgent ? (island.notifApp || I18n.t("Notification")) + I18n.t("  ·  urgent") : (island.notifApp || I18n.t("Notification"))
                                 color: island.notifAccent
                                 font.pixelSize: Theme.fontPx(13)
                                 font.bold: true
@@ -1758,7 +1758,7 @@ PanelWindow {
                             NotifButton {
                                 visible: island.notifCanReply
                                 icon: "reply"
-                                text: "Reply"
+                                text: I18n.t("Reply")
                                 accent: island.notifAccent
                                 maxWidth: actionRow.maxButton
                                 onClicked: {
@@ -1814,7 +1814,7 @@ PanelWindow {
                                     anchors.verticalCenter: parent.verticalCenter
                                     visible: replyInput.text === ""
                                     font: replyInput.font
-                                    text: island.notifObj?.inlineReplyPlaceholder || "Reply…"
+                                    text: island.notifObj?.inlineReplyPlaceholder || I18n.t("Reply…")
                                     color: Theme.tertiaryText
                                 }
                             }
@@ -1825,7 +1825,7 @@ PanelWindow {
                                 anchors.verticalCenter: parent.verticalCenter
                                 height: 28
                                 icon: "send"
-                                text: "Send"
+                                text: I18n.t("Send")
                                 accent: island.notifAccent
                                 onClicked: island.sendReply(replyInput.text)
                             }
@@ -1913,7 +1913,7 @@ PanelWindow {
                                 anchors.verticalCenter: parent.verticalCenter
                                 width: Math.min(implicitWidth, 140)
                                 font.family: Theme.bodyFontFamily
-                                text: olderRow.modelData.app || "Notification"
+                                text: olderRow.modelData.app || I18n.t("Notification")
                                 color: olderRow.accent
                                 font.pixelSize: Theme.fontPx(13)
                                 font.bold: true

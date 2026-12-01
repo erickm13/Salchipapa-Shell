@@ -138,7 +138,7 @@ Item {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Search themes…"
+                text: I18n.t("Search themes…")
                 color: Theme.tertiaryText
                 font: parent.font
                 visible: parent.text.length === 0
@@ -301,6 +301,6 @@ Item {
         anchors.bottom: parent.bottom
         anchors.margins: 12
         size: 13
-        hints: [{ k: "← →", t: "browse" }, { k: "Enter", t: "apply" }, { k: "Esc", t: "close" }]
+        hints: [{ k: "← →", t: I18n.t("browse") }, { k: "Enter", t: I18n.t("apply") }, { k: "Esc", t: I18n.t("close") }]
     }
 }

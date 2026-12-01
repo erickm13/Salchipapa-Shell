@@ -214,7 +214,7 @@ Item {
         MarqueeText {
             width: parent.width
             centered: true
-            text: root.player ? (Media.title || "Unknown title") : "Nothing playing"
+            text: root.player ? (Media.title || I18n.t("Unknown title")) : I18n.t("Nothing playing")
             color: Theme.text
             font.family: Theme.displayFontFamily
             font.pixelSize: Theme.fontPx((26) * root.uiScale)
@@ -337,7 +337,7 @@ Item {
                             source: Quickshell.iconPath(chip.modelData.desktopEntry || (chip.modelData.identity ?? "").toLowerCase(), "audio-x-generic")
                         }
                         Text {
-                            text: chip.modelData.identity || "Player"
+                            text: chip.modelData.identity || I18n.t("Player")
                             color: chip.current ? Theme.crust : Theme.text
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: Theme.fontPx((13) * root.uiScale)
@@ -474,7 +474,7 @@ Item {
             visible: !Lyrics.synced && Lyrics.plain === ""
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
-            text: Lyrics.loading ? "Looking for lyrics…" : Lyrics.instrumental ? "Instrumental" : root.player ? "No lyrics found" : ""
+            text: Lyrics.loading ? I18n.t("Looking for lyrics…") : Lyrics.instrumental ? I18n.t("Instrumental") : root.player ? I18n.t("No lyrics found") : ""
             color: Theme.tertiaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx((12) * root.uiScale)

@@ -12,11 +12,11 @@ Item {
     property int selectedIndex: 0
     property int confirmationIndex: 0
     readonly property var actions: [
-        { id: "lock", label: "Lock", glyph: "lock" },
-        { id: "suspend", label: "Suspend", glyph: "bedtime" },
-        { id: "logout", label: "Log Out", glyph: "logout" },
-        { id: "reboot", label: "Reboot", glyph: "restart_alt" },
-        { id: "poweroff", label: "Power Off", glyph: "power_settings_new" }
+        { id: "lock", label: I18n.t("Lock"), glyph: "lock" },
+        { id: "suspend", label: I18n.t("Suspend"), glyph: "bedtime" },
+        { id: "logout", label: I18n.t("Log Out"), glyph: "logout" },
+        { id: "reboot", label: I18n.t("Reboot"), glyph: "restart_alt" },
+        { id: "poweroff", label: I18n.t("Power Off"), glyph: "power_settings_new" }
     ]
     enabled: active
     focus: active
@@ -212,7 +212,7 @@ Item {
 
                 Text {
                     width: parent.width
-                    text: root.confirmAction === "reboot" ? "Restart the computer?" : root.confirmAction === "logout" ? "Log out of the session?" : "Power off the computer?"
+                    text: root.confirmAction === "reboot" ? I18n.t("Restart the computer?") : root.confirmAction === "logout" ? I18n.t("Log out of the session?") : I18n.t("Power off the computer?")
                     color: Theme.text
                     font.family: Theme.displayFontFamily
                     font.pixelSize: Theme.fontPx(19)
@@ -234,7 +234,7 @@ Item {
                         border.color: Theme.green
                         Text {
                             anchors.centerIn: parent
-                            text: "Cancel"
+                            text: I18n.t("Cancel")
                             color: Theme.text
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: Theme.fontPx(15)
@@ -256,7 +256,7 @@ Item {
                         border.color: Theme.text
                         Text {
                             anchors.centerIn: parent
-                            text: root.confirmAction === "reboot" ? "Reboot" : root.confirmAction === "logout" ? "Log Out" : "Power Off"
+                            text: root.confirmAction === "reboot" ? I18n.t("Reboot") : root.confirmAction === "logout" ? I18n.t("Log Out") : I18n.t("Power Off")
                             color: Theme.panelBg
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: Theme.fontPx(15)

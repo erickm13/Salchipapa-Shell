@@ -34,70 +34,70 @@ FloatingWindow {
     property var installed: []
 
     readonly property var tools: [
-        { cmd: "foot", name: "foot", what: "Terminal", keys: "Super Return" },
-        { cmd: "yazi", name: "yazi", what: "Files in the terminal", keys: "Super E" },
-        { cmd: "thunar", name: "Thunar", what: "Files (graphical)", keys: "Super Alt E" },
-        { cmd: "firefox", name: "Firefox", what: "Browser", keys: "Super B" },
-        { cmd: "btop", name: "btop", what: "Processes and resources", keys: "Ctrl Shift Esc" },
-        { cmd: "herdr", name: "herdr", what: "Terminal multiplexer", keys: "Super Shift Return" },
-        { cmd: "nvim", name: "Neovim", what: "Editor", keys: "" },
-        { cmd: "lazygit", name: "lazygit", what: "Git in the terminal", keys: "" },
-        { cmd: "code", name: "VS Code", what: "Editor", keys: "Super C" },
-        { cmd: "spotify", name: "Spotify", what: "Music", keys: "Super M" },
-        { cmd: "vesktop", name: "Vesktop", what: "Discord", keys: "Super D" }
+        { cmd: "foot", name: "foot", what: I18n.t("Terminal"), keys: "Super Return" },
+        { cmd: "yazi", name: "yazi", what: I18n.t("Files in the terminal"), keys: "Super E" },
+        { cmd: "thunar", name: "Thunar", what: I18n.t("Files (graphical)"), keys: "Super Alt E" },
+        { cmd: "firefox", name: "Firefox", what: I18n.t("Browser"), keys: "Super B" },
+        { cmd: "btop", name: "btop", what: I18n.t("Processes and resources"), keys: "Ctrl Shift Esc" },
+        { cmd: "herdr", name: "herdr", what: I18n.t("Terminal multiplexer"), keys: "Super Shift Return" },
+        { cmd: "nvim", name: "Neovim", what: I18n.t("Editor"), keys: "" },
+        { cmd: "lazygit", name: "lazygit", what: I18n.t("Git in the terminal"), keys: "" },
+        { cmd: "code", name: "VS Code", what: I18n.t("Editor"), keys: "Super C" },
+        { cmd: "spotify", name: "Spotify", what: I18n.t("Music"), keys: "Super M" },
+        { cmd: "vesktop", name: "Vesktop", what: I18n.t("Discord"), keys: "Super D" }
     ]
 
     readonly property var pages: [
         {
-            icon: "waving_hand", title: "Welcome to Salchipapa Shell",
-            body: "A Hyprland desktop built around the Dynamic Island, the pill at the top of the screen. This guide shows you its parts in a minute. Use ← → or the buttons; \"Try it\" opens each part for real.",
-            hints: [{ k: "← →", t: "navigate" }, { k: "Esc", t: "close the guide" }], action: ""
+            icon: "waving_hand", title: I18n.t("Welcome to Salchipapa Shell"),
+            body: I18n.t("A Hyprland desktop built around the Dynamic Island, the pill at the top of the screen. This guide shows you its parts in a minute. Use ← → or the buttons; \"Try it\" opens each part for real."),
+            hints: [{ k: "← →", t: I18n.t("navigate") }, { k: "Esc", t: I18n.t("close the guide") }], action: ""
         },
         {
-            icon: "pill", title: "The Dynamic Island",
-            body: "Hover it to expand it: workspaces, clock, the active window, music, network, battery and volume. It also peeks on its own when a song changes, the volume moves or a notification arrives. Everything else in this guide opens inside it.",
-            hints: [{ k: "Super 1-0", t: "go to a workspace" }, { k: "Super Q", t: "close a window" }], action: ""
+            icon: "pill", title: I18n.t("The Dynamic Island"),
+            body: I18n.t("Hover it to expand it: workspaces, clock, the active window, music, network, battery and volume. It also peeks on its own when a song changes, the volume moves or a notification arrives. Everything else in this guide opens inside it."),
+            hints: [{ k: "Super 1-0", t: I18n.t("go to a workspace") }, { k: "Super Q", t: I18n.t("close a window") }], action: ""
         },
         {
-            icon: "search", title: "Launcher",
-            body: "Apps, commands, files and web searches from one box. Type to filter, Enter to open.",
-            hints: [{ k: "Super Space", t: "open" }], action: "launcher"
+            icon: "search", title: I18n.t("Launcher"),
+            body: I18n.t("Apps, commands, files and web searches from one box. Type to filter, Enter to open."),
+            hints: [{ k: "Super Space", t: I18n.t("open") }], action: "launcher"
         },
         {
-            icon: "toggle_on", title: "Control center",
-            body: "Wi-Fi, Bluetooth, sound, displays, night light, power profiles and screen recording, plus your notifications.",
-            hints: [{ k: "Super N", t: "open" }, { k: "Ctrl Alt C", t: "clear notifications" }], action: "control"
+            icon: "toggle_on", title: I18n.t("Control center"),
+            body: I18n.t("Wi-Fi, Bluetooth, sound, displays, night light, power profiles and screen recording, plus your notifications."),
+            hints: [{ k: "Super N", t: I18n.t("open") }, { k: "Ctrl Alt C", t: I18n.t("clear notifications") }], action: "control"
         },
         {
-            icon: "music_note", title: "Music",
-            body: "What is playing in any player (Spotify, the browser…), with synced lyrics and a visualizer. The media keys work everywhere, and the island shows the song for a moment when it changes.",
-            hints: [{ k: "Super A", t: "music panel" }, { k: "Ctrl Super Space", t: "play / pause" }, { k: "Ctrl Super = -", t: "next / previous" }],
+            icon: "music_note", title: I18n.t("Music"),
+            body: I18n.t("What is playing in any player (Spotify, the browser…), with synced lyrics and a visualizer. The media keys work everywhere, and the island shows the song for a moment when it changes."),
+            hints: [{ k: "Super A", t: I18n.t("music panel") }, { k: "Ctrl Super Space", t: I18n.t("play / pause") }, { k: "Ctrl Super = -", t: I18n.t("next / previous") }],
             action: "music"
         },
         {
-            icon: "palette", title: "Themes",
-            body: "Switch the colors of the whole desktop: the shell, borders, GTK and Qt apps, folder icons, terminals and editors, most of them live. Each wallpaper can bring its own theme.",
-            hints: [{ k: "Super T", t: "themes" }], action: "themes"
+            icon: "palette", title: I18n.t("Themes"),
+            body: I18n.t("Switch the colors of the whole desktop: the shell, borders, GTK and Qt apps, folder icons, terminals and editors, most of them live. Each wallpaper can bring its own theme."),
+            hints: [{ k: "Super T", t: I18n.t("themes") }], action: "themes"
         },
         {
-            icon: "wallpaper", title: "Adding wallpapers",
-            body: "Put your images in ~/Pictures/Wallpapers/<theme>/, for example ~/Pictures/Wallpapers/gruvbox/. The folder decides which theme the wallpaper brings when you pick it. Open the picker with Super+W; ↑ ↓ change the theme of the selected one and move the file for you. wallhaven.cc is a good place to find them. Animated ones come from Wallpaper Engine if linux-wallpaperengine is installed.",
-            hints: [{ k: "Super W", t: "wallpapers" }], action: "wallpaper"
+            icon: "wallpaper", title: I18n.t("Adding wallpapers"),
+            body: I18n.t("Put your images in ~/Pictures/Wallpapers/<theme>/, for example ~/Pictures/Wallpapers/gruvbox/. The folder decides which theme the wallpaper brings when you pick it. Open the picker with Super+W; ↑ ↓ change the theme of the selected one and move the file for you. wallhaven.cc is a good place to find them. Animated ones come from Wallpaper Engine if linux-wallpaperengine is installed."),
+            hints: [{ k: "Super W", t: I18n.t("wallpapers") }], action: "wallpaper"
         },
         {
-            icon: "bolt", title: "Everyday tools",
-            body: "Clipboard history, an emoji picker, screenshots (hover a window or drag a region), screen recording and a performance monitor. The power menu lives in the island too.",
-            hints: [{ k: "Super V", t: "clipboard" }, { k: "Super .", t: "emoji" }, { k: "Super Shift S", t: "screenshot" }, { k: "Super Shift Esc", t: "performance" }],
+            icon: "bolt", title: I18n.t("Everyday tools"),
+            body: I18n.t("Clipboard history, an emoji picker, screenshots (hover a window or drag a region), screen recording and a performance monitor. The power menu lives in the island too."),
+            hints: [{ k: "Super V", t: I18n.t("clipboard") }, { k: "Super .", t: I18n.t("emoji") }, { k: "Super Shift S", t: I18n.t("screenshot") }, { k: "Super Shift Esc", t: I18n.t("performance") }],
             action: "clipboard"
         },
         {
-            icon: "apps", title: "Your tools", body: "", tools: true,
-            hints: [{ k: "Super /", t: "every shortcut, searchable" }], action: "binds"
+            icon: "apps", title: I18n.t("Your tools"), body: "", tools: true,
+            hints: [{ k: "Super /", t: I18n.t("every shortcut, searchable") }], action: "binds"
         },
         {
-            icon: "settings", title: "Make it yours",
-            body: "Settings has everything else: appearance, the island, displays, the lock screen, login and boot themes, and which shortcuts the glossary shows. That's it, enjoy!",
-            hints: [{ k: "Super I", t: "settings" }, { k: "Super Backspace", t: "lock" }], action: "settings"
+            icon: "settings", title: I18n.t("Make it yours"),
+            body: I18n.t("Settings has everything else: appearance, the island, displays, the lock screen, login and boot themes, and which shortcuts the glossary shows. That's it, enjoy!"),
+            hints: [{ k: "Super I", t: I18n.t("settings") }, { k: "Super Backspace", t: I18n.t("lock") }], action: "settings"
         }
     ]
     readonly property var current: pages[page]
@@ -352,17 +352,17 @@ FloatingWindow {
 
                     Btn {
                         visible: win.page > 0
-                        label: "Back"
+                        label: I18n.t("Back")
                         onClicked: win.back()
                     }
                     Btn {
                         visible: win.current.action !== ""
-                        label: "Try it"
+                        label: I18n.t("Try it")
                         onClicked: win.tryIt()
                     }
                     Btn {
                         primary: true
-                        label: win.page < win.pages.length - 1 ? "Next" : "Finish"
+                        label: win.page < win.pages.length - 1 ? I18n.t("Next") : I18n.t("Finish")
                         onClicked: win.next()
                     }
                 }

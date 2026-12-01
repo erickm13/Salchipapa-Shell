@@ -134,7 +134,7 @@ Item {
         spacing: 4
         MarqueeText {
             width: parent.width
-            text: card.title || "Nothing playing"
+            text: card.title || I18n.t("Nothing playing")
             font.family: Theme.displayFontFamily
             font.pixelSize: card.compact ? 15 : 20
         }
@@ -210,7 +210,7 @@ Item {
             spacing: 1
             MarqueeText {
                 width: parent.width
-                text: card.title || "Nothing playing"
+                text: card.title || I18n.t("Nothing playing")
                 font.family: Theme.bodyFontFamily
                 font.pixelSize: Theme.fontPx(13)
             }

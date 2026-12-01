@@ -133,8 +133,8 @@ Item {
                     width: grid.cellW
                     height: modelData.size >= 2 ? 90 : 70
                     glyph: modelData.id === "wifi" ? (Net.wifiEnabled ? "wifi" : "wifi_off") : modelData.id === "focus" ? (Quick.dnd ? "do_not_disturb_on" : "do_not_disturb_off") : modelData.id === "bluetooth" ? "bluetooth" : modelData.id === "keys" ? "keyboard" : "sports_esports"
-                    title: modelData.id === "gameMode" ? "Game Mode" : modelData.id === "wifi" ? "Wi-Fi" : modelData.id === "bluetooth" ? "Bluetooth" : modelData.id === "keys" ? "Show keys" : "Focus"
-                    subtitle: modelData.id === "wifi" ? (Net.type === "wifi" ? (Net.connectedSsid || Net.name || "On") : (Net.wifiEnabled ? (Net.type === "ethernet" ? "Ethernet" : "On") : "Off")) : modelData.id === "bluetooth" ? (Bluetooth.enabled ? (Bluetooth.connectedCount > 0 ? Bluetooth.connectedCount + " connected" + (Bluetooth.connectedCount > 1 ? "s" : "") : "On") : "Off") : modelData.id === "focus" ? (Quick.dnd ? "On" : "Off") : modelData.id === "keys" ? (KeyCast.active ? "On" : "Off") : (Quick.gameMode ? "On" : "Off")
+                    title: modelData.id === "gameMode" ? I18n.t("Game Mode") : modelData.id === "wifi" ? I18n.t("Wi-Fi") : modelData.id === "bluetooth" ? I18n.t("Bluetooth") : modelData.id === "keys" ? I18n.t("Show keys") : I18n.t("Focus")
+                    subtitle: modelData.id === "wifi" ? (Net.type === "wifi" ? (Net.connectedSsid || Net.name || I18n.t("On")) : (Net.wifiEnabled ? (Net.type === "ethernet" ? I18n.t("Ethernet") : I18n.t("On")) : I18n.t("Off"))) : modelData.id === "bluetooth" ? (Bluetooth.enabled ? (Bluetooth.connectedCount > 0 ? Bluetooth.connectedCount + I18n.t(" connected") + (Bluetooth.connectedCount > 1 ? "s" : "") : I18n.t("On")) : I18n.t("Off")) : modelData.id === "focus" ? (Quick.dnd ? I18n.t("On") : I18n.t("Off")) : modelData.id === "keys" ? (KeyCast.active ? I18n.t("On") : I18n.t("Off")) : (Quick.gameMode ? I18n.t("On") : I18n.t("Off"))
                     accent: modelData.id === "focus" ? Theme.peach : modelData.id === "bluetooth" ? Theme.blue : modelData.id === "gameMode" ? Theme.yellow : modelData.id === "keys" ? Theme.red : Theme.green
                     on: modelData.id === "wifi" ? Net.wifiEnabled : modelData.id === "bluetooth" ? Bluetooth.enabled : modelData.id === "focus" ? Quick.dnd : modelData.id === "keys" ? KeyCast.active : Quick.gameMode
                     splitAction: modelData.id === "wifi" || modelData.id === "bluetooth"
@@ -167,7 +167,7 @@ Item {
             anchors.leftMargin: 14
             anchors.top: parent.top
             anchors.topMargin: 10
-            text: "Power mode"
+            text: I18n.t("Power mode")
             color: Theme.secondaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx((11) * root.uiScale)
@@ -185,9 +185,9 @@ Item {
 
             Repeater {
                 model: [
-                    { id: "turbo", title: "Turbo", icon: "rocket_launch", accent: Theme.peach },
-                    { id: "balanced", title: "Performance", icon: "speed", accent: Theme.green },
-                    { id: "silent", title: "Silent", icon: "volume_off", accent: Theme.blue }
+                    { id: "turbo", title: I18n.t("Turbo"), icon: "rocket_launch", accent: Theme.peach },
+                    { id: "balanced", title: I18n.t("Performance"), icon: "speed", accent: Theme.green },
+                    { id: "silent", title: I18n.t("Silent"), icon: "volume_off", accent: Theme.blue }
                 ]
 
                 delegate: Rectangle {
@@ -240,7 +240,7 @@ Item {
         anchors.right: parent.right
         visible: root.hasControl("sound")
         rowSize: root.controlSize("sound")
-        label: "Sound"
+        label: I18n.t("Sound")
         sliderGlyph: Audio.muted ? "volume_off" : "volume_up"
         sliderValue: Math.min(1, Audio.volume)
         onSliderMoved: v => Audio.setVolume(v)
@@ -255,7 +255,7 @@ Item {
         anchors.right: parent.right
         visible: root.hasControl("display")
         rowSize: root.controlSize("display")
-        label: "Display"
+        label: I18n.t("Display")
         sliderGlyph: "brightness_6"
         sliderAccent: Theme.peach
         sliderValue: Brightness.value
@@ -292,7 +292,7 @@ Item {
             anchors.left: parent.left
             anchors.topMargin: 12
             anchors.leftMargin: 16
-            text: "Notifications"
+            text: I18n.t("Notifications")
             color: Theme.secondaryText
             font.pixelSize: Theme.fontPx((11) * root.uiScale)
             font.bold: true
@@ -302,7 +302,7 @@ Item {
             anchors.verticalCenter: notifTitle.verticalCenter
             anchors.right: parent.right
             anchors.rightMargin: 16
-            text: "Clear"
+            text: I18n.t("Clear")
             color: clearMouse.containsMouse ? "#ffffff" : Theme.overlay1
             font.pixelSize: Theme.fontPx((11) * root.uiScale)
             visible: Notifs.activeCount > 0
@@ -336,7 +336,7 @@ Item {
             Text {
                 font.family: Theme.bodyFontFamily
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "You're all caught up"
+                text: I18n.t("You're all caught up")
                 color: Theme.tertiaryText
                 font.pixelSize: Theme.fontPx((12) * root.uiScale)
             }
@@ -400,7 +400,7 @@ Item {
                     Text {
                         font.family: Theme.bodyFontFamily
                         width: parent.width
-                        text: nItem.modelData.appName || "Notification"
+                        text: nItem.modelData.appName || I18n.t("Notification")
                         color: Theme.mauve
                         font.pixelSize: Theme.fontPx((11) * root.uiScale)
                         font.bold: true

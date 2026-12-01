@@ -87,7 +87,7 @@ Item {
             anchors.left: backBtn.visible ? backBtn.right : parent.left
             anchors.leftMargin: backBtn.visible ? Math.round((10) * root.k) : Math.round((4) * root.k)
             anchors.verticalCenter: parent.verticalCenter
-            text: "Bluetooth"
+            text: I18n.t("Bluetooth")
             color: Theme.text
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(Math.round((18) * root.k))
@@ -133,7 +133,7 @@ Item {
         anchors.topMargin: Math.round((14) * root.k)
         anchors.left: parent.left
         anchors.leftMargin: Math.round((4) * root.k)
-        text: "My devices"
+        text: I18n.t("My devices")
         color: Theme.secondaryText
         font.family: Theme.bodyFontFamily
         font.pixelSize: Theme.fontPx(Math.round((12) * root.k))
@@ -168,7 +168,7 @@ Item {
             Text {
                 anchors.centerIn: parent
                 visible: savedList.count === 0
-                text: "No paired devices"
+                text: I18n.t("No paired devices")
                 color: Theme.tertiaryText
                 font.family: Theme.bodyFontFamily
                 font.pixelSize: Theme.fontPx(Math.round((12) * root.k))
@@ -183,7 +183,7 @@ Item {
         anchors.topMargin: Math.round((14) * root.k)
         anchors.left: parent.left
         anchors.leftMargin: Math.round((4) * root.k)
-        text: "Nearby"
+        text: I18n.t("Nearby")
         color: Theme.secondaryText
         font.family: Theme.bodyFontFamily
         font.pixelSize: Theme.fontPx(Math.round((12) * root.k))
@@ -203,7 +203,7 @@ Item {
             color: root.adapter?.discovering ? Theme.green : Theme.overlay1
         }
         Text {
-            text: root.adapter?.discovering ? "Scanning…" : "Scan"
+            text: root.adapter?.discovering ? I18n.t("Scanning…") : I18n.t("Scan")
             color: scanMouse.containsMouse ? Theme.text : Theme.tertiaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(Math.round((12) * root.k))
@@ -325,7 +325,7 @@ Item {
             spacing: 2
             Text {
                 width: parent.width
-                text: row.device?.name || row.device?.deviceName || "Bluetooth device"
+                text: row.device?.name || row.device?.deviceName || I18n.t("Bluetooth device")
                 color: Theme.text
                 font.family: Theme.bodyFontFamily
                 font.pixelSize: Theme.fontPx(Math.round((13) * root.k))
@@ -333,7 +333,7 @@ Item {
             }
             Text {
                 width: parent.width
-                text: row.device?.pairing ? "Pairing…"
+                text: row.device?.pairing ? I18n.t("Pairing…")
                     : row.device?.state === BluetoothDeviceState.Connecting ? "Connecting…"
                     : row.device?.state === BluetoothDeviceState.Disconnecting ? "Disconnecting…"
                     : (row.device?.connected ? "Connected" : (row.saved ? "Not connected" : "Available"))
@@ -358,7 +358,7 @@ Item {
                 id: actionText
                 anchors.centerIn: parent
                 visible: !row.busy
-                text: row.device?.connected ? "Disconnect" : (row.saved ? "Connect" : "Pair")
+                text: row.device?.connected ? I18n.t("Disconnect") : (row.saved ? I18n.t("Connect") : I18n.t("Pair"))
                 color: Theme.text
                 font.family: Theme.bodyFontFamily
                 font.pixelSize: Theme.fontPx(Math.round((12) * root.k))

@@ -85,7 +85,7 @@ Item {
             Text {
                 font.family: Theme.bodyFontFamily
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Display"
+                text: I18n.t("Display")
                 color: "#ffffff"
                 font.pixelSize: Theme.fontPx(15)
                 font.bold: true
@@ -143,7 +143,7 @@ Item {
                     }
                     Text {
                         font.family: Theme.bodyFontFamily
-                        text: mon.modelData.width + "×" + mon.modelData.height + " · " + Math.round(mon.rr) + " Hz · " + mon.modelData.scale + "×"
+                        text: mon.modelData.width + "×" + mon.modelData.height + " · " + Math.round(mon.rr) + I18n.t(" Hz · ") + mon.modelData.scale + "×"
                         color: Theme.secondaryText
                         font.pixelSize: Theme.fontPx(11)
                     }
@@ -239,7 +239,7 @@ Item {
                         anchors.left: parent.left
                         anchors.leftMargin: 6
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Resolution"
+                        text: I18n.t("Resolution")
                         color: Theme.secondaryText
                         font.pixelSize: Theme.fontPx(12)
                     }
@@ -248,7 +248,7 @@ Item {
                         anchors.right: resChevron.left
                         anchors.rightMargin: 6
                         anchors.verticalCenter: parent.verticalCenter
-                        text: mon.modelData.width + "×" + mon.modelData.height + " @ " + Math.round(mon.rr) + " Hz"
+                        text: mon.modelData.width + "×" + mon.modelData.height + " @ " + Math.round(mon.rr) + I18n.t(" Hz")
                         color: "#ffffff"
                         font.pixelSize: Theme.fontPx(12)
                         font.bold: true
@@ -312,14 +312,14 @@ Item {
                 spacing: 1
                 Text {
                     font.family: Theme.bodyFontFamily
-                    text: "Night Light"
+                    text: I18n.t("Night Light")
                     color: "#ffffff"
                     font.pixelSize: Theme.fontPx(12)
                     font.bold: true
                 }
                 Text {
                     font.family: Theme.bodyFontFamily
-                    text: Quick.nightLight ? "On" : "Off"
+                    text: Quick.nightLight ? I18n.t("On") : I18n.t("Off")
                     color: Theme.secondaryText
                     font.pixelSize: Theme.fontPx(11)
                 }

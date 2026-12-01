@@ -56,7 +56,7 @@ Item {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Authentication required"
+                text: I18n.t("Authentication required")
                 color: Theme.text
                 font.family: Theme.displayFontFamily
                 font.pixelSize: 16
@@ -81,7 +81,7 @@ Item {
                 Text {
                     width: parent.width
                     height: 30
-                    text: root.flow?.message ?? "An application needs administrator permission."
+                    text: root.flow?.message ?? I18n.t("An application needs administrator permission.")
                     color: Theme.text
                     font.family: Theme.bodyFontFamily
                     font.pixelSize: 12
@@ -105,7 +105,7 @@ Item {
 
         Text {
             width: parent.width
-            text: root.flow?.inputPrompt || "Password"
+            text: root.flow?.inputPrompt || I18n.t("Password")
             color: Theme.secondaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: 10
@@ -155,7 +155,7 @@ Item {
             Text {
                 anchors.left: passwordInput.left
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Enter your password"
+                text: I18n.t("Enter your password")
                 color: Theme.text
                 font.family: Theme.bodyFontFamily
                 font.pixelSize: 12
@@ -187,7 +187,7 @@ Item {
 
                 Text {
                     anchors.centerIn: parent
-                    text: "Cancel"
+                    text: I18n.t("Cancel")
                     color: Theme.text
                     font.family: Theme.bodyFontFamily
                     font.pixelSize: 11
@@ -208,7 +208,7 @@ Item {
 
                 Text {
                     anchors.centerIn: parent
-                    text: "Authenticate"
+                    text: I18n.t("Authenticate")
                     color: Theme.panelBg
                     font.family: Theme.bodyFontFamily
                     font.pixelSize: 11

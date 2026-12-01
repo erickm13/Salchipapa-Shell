@@ -128,7 +128,7 @@ Item {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Search emoji (English or Spanish)…"
+                text: I18n.t("Search emoji (English or Spanish)…")
                 color: Theme.tertiaryText
                 font: parent.font
                 visible: parent.text.length === 0
@@ -251,7 +251,7 @@ Item {
         Text {
             anchors.centerIn: parent
             visible: root.results.length === 0
-            text: root.all.length === 0 ? "Loading…" : root.query !== "" ? "No matching emoji" : "No recent emoji yet"
+            text: root.all.length === 0 ? I18n.t("Loading…") : root.query !== "" ? I18n.t("No matching emoji") : I18n.t("No recent emoji yet")
             color: Theme.tertiaryText
             font.family: Theme.bodyFontFamily
             font.pixelSize: Theme.fontPx(12)
@@ -282,7 +282,7 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: 14
             anchors.verticalCenter: parent.verticalCenter
-            hints: [{ k: "Tab", t: "category" }, { k: "Enter", t: "pick" }]
+            hints: [{ k: "Tab", t: I18n.t("category") }, { k: "Enter", t: I18n.t("pick") }]
         }
     }
 }

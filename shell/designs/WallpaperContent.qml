@@ -237,7 +237,7 @@ Item {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: (root.animatedTab ? "Search animated wallpapers…" : "Search wallpapers…") + "  (↑/↓: change its theme)"
+                text: (root.animatedTab ? I18n.t("Search animated wallpapers…") : I18n.t("Search wallpapers…")) + I18n.t("  (↑/↓: change its theme)")
                 color: Theme.tertiaryText
                 font: parent.font
                 visible: parent.text.length === 0
@@ -282,7 +282,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
-                        text: "Remove"
+                        text: I18n.t("Remove")
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: Theme.fontPx(15)
                         color: stopMouse.containsMouse ? Theme.islandBg : Theme.secondaryText
@@ -309,7 +309,7 @@ Item {
                     anchors.centerIn: parent
                     spacing: 2
                     Repeater {
-                        model: [{ label: "Static", icon: "image", animated: false }, { label: "Animated", icon: "animated_images", animated: true }]
+                        model: [{ label: I18n.t("Static"), icon: "image", animated: false }, { label: I18n.t("Animated"), icon: "animated_images", animated: true }]
                         delegate: Rectangle {
                             id: tab
                             required property var modelData
@@ -387,7 +387,7 @@ Item {
                 }
                 Text {
                     font.family: Theme.bodyFontFamily
-                    text: "Colors"
+                    text: I18n.t("Colors")
                     color: root.applyColors ? Theme.islandBg : Theme.secondaryText
                     font.pixelSize: Theme.fontPx(15)
                     font.bold: root.applyColors
@@ -578,6 +578,6 @@ Item {
         anchors.bottom: parent.bottom
         anchors.margins: 12
         size: 13
-        hints: root.animatedAvailable ? [{ k: "← →", t: "browse" }, { k: "↑ ↓", t: "theme" }, { k: "Tab", t: "static / animated" }, { k: "Enter", t: "apply" }] : [{ k: "← →", t: "browse" }, { k: "↑ ↓", t: "theme" }, { k: "Enter", t: "apply" }]
+        hints: root.animatedAvailable ? [{ k: "← →", t: I18n.t("browse") }, { k: "↑ ↓", t: I18n.t("theme") }, { k: "Tab", t: I18n.t("static / animated") }, { k: "Enter", t: I18n.t("apply") }] : [{ k: "← →", t: I18n.t("browse") }, { k: "↑ ↓", t: I18n.t("theme") }, { k: "Enter", t: I18n.t("apply") }]
     }
 }
