@@ -84,7 +84,7 @@ Singleton {
         sessionLock.locked = true;
         Qt.callLater(() => {
             if (!pam.start())
-                errorText = "No se pudo iniciar la autenticación";
+                errorText = "Could not start authentication";
         });
     }
 
@@ -169,7 +169,7 @@ Singleton {
                 passwordText = "";
                 sessionLock.locked = false;
             } else {
-                errorText = result === PamResult.MaxTries ? "Se alcanzó el límite de intentos. Inténtalo de nuevo." : "Contraseña incorrecta. Inténtalo de nuevo.";
+                errorText = result === PamResult.MaxTries ? "Too many attempts. Try again." : "Wrong password. Try again.";
                 passwordText = "";
                 active = false;
                 retryAuth.restart();
@@ -188,7 +188,7 @@ Singleton {
         onTriggered: {
             if (sessionLock.locked) {
                 if (!pam.start())
-                    root.errorText = "No se pudo reiniciar la autenticación";
+                    root.errorText = "Could not restart authentication";
             }
         }
     }

@@ -237,7 +237,7 @@ Item {
                             spacing: 1
                             Text {
                                 width: parent.width
-                                text: Net.type === "wifi" ? (Net.connectedSsid || Net.name || "Wi-Fi") : Net.type === "ethernet" ? "Ethernet" : "Sin conexión"
+                                text: Net.type === "wifi" ? (Net.connectedSsid || Net.name || "Wi-Fi") : Net.type === "ethernet" ? "Ethernet" : "Offline"
                                 color: page.ink
                                 elide: Text.ElideRight
                                 font.family: Theme.displayFontFamily
@@ -246,7 +246,7 @@ Item {
                             }
                             Text {
                                 width: parent.width
-                                text: Net.type === "wifi" ? "Wi-Fi · señal " + Net.wifiSignal + "%" : Net.type === "ethernet" ? "Conectado por cable" : (Net.wifiEnabled ? "Wi-Fi sin red" : "Wi-Fi apagado")
+                                text: Net.type === "wifi" ? "Wi-Fi · signal " + Net.wifiSignal + "%" : Net.type === "ethernet" ? "Wired connection" : (Net.wifiEnabled ? "Wi-Fi, no network" : "Wi-Fi off")
                                 color: page.inkDim
                                 elide: Text.ElideRight
                                 font.family: Theme.bodyFontFamily
@@ -315,7 +315,7 @@ Item {
                                 font.weight: Font.DemiBold
                             }
                             Text {
-                                text: Battery.charging ? "Cargando" : statusCard.lowBattery ? "Batería baja" : "Con batería"
+                                text: Battery.charging ? "Charging" : statusCard.lowBattery ? "Low battery" : "On battery"
                                 color: page.inkDim
                                 font.family: Theme.bodyFontFamily
                                 font.pixelSize: 12
@@ -525,7 +525,7 @@ Item {
                             spacing: 2
                             MarqueeText {
                                 width: parent.width
-                                text: playerCard.media?.title || "Sin título"
+                                text: playerCard.media?.title || "Untitled"
                                 color: page.ink
                                 font.family: Theme.displayFontFamily
                                 font.pixelSize: 18
@@ -643,7 +643,7 @@ Item {
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            text: "Nada sonando"
+                            text: "Nothing playing"
                             color: page.ink
                             font.family: Theme.displayFontFamily
                             font.pixelSize: 17
@@ -651,7 +651,7 @@ Item {
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            text: "Pon algo de música"
+                            text: "Put some music on"
                             color: page.inkDim
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: 13
@@ -685,7 +685,7 @@ Item {
                         model: [
                             { glyph: "memory", label: "CPU", value: Sys.cpu, tint: Theme.blue, note: page.tempC > 0 ? page.tempC + "°C" : "", hot: page.tempC >= 85 },
                             { glyph: "memory_alt", label: "RAM", value: Sys.mem, tint: Theme.purple, note: "", hot: false },
-                            { glyph: "hard_drive", label: "Disco", value: page.diskPct / 100, tint: Theme.aqua, note: "", hot: false }
+                            { glyph: "hard_drive", label: "Disk", value: page.diskPct / 100, tint: Theme.aqua, note: "", hot: false }
                         ]
                         delegate: Item {
                             id: gauge
@@ -794,7 +794,7 @@ Item {
                     id: notifHeader
                     x: 18
                     y: 16
-                    text: Notifs.activeCount === 0 ? "Sin notificaciones" : Notifs.activeCount === 1 ? "1 notificación" : Notifs.activeCount + " notificaciones"
+                    text: Notifs.activeCount === 0 ? "No notifications" : Notifs.activeCount === 1 ? "1 notification" : Notifs.activeCount + " notifications"
                     color: page.inkDim
                     font.family: "monospace"
                     font.pixelSize: 13
@@ -830,7 +830,7 @@ Item {
                             spacing: 2
                             Text {
                                 width: parent.width
-                                text: modelData.appName || "Notificación"
+                                text: modelData.appName || "Notification"
                                 color: page.ink
                                 elide: Text.ElideRight
                                 font.family: Theme.bodyFontFamily
@@ -840,7 +840,7 @@ Item {
                             // El texto del aviso solo si se permite (Ajustes > Lock Screen)
                             Text {
                                 width: parent.width
-                                text: Config.lockNotificationContent ? (modelData.summary || "") : "Contenido oculto"
+                                text: Config.lockNotificationContent ? (modelData.summary || "") : "Content hidden"
                                 color: page.inkDim
                                 elide: Text.ElideRight
                                 textFormat: Text.PlainText
@@ -865,7 +865,7 @@ Item {
                     }
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: "Todo al día"
+                        text: "All caught up"
                         color: page.inkDim
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: 15
@@ -923,7 +923,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
-                        text: Notifs.activeCount === 1 ? "1 notificación" : Notifs.activeCount + " notificaciones"
+                        text: Notifs.activeCount === 1 ? "1 notification" : Notifs.activeCount + " notifications"
                         color: "#e8f1f0"
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: 14
@@ -963,9 +963,9 @@ Item {
 
                 Repeater {
                     model: [
-                        { label: "Suspender", action: "suspend", glyph: "bedtime" },
-                        { label: "Reiniciar", action: "reboot", glyph: "restart_alt" },
-                        { label: "Apagar", action: "poweroff", glyph: "power_settings_new" }
+                        { label: "Suspend", action: "suspend", glyph: "bedtime" },
+                        { label: "Reboot", action: "reboot", glyph: "restart_alt" },
+                        { label: "Power Off", action: "poweroff", glyph: "power_settings_new" }
                     ]
 
                     Rectangle {
@@ -1175,7 +1175,7 @@ Item {
                     Text {
                         anchors.centerIn: parent
                         visible: passwordInput.text.length === 0
-                        text: page.preview ? "Vista previa" : "Escribe tu contraseña"
+                        text: page.preview ? "Preview" : "Enter your password"
                         color: "#d9e4e2"
                         opacity: 0.75
                         font.family: Theme.bodyFontFamily
@@ -1247,7 +1247,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
-                        text: "Bloq Mayús activado"
+                        text: "Caps Lock is on"
                         color: Theme.yellow
                         font.family: Theme.bodyFontFamily
                         font.pixelSize: 13
@@ -1294,7 +1294,7 @@ Item {
 
                 Text {
                     width: parent.width
-                    text: page.lock.powerAction === "reboot" ? "¿Reiniciar el equipo?" : "¿Apagar el equipo?"
+                    text: page.lock.powerAction === "reboot" ? "Restart the computer?" : "Power off the computer?"
                     color: page.ink
                     font.family: Theme.displayFontFamily
                     font.pixelSize: 19
@@ -1303,7 +1303,7 @@ Item {
                 }
                 Text {
                     width: parent.width
-                    text: "La sesión actual se cerrará."
+                    text: "Your current session will be closed."
                     color: page.inkDim
                     font.family: Theme.bodyFontFamily
                     font.pixelSize: 13
@@ -1319,7 +1319,7 @@ Item {
                         color: "#342b29"
                         Text {
                             anchors.centerIn: parent
-                            text: "Cancelar"
+                            text: "Cancel"
                             color: "#e2e9e7"
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: 13
@@ -1333,7 +1333,7 @@ Item {
                         color: Theme.red
                         Text {
                             anchors.centerIn: parent
-                            text: page.lock.powerAction === "reboot" ? "Reiniciar" : "Apagar"
+                            text: page.lock.powerAction === "reboot" ? "Reboot" : "Power Off"
                             color: "#160908"
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: 13

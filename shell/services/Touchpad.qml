@@ -45,7 +45,7 @@ Item {
     GlobalShortcut {
         appid: "salchipapa"
         name: "touchpad"
-        description: "Activar/desactivar el touchpad"
+        description: "Toggle the touchpad"
         onPressed: {
             root.toggle();
             notifyProc.exec(["notify-send", "-i", "input-touchpad-symbolic", "-t", "2000", "Touchpad", Config.touchpadEnabled ? "Activado" : "Desactivado"]);

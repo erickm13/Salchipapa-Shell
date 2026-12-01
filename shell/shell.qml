@@ -119,4 +119,10 @@ ShellRoot {
         active: Overlay.settings
         Settings {}
     }
+
+    // Bienvenida y guía: la primera vez tras instalar (Overlay.welcome)
+    LazyLoader {
+        active: Overlay.welcome
+        Welcome {}
+    }
 }

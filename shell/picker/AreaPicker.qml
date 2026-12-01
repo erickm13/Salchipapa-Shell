@@ -73,7 +73,7 @@ Scope {
     GlobalShortcut {
         appid: "salchipapa"
         name: "screenshot"
-        description: "Captura de región con freeze"
+        description: "Frozen-screen screenshot (window or region)"
         onPressed: root.active = true
     }
 

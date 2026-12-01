@@ -165,7 +165,7 @@ Singleton {
     GlobalShortcut {
         appid: "salchipapa"
         name: "keys"
-        description: "Mostrar/ocultar las teclas pulsadas en la isla"
+        description: "Show/hide pressed keys in the island"
         onPressed: root.toggle()
     }
 }

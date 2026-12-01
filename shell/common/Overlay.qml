@@ -46,6 +46,43 @@ Singleton {
         mode = "";
     }
 
+    // Bienvenida y guía (designs/Welcome.qml): sale si install.sh dejó la marca y, al terminarla o
+    // cerrarla, se borra la marca para que no vuelva a salir. Reabrir: `qs ipc call salchipapa-welcome open`
+    property bool welcome: false
+    readonly property string welcomeMarker: Quickshell.env("HOME") + "/.local/state/salchipapa-shell/welcome"
+    function finishWelcome(): void {
+        welcome = false;
+        welcomeDone.exec(["rm", "-f", welcomeMarker]);
+    }
+    Process {
+        running: true
+        command: ["test", "-f", root.welcomeMarker]
+        onExited: code => {
+            if (code === 0)
+                root.welcome = true;
+        }
+    }
+    Process {
+        id: welcomeDone
+    }
+    // Página con la que se abre (openAt): la lee Welcome.qml al crearse
+    property int welcomeStart: 0
+    IpcHandler {
+        target: "salchipapa-welcome"
+        function open(): void {
+            root.welcomeStart = 0;
+            root.welcome = true;
+        }
+        function openAt(page: int): void {
+            root.welcome = false;
+            root.welcomeStart = Math.max(0, page);
+            root.welcome = true;
+        }
+        function close(): void {
+            root.welcome = false;
+        }
+    }
+
     // Abrir Ajustes en una sección desde fuera: `qs ipc call salchipapa-settings open <n>`
     // (n = posición en la barra lateral, desde 0) y `… close`
     IpcHandler {
@@ -63,68 +100,68 @@ Singleton {
     GlobalShortcut {
         appid: "salchipapa"
         name: "launcher"
-        description: "Abrir/cerrar el lanzador (dentro de la isla)"
+        description: "Open/close the launcher (in the island)"
         onPressed: root.mode = root.mode === "launcher" ? "" : "launcher"
     }
     GlobalShortcut {
         appid: "salchipapa"
         name: "themes"
-        description: "Abrir/cerrar el selector de temas (dentro de la isla)"
+        description: "Open/close the theme picker (in the island)"
         onPressed: root.mode = root.mode === "themes" ? "" : "themes"
     }
     GlobalShortcut {
         appid: "salchipapa"
         name: "wallpaper"
-        description: "Abrir/cerrar el selector de fondos (dentro de la isla)"
+        description: "Open/close the wallpaper picker (in the island)"
         onPressed: root.mode = root.mode === "wallpaper" ? "" : "wallpaper"
     }
     GlobalShortcut {
         appid: "salchipapa"
         name: "clipboard"
-        description: "Abrir/cerrar el historial del portapapeles (dentro de la isla)"
+        description: "Open/close the clipboard history (in the island)"
         onPressed: root.mode = root.mode === "clipboard" ? "" : "clipboard"
     }
     GlobalShortcut {
         appid: "salchipapa"
         name: "emoji"
-        description: "Abrir/cerrar el selector de emojis (dentro de la isla)"
+        description: "Open/close the emoji picker (in the island)"
         onPressed: root.mode = root.mode === "emoji" ? "" : "emoji"
     }
     GlobalShortcut {
         appid: "salchipapa"
         name: "music"
-        description: "Abrir/cerrar el panel de música (dentro de la isla)"
+        description: "Open/close the music panel (in the island)"
         onPressed: root.mode = root.mode === "music" ? "" : "music"
     }
     GlobalShortcut {
         appid: "salchipapa"
         name: "perf"
-        description: "Abrir/cerrar la página de rendimiento (dentro de la isla)"
+        description: "Open/close the performance page (in the island)"
         onPressed: root.mode = root.mode === "perf" ? "" : "perf"
     }
     GlobalShortcut {
         appid: "salchipapa"
         name: "binds"
-        description: "Abrir/cerrar el glosario de atajos (dentro de la isla)"
+        description: "Open/close the keybind glossary (in the island)"
         onPressed: root.mode = root.mode === "binds" ? "" : "binds"
     }
     GlobalShortcut {
         appid: "salchipapa"
         name: "control"
-        description: "Abrir/cerrar el centro de control (dentro de la isla)"
+        description: "Open/close the control center (in the island)"
         onPressed: root.mode = root.mode === "control" ? "" : "control"
     }
     GlobalShortcut {
         appid: "salchipapa"
         name: "settings"
-        description: "Abrir/cerrar el panel de ajustes"
+        description: "Open/close Settings"
         onPressed: root.toggleSettings()
     }
 
     GlobalShortcut {
         appid: "salchipapa"
         name: "power"
-        description: "Abrir/cerrar el menú de energía dentro de la isla"
+        description: "Open/close the power menu (in the island)"
         onPressed: root.mode = root.mode === "power" ? "" : "power"
     }
 }

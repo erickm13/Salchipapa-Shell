@@ -113,25 +113,25 @@ Singleton {
     GlobalShortcut {
         appid: "salchipapa"
         name: "mediaToggle"
-        description: "Reproducir/pausar"
+        description: "Play/pause"
         onPressed: root.toggle()
     }
     GlobalShortcut {
         appid: "salchipapa"
         name: "mediaNext"
-        description: "Siguiente pista"
+        description: "Next track"
         onPressed: root.next()
     }
     GlobalShortcut {
         appid: "salchipapa"
         name: "mediaPrev"
-        description: "Pista anterior"
+        description: "Previous track"
         onPressed: root.prev()
     }
     GlobalShortcut {
         appid: "salchipapa"
         name: "mediaStop"
-        description: "Detener la reproducción"
+        description: "Stop playback"
         onPressed: root.stop()
     }
 }
