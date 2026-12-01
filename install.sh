@@ -72,20 +72,40 @@ ok() { echo -e "  ${GREEN}✔${RESET} $1"; }
 warn() { echo -e "  ${YELLOW}⚠${RESET} $1"; }
 fail() { echo -e "  ${RED}✖${RESET} $1"; }
 
-# step "descripción" comando...: lo ejecuta con la salida al log y anota si falla
+# step "descripción" comando...: lo ejecuta mostrando su salida (y al log) y anota si falla.
+# SALCHIPAPA_QUIET=1: solo ✔/✖ por paso, la salida va solo al log
 step() {
-    local desc="$1"
+    local desc="$1" rcf rc
     shift
     echo "── $desc" >>"$LOG"
-    # Subshell fuera de un `if`: así `set -e` sí corta el paso en el primer error
-    set +e
-    (
-        set -e
-        "$@"
-    ) >>"$LOG" 2>&1
-    local rc=$?
-    set -e
-    if [ $rc -eq 0 ]; then
+    rcf="$(mktemp)"
+    # Subshell con su propio `set -e`: el paso se corta en el primer error. El código de salida va a un
+    # archivo para que mostrar la salida (tee) no cambie qué cuenta como fallo.
+    # (El paso no puede ir dentro de un && / ||: ahí bash ignora su `set -e` y seguiría tras un error.)
+    if [ "${SALCHIPAPA_QUIET:-0}" = 1 ]; then
+        (
+            set +e
+            (
+                set -e
+                "$@"
+            ) >>"$LOG" 2>&1
+            echo $? >"$rcf"
+        )
+    else
+        # La salida de cada paso, en vivo y en gris debajo de su título (y también en el log)
+        echo -e "  ${CYAN}▸${RESET} $desc"
+        (
+            set +e
+            (
+                set -e
+                "$@"
+            ) 2>&1
+            echo $? >"$rcf"
+        ) | tee -a "$LOG" | sed -u "s/^/    ${DIM}│ /; s/\$/${RESET}/"
+    fi
+    rc="$(cat "$rcf")"
+    rm -f "$rcf"
+    if [ "$rc" -eq 0 ]; then
         ok "$desc"
     else
         fail "$desc ${DIM}(ver log)${RESET}"
