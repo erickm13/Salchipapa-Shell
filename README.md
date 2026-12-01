@@ -19,7 +19,7 @@
   <a href="#installation"><strong>Install »</strong></a>
   <br />
   <br />
-  <a href="#screenshots">Screenshots</a>
+  <a href="#demo">Demo</a>
   &middot;
   <a href="#try-it-without-installing">Try it</a>
   &middot;
@@ -35,7 +35,7 @@
     <li>
       <a href="#about-the-project">About The Project</a>
       <ul>
-        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#demo">Demo</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#built-with">Built With</a></li>
       </ul>
@@ -74,34 +74,9 @@ config plus its own shell written in [Quickshell](https://quickshell.org/). Ever
 It pairs with [Salchipapa.Dots](https://github.com/erickm13/Salchipapa.Dots), my terminal setup
 (fish, foot, Neovim…), which the installer offers at the end.
 
-### Screenshots
+### Demo
 
-<p align="center">
-  <img src="images/desktop.jpg" alt="Desktop">
-</p>
-
-<table>
-  <tr>
-    <td align="center" width="50%"><img src="images/island.jpg" alt="Dynamic Island (hover)"><br><sub><b>Dynamic Island (hover)</b></sub></td>
-    <td align="center" width="50%"><img src="images/control-center.jpg" alt="Control center"><br><sub><b>Control center</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="images/launcher.jpg" alt="Launcher"><br><sub><b>Launcher</b></sub></td>
-    <td align="center" width="50%"><img src="images/music.jpg" alt="Music panel with synced lyrics"><br><sub><b>Music panel with synced lyrics</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="images/settings.jpg" alt="Settings"><br><sub><b>Settings</b></sub></td>
-    <td align="center" width="50%"><img src="images/wallpapers.jpg" alt="Wallpaper picker"><br><sub><b>Wallpaper picker</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="images/themes.jpg" alt="Theme picker"><br><sub><b>Theme picker</b></sub></td>
-    <td align="center" width="50%"><img src="images/performance.jpg" alt="Performance monitor"><br><sub><b>Performance monitor</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="images/keybinds.jpg" alt="Keybind glossary"><br><sub><b>Keybind glossary</b></sub></td>
-    <td align="center" width="50%"><img src="images/terminal.jpg" alt="Terminal with key-cast overlay"><br><sub><b>Terminal with key-cast overlay</b></sub></td>
-  </tr>
-</table>
+https://github.com/user-attachments/assets/7012ec31-7a95-49b5-a3d6-a959b3f950f1
 
 ### Features
 
@@ -341,7 +316,7 @@ Press **`Super + /`** to open the full, searchable list. The main ones:
 - **Wallpapers**: the repo only ships a starter wallpaper with the mascot. Add your own images to
   `~/Pictures/Wallpapers/<theme>/` (for example `~/Pictures/Wallpapers/gruvbox/`); the folder decides
   which theme shows each wallpaper in the picker (`Super + W`). [wallhaven.cc](https://wallhaven.cc)
-  is a good place to find them. The ones in the screenshots are not included.
+  is a good place to find them. The ones in the demo are not included.
 - **Themes**: palettes are in `shell/themes/schemes.json` and per-app files in `shell/themes/<theme>/`.
   See [`shell/themes/README.md`](shell/themes/README.md) to make your own.
 - **Hyprland**: everything is split by topic in `lua/` (see below). Edit and save; Hyprland reloads.
