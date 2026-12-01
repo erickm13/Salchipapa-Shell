@@ -189,20 +189,53 @@ Some panels need the tools the installer brings (`matugen`, `cliphist`, `gpu-scr
 
 ### Installation
 
-Start from a fresh Arch Linux, even a **minimal install with no desktop**: log in on the TTY, make sure
-you are online (`nmtui`, or `iwctl` for Wi-Fi) and run, as your normal user:
+From a fresh Arch Linux to the desktop in five steps. No desktop environment is needed beforehand:
+everything runs from the text console (TTY).
+
+**1. Install Arch Linux.** With [`archinstall`](https://wiki.archlinux.org/title/Archinstall) a
+**minimal** profile is enough. Create a normal user with `sudo` rights, and pick **NetworkManager**
+as the network configuration so you are online after the first boot. A minimal install from the
+[installation guide](https://wiki.archlinux.org/title/Installation_guide) works too.
+
+**2. Log in on the TTY and get online.** Log in as your normal user (not root). With a cable you are
+usually online already; for Wi-Fi use `nmtui` (NetworkManager) or `iwctl` (iwd). Check it with:
+
+```sh
+ping -c 3 archlinux.org
+```
+
+**3. Run the bootstrap**, as your normal user:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/erickm13/Salchipapa-Shell/main/bootstrap.sh | bash
 ```
 
-[`bootstrap.sh`](bootstrap.sh) installs `git`, clones the repo into `~/.local/share/salchipapa-shell`
-(or `$SALCHIPAPA_SHELL_DIR`) and runs the installer, which asks for your password when it needs
-`sudo`. Prefer to read it first? Do the same by hand:
+[`bootstrap.sh`](bootstrap.sh) checks that you are on Arch, online and not root, installs `git`,
+clones the repo into `~/.local/share/salchipapa-shell` (or `$SALCHIPAPA_SHELL_DIR`) and opens the
+installer. It asks for your password when it needs `sudo`.
+
+**4. Pick Install in the menu.** It takes a while: it installs the packages, builds Quickshell from
+the AUR and sets up the system. Each step shows ✔ or ✖, and at the end you get a summary with any
+step that failed (run it again to retry them). Then it offers:
+- **Salchipapa.Dots**, my terminal setup (fish, foot, Neovim, CLI tools). Choose **Foot** as the terminal.
+- **A reboot**.
+
+**5. Reboot and log in.** Log in on SDDM (the Hyprland session is already selected). The first start applies the wallpaper and
+the theme, and a **welcome guide** lets you choose the language, color theme and mascot, then walks
+you through the island.
+
+Prefer to read the script before running it? The bootstrap only does this:
 
 ```sh
 sudo pacman -S --needed git
 git clone https://github.com/erickm13/Salchipapa-Shell ~/.local/share/salchipapa-shell
+~/.local/share/salchipapa-shell/install.sh
+```
+
+To **update** later, run the bootstrap again (it pulls the clone) or open the installer and pick
+**Update**:
+
+```sh
 ~/.local/share/salchipapa-shell/install.sh
 ```
 
@@ -218,8 +251,7 @@ The installer starts with a menu:
 Skip the menu with an argument: `install.sh install`, `update`, `uninstall` or `dots`.
 
 `~/.config/hypr` becomes a symlink to the clone, so **don't move or delete that folder afterwards**.
-After the reboot, SDDM logs you into Hyprland: the first start applies the wallpaper and the theme,
-and a **welcome guide** walks you through the island.
+Reopen the welcome guide any time with `qs ipc --path ~/.config/hypr/shell/shell.qml call salchipapa-welcome open`.
 
 #### What the installer does
 
