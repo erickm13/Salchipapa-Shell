@@ -397,7 +397,7 @@ Created from scratch by **Salchipapa** · [@erickm13](https://github.com/erickm1
 * [Hyprland](https://hyprland.org/) and [Quickshell](https://quickshell.org/)
 * [caelestia](https://github.com/caelestia-dots): inspiration for the curves and motion
 * [qylock](https://github.com/Darkkal44/qylock): SDDM themes
-* [linux-wallpaperengine](https://github.com/Almamu/linux-wallpaperengine): animated wallpapers
+* [linux-wallpaperengine](https://github.com/Almamu/linux-wallpaperengine): optional animated wallpapers (not installed by default)
 * [matugen](https://github.com/InioX/matugen): colors from the wallpaper
 * GRUB themes belong to their authors (see each folder in `grub/themes/`)
 * [Best-README-Template](https://github.com/othneildrew/Best-README-Template) for this README's layout
