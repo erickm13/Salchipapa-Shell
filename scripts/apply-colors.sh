@@ -449,12 +449,30 @@ fi
 
 # ------------------------------------------------------------------ lazygit
 # Colores del tema (lazygit.yml) en el estado; fish los añade a LG_CONFIG_FILE junto al config.yml
-# de los dotfiles. Sin él, lazygit con sus colores. Desde nvim, snacks pone los suyos.
+# de los dotfiles. Los del tema (lazygit.yml) o, si no trae, de la paleta. Desde nvim, snacks pone los suyos.
 if f=$(theme_file lazygit.yml); then
     { echo "# Generado por Salchipapa-Shell (apply-colors.sh) desde $f. No editar a mano."; cat "$f"; } \
         >"$state/lazygit-theme.yml"
 else
-    rm -f "$state/lazygit-theme.yml"
+    # Sin lazygit.yml (salchipapa, matugen/wallpaper): de los roles de la paleta. Nunca se borra: las
+    # shells abiertas (y herdr, que hereda su entorno) ya tienen la ruta en LG_CONFIG_FILE, y si el
+    # archivo falta lazygit se cierra al arrancar ("stat …: no such file or directory").
+    cat >"$state/lazygit-theme.yml" <<EOF
+# Generado por Salchipapa-Shell (apply-colors.sh) desde la paleta. No editar a mano.
+gui:
+  theme:
+    activeBorderColor: ["#$(c primary)", bold]
+    searchingActiveBorderColor: ["#$(c tertiary)", bold]
+    inactiveBorderColor: ["#$(c outlineVariant)"]
+    optionsTextColor: ["#$(c secondary)"]
+    selectedLineBgColor: ["#$(c surfaceContainerHigh)"]
+    cherryPickedCommitFgColor: ["#$(c onTertiary)"]
+    cherryPickedCommitBgColor: ["#$(c tertiary)"]
+    markedBaseCommitFgColor: ["#$(c onPrimary)"]
+    markedBaseCommitBgColor: ["#$(c primary)"]
+    unstagedChangesColor: ["#$(c error)"]
+    defaultFgColor: ["#$(c onSurface)"]
+EOF
 fi
 
 # ------------------------------------------------------------------ herdr
@@ -477,7 +495,30 @@ if [ -n "$herdr_src" ] && [ -f "$herdr_src" ]; then
             echo
             cat "$f"
         else
-            cat "$herdr_src"
+            # Sin herdr.toml (salchipapa, matugen/wallpaper): el tema integrado de los dotfiles con
+            # los colores de la paleta encima. Rojo/verde/amarillo/azul marcan el estado de los
+            # agentes: los de la paleta si los trae (salchipapa) o, si no, los de la terminal.
+            hue() { printf '%s' "${COL[$1]:-$(t "$2")}"; }
+            awk '/^\[/{skip = ($0 ~ /^\[theme\./)} !skip' "$herdr_src"
+            cat <<EOF
+
+[theme.custom]
+accent = "#$(c primary)"
+text = "#$(c onSurface)"
+subtext0 = "#$(c onSurfaceVariant)"
+surface0 = "#$(c surfaceContainer)"
+surface1 = "#$(c surfaceContainerHigh)"
+overlay0 = "#$(c outline)"
+overlay1 = "#$(c outline)"
+panel_bg = "#$(c surfaceContainerLow)"
+teal = "#$(hue teal 6)"
+mauve = "#$(hue purple 5)"
+peach = "#$(hue orange 3)"
+red = "#$(hue red 1)"
+green = "#$(hue green 2)"
+yellow = "#$(hue yellow 3)"
+blue = "#$(hue blue 4)"
+EOF
         fi
     } >"$herdr_cfg.tmp" && mv -f "$herdr_cfg.tmp" "$herdr_cfg"
     if command -v herdr >/dev/null && herdr status server 2>/dev/null | grep -q running; then
