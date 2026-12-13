@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import "../common"
 import "../services"
 
@@ -11,15 +12,25 @@ Item {
     property string confirmAction: ""
     property int selectedIndex: 0
     property int confirmationIndex: 0
+    // Reiniciar en Windows (scripts/reboot-windows.sh): solo si el equipo tiene entrada de Windows en UEFI
+    readonly property string windowsScript: Quickshell.shellDir + "/../scripts/reboot-windows.sh"
+    property bool hasWindows: false
     readonly property var actions: [
         { id: "lock", label: I18n.t("Lock"), glyph: "lock" },
         { id: "suspend", label: I18n.t("Suspend"), glyph: "bedtime" },
         { id: "logout", label: I18n.t("Log Out"), glyph: "logout" },
-        { id: "reboot", label: I18n.t("Reboot"), glyph: "restart_alt" },
+        { id: "reboot", label: I18n.t("Reboot"), glyph: "restart_alt" }
+    ].concat(hasWindows ? [{ id: "windows", label: "Windows", glyph: "desktop_windows" }] : []).concat([
         { id: "poweroff", label: I18n.t("Power Off"), glyph: "power_settings_new" }
-    ]
+    ])
     enabled: active
     focus: active
+
+    Process {
+        running: true
+        command: [root.windowsScript, "--check"]
+        onExited: code => root.hasWindows = code === 0
+    }
 
     onActiveChanged: {
         if (active) {
@@ -55,6 +66,9 @@ Item {
         if (confirmAction === "logout")
             // Detiene la sesión UWSM y devuelve el control al greeter de SDDM.
             Quickshell.execDetached(["/usr/bin/uwsm", "stop"]);
+        else if (confirmAction === "windows")
+            // Pide la clave con el agente polkit de la shell, pone Windows en BootNext y reinicia
+            Quickshell.execDetached([windowsScript]);
         else
             LockScreen.confirmPowerAction();
         Overlay.close();
@@ -69,10 +83,10 @@ Item {
             Overlay.close();
             LockScreen.suspend();
         } else {
-            // Log Out, Reboot y Power Off piden confirmación (cerrar sesión no pasa por systemctl,
-            // así que no se marca en LockScreen.powerAction)
+            // Log Out, Reboot, Windows y Power Off piden confirmación (cerrar sesión y Windows no pasan
+            // por `systemctl <acción>`, así que no se marcan en LockScreen.powerAction)
             confirmAction = action;
-            if (action !== "logout")
+            if (action !== "logout" && action !== "windows")
                 LockScreen.powerAction = action;
             confirmationIndex = 0;
         }
@@ -212,7 +226,7 @@ Item {
 
                 Text {
                     width: parent.width
-                    text: root.confirmAction === "reboot" ? I18n.t("Restart the computer?") : root.confirmAction === "logout" ? I18n.t("Log out of the session?") : I18n.t("Power off the computer?")
+                    text: root.confirmAction === "reboot" ? I18n.t("Restart the computer?") : root.confirmAction === "windows" ? I18n.t("Restart into Windows?") : root.confirmAction === "logout" ? I18n.t("Log out of the session?") : I18n.t("Power off the computer?")
                     color: Theme.text
                     font.family: Theme.displayFontFamily
                     font.pixelSize: Theme.fontPx(19)
@@ -256,7 +270,7 @@ Item {
                         border.color: Theme.text
                         Text {
                             anchors.centerIn: parent
-                            text: root.confirmAction === "reboot" ? I18n.t("Reboot") : root.confirmAction === "logout" ? I18n.t("Log Out") : I18n.t("Power Off")
+                            text: root.confirmAction === "reboot" || root.confirmAction === "windows" ? I18n.t("Reboot") : root.confirmAction === "logout" ? I18n.t("Log Out") : I18n.t("Power Off")
                             color: Theme.panelBg
                             font.family: Theme.bodyFontFamily
                             font.pixelSize: Theme.fontPx(15)

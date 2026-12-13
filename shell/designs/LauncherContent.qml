@@ -161,6 +161,7 @@ Item {
         { id: "suspend", title: I18n.t("Suspend"), glyph: "bedtime", kw: "suspender dormir sleep", run: () => { Overlay.close(); LockScreen.suspend(); } },
         { id: "logout", title: I18n.t("Log Out"), glyph: "logout", kw: "cerrar sesión salir", run: () => { Overlay.powerRequest = "logout"; root.openMode("power"); } },
         { id: "reboot", title: I18n.t("Reboot"), glyph: "restart_alt", kw: "reiniciar restart", run: () => { Overlay.powerRequest = "reboot"; root.openMode("power"); } },
+        { id: "windows", title: I18n.t("Reboot into Windows"), glyph: "desktop_windows", kw: "reiniciar en windows dual boot arranque", run: () => { Overlay.powerRequest = "windows"; root.openMode("power"); } },
         { id: "poweroff", title: I18n.t("Power Off"), glyph: "power_settings_new", kw: "apagar shutdown", run: () => { Overlay.powerRequest = "poweroff"; root.openMode("power"); } },
         { id: "power", title: I18n.t("Power Menu"), glyph: "power_settings_new", kw: "energía menú", run: () => root.openMode("power") },
         { id: "settings", title: I18n.t("Settings"), glyph: "settings", kw: "ajustes configuración preferencias", run: () => { Overlay.close(); if (!Overlay.settings) Overlay.toggleSettings(); } },
