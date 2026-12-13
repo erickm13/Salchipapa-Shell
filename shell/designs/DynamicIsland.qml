@@ -53,7 +53,7 @@ PanelWindow {
         onTriggered: win.windowHeight = win.neededHeight
     }
     WlrLayershell.layer: WlrLayer.Top
-    WlrLayershell.keyboardFocus: (Overlay.mode !== "" || island.showPolkit || island.notifReplying) ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: (Overlay.mode !== "" || island.polkitOwner || island.notifReplying) ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     // -10: Hyprland ya deja 10 px de gaps_out arriba (lua/general.lua)
     exclusiveZone: Math.max(0, Config.barHeight + 4 + Config.topMargin - 10)
 
@@ -96,7 +96,14 @@ PanelWindow {
         property string peek: "" // "", "media", "volume", "notif", "keys"
         onPeekChanged: if (peek !== "keys")
             KeyCast.clearChips()
-        readonly property bool showPolkit: PolicyAuth.active && (Hyprland.focusedMonitor?.name ? Hyprland.focusedMonitor.name === win.screen?.name : Quickshell.screens[0] === win.screen)
+        // El aviso de PolicyKit sale en TODAS las islas. Antes solo salía si el monitor enfocado
+        // tenía isla: con follow_mouse es el del cursor, así que con la isla solo en el principal y
+        // el cursor en otro monitor no aparecía hasta pasar el ratón por encima.
+        // El teclado lo toma una sola isla: con una por pantalla, la de la ventana activa (donde
+        // escribiste pkexec); con una sola isla, esa. El texto se comparte vía PolicyAuth.responseText.
+        readonly property bool showPolkit: PolicyAuth.active
+        readonly property string polkitScreen: Hyprland.activeToplevel?.monitor?.name || Hyprland.focusedMonitor?.name || (Quickshell.screens[0]?.name ?? "")
+        readonly property bool polkitOwner: showPolkit && (!Config.islandAllScreens || Quickshell.screens.length === 1 || polkitScreen === win.screen?.name)
         readonly property string focusedApp: {
             const appId = ToplevelManager.activeToplevel?.appId || Hyprland.activeToplevel?.wayland?.appId || Hyprland.activeToplevel?.lastIpcObject?.["class"] || "";
             return String(appId).split(".").filter(Boolean).pop() || "";
